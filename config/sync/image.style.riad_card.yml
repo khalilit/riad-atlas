@@ -1,0 +1,21 @@
+uuid: 6b0f6d52-1b2f-4e0e-8f6a-2f4c1a9d7e03
+langcode: fr
+status: true
+dependencies: {  }
+name: riad_card
+label: 'Carte Riad (4:3)'
+effects:
+  2a7e5c14-3d9b-4b86-a1c0-7f5e8d2b9c04:
+    uuid: 2a7e5c14-3d9b-4b86-a1c0-7f5e8d2b9c04
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 640
+      height: 480
+      anchor: center-center
+  9e4d8b31-6a5c-4f27-b8d1-0c3a7e6f5b05:
+    uuid: 9e4d8b31-6a5c-4f27-b8d1-0c3a7e6f5b05
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp
