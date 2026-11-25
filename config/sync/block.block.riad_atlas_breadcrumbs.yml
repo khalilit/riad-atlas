@@ -1,0 +1,22 @@
+uuid: ef5fbd00-44d3-4d19-b672-438f803e1f0b
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: zeJHzlIlUjbDB5bkoQNaUhK58oqbzPwXy9CmogTyckc
+id: riad_atlas_breadcrumbs
+theme: riad_atlas
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: "Fils d'ariane"
+  label_display: '0'
+  provider: system
+visibility: {  }

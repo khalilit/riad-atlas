@@ -1,0 +1,24 @@
+name: 'Riad Atlas'
+type: theme
+description: 'Sous-thème Olivero de Riad Atlas Marrakech : palette ivoire, terracotta et vert profond, grilles responsives des vues Chambres et Services.'
+package: 'Riad Atlas'
+core_version_requirement: ^11
+base theme: olivero
+libraries:
+  - riad_atlas/global
+# Regions are not inherited from the base theme: same set as Olivero, so its
+# templates and the copied block placements keep working.
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  hero: 'Hero (full width)'
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  social: 'Social Bar'
+  content_above: 'Content Above'
+  content: Content
+  sidebar: Sidebar
+  content_below: 'Content Below'
+  footer_top: 'Footer Top'
+  footer_bottom: 'Footer Bottom'

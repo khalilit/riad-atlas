@@ -1,0 +1,129 @@
+uuid: 3167c3b6-2f50-4026-b298-20f68db9c262
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - user
+id: riad_home
+label: Accueil
+module: views
+description: "Page d'accueil : le texte est dans la zone d'en-tête. Le filtre nid = 0 ne retourne jamais de contenu, la vue n'affiche que cet en-tête."
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: 'Par défaut'
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Bienvenue au Riad Atlas'
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          relationship: none
+          entity_type: node
+          entity_field: title
+          plugin_id: field
+      pager:
+        type: none
+        options:
+          offset: 0
+      exposed_form:
+        type: basic
+        options: {  }
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty: {  }
+      sorts: {  }
+      arguments: {  }
+      filters:
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: nid
+          plugin_id: numeric
+          operator: '='
+          value:
+            min: ''
+            max: ''
+            value: '0'
+          group: 1
+          exposed: false
+      style:
+        type: default
+        options: {  }
+      row:
+        type: fields
+        options: {  }
+      query:
+        type: views_query
+        options: {  }
+      relationships: {  }
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |
+              <p class="riad-home__lead">Un riad marocain contemporain à Marrakech : des chambres au calme, des services à la carte et un accueil attentionné.</p>
+              <div class="riad-home__tiles">
+                <section class="riad-home__tile">
+                  <h2>Nos chambres</h2>
+                  <p>Des chambres pensées pour le repos, du séjour en couple à la famille. Consultez leur capacité, leur surface et leur tarif.</p>
+                  <p><a class="button button--primary" href="/chambres">Découvrir les chambres</a></p>
+                </section>
+                <section class="riad-home__tile">
+                  <h2>Nos services</h2>
+                  <p>Restauration, bien-être, transport, loisirs et confort : retrouvez ce qui est inclus dans le séjour et ce qui se réserve à la carte.</p>
+                  <p><a class="button button--primary" href="/services">Découvrir les services</a></p>
+                </section>
+              </div>
+            format: full_html
+          tokenize: false
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  page_1:
+    id: page_1
+    display_title: Page
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: accueil
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

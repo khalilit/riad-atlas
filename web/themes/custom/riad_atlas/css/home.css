@@ -1,0 +1,39 @@
+/**
+ * @file
+ * Home page (view riad_home). The text itself lives in the view's header
+ * area (config); only its layout is styled here. Buttons reuse Olivero's
+ * .button classes, already recoloured by tokens.css.
+ */
+
+.view-id-riad_home .riad-home__lead {
+  max-width: 40rem;
+  margin-block: 0 2rem;
+  color: var(--riad-green);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.view-id-riad_home .riad-home__tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .view-id-riad_home .riad-home__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.view-id-riad_home .riad-home__tile {
+  padding: 1.5rem;
+  border: 1px solid var(--riad-sand-line);
+  border-radius: var(--riad-radius);
+  background-color: var(--riad-ivory-card);
+}
+
+.view-id-riad_home .riad-home__tile h2 {
+  margin-block-start: 0;
+  font-size: 1.5rem;
+}

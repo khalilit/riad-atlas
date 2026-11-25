@@ -1,0 +1,22 @@
+uuid: d6659c7b-30c4-4a82-b2bb-fb22a728dd09
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: xpz09zhSRTNwV-MZaLtz-VSGx8j_VbaJmOWpBpXgU0w
+id: riad_atlas_messages
+theme: riad_atlas
+region: highlighted
+weight: -5
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Messages de statut'
+  label_display: '0'
+  provider: system
+visibility: {  }

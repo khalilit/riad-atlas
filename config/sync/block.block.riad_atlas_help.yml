@@ -1,0 +1,22 @@
+uuid: 7e6a3e46-3505-42ad-b5fd-d5307bc99110
+langcode: fr
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: 6WSO_oBja7Z-8kyrtjDtLcE8GSKT0q66JosNu2haaMc
+id: riad_atlas_help
+theme: riad_atlas
+region: content_above
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Aide
+  label_display: '0'
+  provider: help
+visibility: {  }

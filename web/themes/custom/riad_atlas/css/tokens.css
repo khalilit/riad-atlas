@@ -1,0 +1,53 @@
+/**
+ * @file
+ * Riad Atlas design tokens.
+ *
+ * Olivero derives its primary palette from an inline style set on <html>
+ * (hue/saturation/lightness). Redefining the derived --color--primary-* tokens
+ * here (same element, later in the cascade) is what makes the whole theme
+ * follow the Riad Atlas palette without touching Olivero.
+ *
+ * Contrast ratios (WCAG, measured): terracotta on ivory 5.4:1, ivory on
+ * terracotta 5.4:1 (ivory-card on terracotta, used by buttons: 5.7:1), ivory on
+ * green 8.9:1, text on ivory 14.6:1, muted text on ivory 7.1:1, green on sand
+ * 7.7:1. Form borders (gray-60) reach 3.9:1 on ivory, secondary text (gray-45)
+ * 5.3:1.
+ */
+
+:root {
+  --riad-ivory: #fbf6ec;
+  --riad-ivory-card: #fffdf8;
+  --riad-sand: #efe5d0;
+  --riad-sand-line: #ddd0b4;
+  --riad-terracotta: #a8482a;
+  --riad-terracotta-dark: #8a3a20;
+  --riad-green: #1f4d3f;
+  --riad-text: #2b2118;
+  --riad-muted: #5e5143;
+  --riad-radius: 4px;
+
+  /* Olivero primary scale -> terracotta. */
+  --color--primary-30: var(--riad-terracotta-dark);
+  --color--primary-40: var(--riad-terracotta-dark);
+  --color--primary-50: var(--riad-terracotta);
+  --color--primary-60: #c4694a;
+  --color--primary-80: var(--riad-sand);
+  --color-text-primary-medium: var(--riad-terracotta-dark);
+  --color-text-primary-loud: var(--riad-terracotta-dark);
+
+  /* Olivero neutral scale: blue-grey (hue 201) -> warm grey. Only the two
+   * tones used for text and field borders are darkened to keep AA contrast
+   * on ivory; the light ones (tabs, hover backgrounds) follow the hue. */
+  --color--gray-hue: 36;
+  --color--gray-saturation: 18%;
+  --color--gray-45: hsl(var(--color--gray-hue), var(--color--gray-saturation), 38%);
+  --color--gray-60: hsl(var(--color--gray-hue), var(--color--gray-saturation), 46%);
+
+  /* Olivero "white" surfaces (menu panel, breadcrumb fade, inputs) -> ivory. */
+  --color--white: var(--riad-ivory);
+
+  /* Olivero neutral text -> warm brown. */
+  --color-text-neutral-loud: var(--riad-text);
+  --color-text-neutral-medium: var(--riad-text);
+  --color-text-neutral-soft: var(--riad-muted);
+}

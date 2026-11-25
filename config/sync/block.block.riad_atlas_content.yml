@@ -1,0 +1,22 @@
+uuid: 98eb5f86-3490-4557-b3b8-83a81996d5fc
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: 3tR-48B8jjjehAT2vOxwlbsHzFAubz29kHx_yfwW7Lc
+id: riad_atlas_content
+theme: riad_atlas
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenu de la page principale'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,8 @@
+global:
+  css:
+    theme:
+      css/tokens.css: {}
+      css/base.css: {}
+      css/header.css: {}
+      css/cards.css: {}
+      css/home.css: {}

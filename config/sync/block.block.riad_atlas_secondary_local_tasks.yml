@@ -1,0 +1,22 @@
+uuid: 13dc7441-7a33-42d3-a4bb-d606fecd535b
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: YTux91lri_YP_T5KIQkxDc-eRvBcWK5sL2cCR0COosA
+id: riad_atlas_secondary_local_tasks
+theme: riad_atlas
+region: highlighted
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Onglets secondaires'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

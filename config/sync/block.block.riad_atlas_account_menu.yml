@@ -1,0 +1,27 @@
+uuid: aedfe1f6-b31f-43dc-9013-81e1254beda3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: PzuDplfhI0E75hlXoFncyzMIN-Y2DVA_LfIoaoWtwt0
+id: riad_atlas_account_menu
+theme: riad_atlas
+region: secondary_menu
+weight: -4
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: "Menu du compte de l'utilisateur"
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

@@ -48,4 +48,5 @@ module:
 theme:
   olivero: 0
   claro: 0
+  riad_atlas: 0
 profile: standard

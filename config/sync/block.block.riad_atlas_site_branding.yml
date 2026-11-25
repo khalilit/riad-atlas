@@ -1,0 +1,25 @@
+uuid: a1683c56-2d3d-47d3-9e77-d23480a424b9
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: yo8yiwoIPw6X8MNjcZNqA2rqIongVGqCezGlGgCseVg
+id: riad_atlas_site_branding
+theme: riad_atlas
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Identité du site'
+  label_display: '0'
+  provider: system
+  use_site_logo: false
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

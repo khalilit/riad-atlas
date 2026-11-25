@@ -1,0 +1,52 @@
+/**
+ * @file
+ * Header and main menu: ivory bar, green brand block, terracotta states.
+ * Olivero's markup and behaviour (mobile menu, sticky header) are untouched.
+ */
+
+.site-header,
+.site-header__fixable,
+.site-header__inner {
+  background-color: var(--riad-ivory);
+  border-block-end: 1px solid var(--riad-sand-line);
+}
+
+/* Brand block: flat deep green instead of Olivero's primary gradient. */
+.site-branding,
+[dir="rtl"] .site-branding {
+  background: var(--riad-green);
+}
+
+.site-branding__name,
+.site-branding__name a {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--riad-ivory);
+}
+
+.site-branding__name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-branding a:focus-visible {
+  outline-color: var(--riad-ivory);
+}
+
+.primary-nav__menu-link {
+  color: var(--riad-text);
+  transition: color 0.15s ease;
+}
+
+.primary-nav__menu-link:hover,
+.primary-nav__menu-link:focus-visible {
+  color: var(--riad-terracotta-dark);
+}
+
+/* Current page: terracotta underline, also exposed through aria-current. */
+.primary-nav__menu-link.is-active,
+.primary-nav__menu-link[aria-current="page"] {
+  color: var(--riad-terracotta-dark);
+  font-weight: 600;
+}

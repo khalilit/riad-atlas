@@ -1,0 +1,20 @@
+uuid: b86e448b-3679-4e4d-9d21-917a8cdc836a
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - riad_atlas
+_core:
+  default_config_hash: sfbJ1oswskKOZTy4PA5-E6BpLFXmMVvuCG3fJZWqKFs
+id: riad_atlas_primary_admin_actions
+theme: riad_atlas
+region: highlighted
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: "Actions d'administration principales"
+  label_display: '0'
+  provider: core
+visibility: {  }
