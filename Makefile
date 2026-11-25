@@ -6,7 +6,7 @@ DC  := docker compose
 PHP := $(DC) exec -u www-data php
 
 .DEFAULT_GOAL := help
-.PHONY: help env build up down restart ps logs sh composer drush db-cli db-dump db-import drupal-init
+.PHONY: help env settings build up down restart ps logs sh composer drush db-cli db-dump db-import drupal-init
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -16,7 +16,14 @@ env: ## Create .env from .env.example (random DB passwords, host UID/GID)
 	sed -e "s/^HOST_UID=.*/HOST_UID=$(HOST_UID)/" -e "s/^HOST_GID=.*/HOST_GID=$(HOST_GID)/" \
 	    -e "s/^MARIADB_PASSWORD=.*/MARIADB_PASSWORD=$$(openssl rand -hex 16)/" \
 	    -e "s/^MARIADB_ROOT_PASSWORD=.*/MARIADB_ROOT_PASSWORD=$$(openssl rand -hex 16)/" \
+	    -e "s/^DRUPAL_HASH_SALT=.*/DRUPAL_HASH_SALT=$$(openssl rand -hex 32)/" \
 	    .env.example > .env && chmod 600 .env && echo ".env created"
+
+settings: ## Create web/sites/default/settings.php (not versioned) including settings.docker.php
+	@test ! -f web/sites/default/settings.php || { echo "settings.php already exists, left untouched"; exit 0; }; \
+	cp web/sites/default/default.settings.php web/sites/default/settings.php && \
+	printf "\nif (file_exists(\$$app_root . '/' . \$$site_path . '/settings.docker.php')) {\n  include \$$app_root . '/' . \$$site_path . '/settings.docker.php';\n}\n" >> web/sites/default/settings.php && \
+	echo "settings.php created"
 
 build: ## Build the PHP image
 	$(DC) build
