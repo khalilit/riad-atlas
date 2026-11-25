@@ -1,0 +1,23 @@
+uuid: d82cd567-2594-444b-9ac6-5f14da2fc63a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_base_price
+    - node.type.room
+id: node.room.field_base_price
+field_name: field_base_price
+entity_type: node
+bundle: room
+label: 'Prix de base'
+description: 'Prix par nuit, dans la devise choisie.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

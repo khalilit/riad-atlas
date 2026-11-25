@@ -1,0 +1,25 @@
+uuid: 59cf7ef9-73ad-43db-8484-f8342c5eaec6
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_gallery
+    - media.type.image
+    - node.type.room
+id: node.room.field_gallery
+field_name: field_gallery
+entity_type: node
+bundle: room
+label: Galerie
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    auto_create: false
+field_type: entity_reference

@@ -1,0 +1,23 @@
+uuid: 0e63d07b-c1c8-42e6-a38b-cc5412072bda
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_double_beds
+    - node.type.room
+id: node.room.field_double_beds
+field_name: field_double_beds
+entity_type: node
+bundle: room
+label: 'Lits doubles'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

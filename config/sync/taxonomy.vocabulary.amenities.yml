@@ -1,0 +1,9 @@
+uuid: 0c8c758c-02fb-4dec-8a4c-20341c0ef164
+langcode: fr
+status: true
+dependencies: {  }
+name: Équipements
+vid: amenities
+description: null
+weight: 0
+new_revision: false

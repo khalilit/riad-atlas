@@ -1,0 +1,23 @@
+uuid: d2285258-4a11-4787-a18b-57ca24457bf1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_room_status
+    - node.type.room
+  module:
+    - options
+id: node.room.field_room_status
+field_name: field_room_status
+entity_type: node
+bundle: room
+label: 'État commercial'
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: active
+default_value_callback: ''
+settings: {  }
+field_type: list_string

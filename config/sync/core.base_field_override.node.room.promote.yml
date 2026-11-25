@@ -1,0 +1,22 @@
+uuid: 138b7d9d-cf98-40d3-a5ec-c7466a09bb11
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.room
+id: node.room.promote
+field_name: promote
+entity_type: node
+bundle: room
+label: "Promu en page d'accueil"
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Activé
+  off_label: Désactivé
+field_type: boolean

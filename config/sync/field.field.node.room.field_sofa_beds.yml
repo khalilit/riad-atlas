@@ -1,0 +1,23 @@
+uuid: a72eb5cb-8275-40b4-979e-ab34e713b542
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sofa_beds
+    - node.type.room
+id: node.room.field_sofa_beds
+field_name: field_sofa_beds
+entity_type: node
+bundle: room
+label: Canapés-lits
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

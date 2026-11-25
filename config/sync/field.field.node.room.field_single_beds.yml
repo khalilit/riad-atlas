@@ -1,0 +1,23 @@
+uuid: 34dceef5-6961-4452-8645-5d380d12703d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_single_beds
+    - node.type.room
+id: node.room.field_single_beds
+field_name: field_single_beds
+entity_type: node
+bundle: room
+label: 'Lits simples'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

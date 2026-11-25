@@ -1,0 +1,23 @@
+uuid: 2c3af6c9-85db-4abb-a9ee-5506cb5de6e1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_max_children
+    - node.type.room
+id: node.room.field_max_children
+field_name: field_max_children
+entity_type: node
+bundle: room
+label: 'Enfants maximum'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

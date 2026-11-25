@@ -1,0 +1,20 @@
+uuid: 1d4bfbe9-575b-4fd8-99f6-b1e211747ae6
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_double_beds
+field_name: field_double_beds
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+uuid: 0b6fff02-aeef-48c0-a707-a5f0682e1688
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_short_description
+    - node.type.room
+id: node.room.field_short_description
+field_name: field_short_description
+entity_type: node
+bundle: room
+label: 'Description courte'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

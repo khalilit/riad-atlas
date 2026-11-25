@@ -1,0 +1,23 @@
+uuid: c3d0e7fa-d4d2-4828-9124-11ce82c8e66d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.room
+id: node.room.field_featured
+field_name: field_featured
+entity_type: node
+bundle: room
+label: 'Mise en avant'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

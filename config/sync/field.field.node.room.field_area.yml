@@ -1,0 +1,23 @@
+uuid: fd5686e5-d4d9-4e5e-aaa2-bbf91e49b855
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_area
+    - node.type.room
+id: node.room.field_area
+field_name: field_area
+entity_type: node
+bundle: room
+label: Surface
+description: 'Surface en m², strictement supérieure à 0.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.01
+  max: null
+  prefix: ''
+  suffix: ' m²'
+field_type: decimal

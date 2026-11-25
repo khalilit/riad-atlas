@@ -1,0 +1,20 @@
+uuid: 62e2d5c3-fdbf-4cd7-b236-fc683cce9eed
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_single_beds
+field_name: field_single_beds
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

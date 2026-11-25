@@ -1,0 +1,19 @@
+uuid: ae810e4f-def7-4c77-a0d7-28de32034c0d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reference
+    - node.type.room
+id: node.room.field_reference
+field_name: field_reference
+entity_type: node
+bundle: room
+label: Référence
+description: 'Code interne de la chambre. Son unicité n’est pas vérifiée.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

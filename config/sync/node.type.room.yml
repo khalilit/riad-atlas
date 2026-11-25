@@ -1,0 +1,11 @@
+uuid: d61428fb-9344-43cd-9249-e02183958fe5
+langcode: fr
+status: true
+dependencies: {  }
+name: Chambre
+type: room
+description: 'Chambre ou suite du riad.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,9 @@
+uuid: 3006488c-e6bf-4377-9b8a-c940017940c2
+langcode: fr
+status: true
+dependencies: {  }
+name: 'Types de chambres'
+vid: room_types
+description: null
+weight: 0
+new_revision: false

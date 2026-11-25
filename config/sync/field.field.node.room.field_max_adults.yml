@@ -1,0 +1,23 @@
+uuid: 3cc35963-50c3-4ee6-8eb1-052da58f5068
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_max_adults
+    - node.type.room
+id: node.room.field_max_adults
+field_name: field_max_adults
+entity_type: node
+bundle: room
+label: 'Adultes maximum'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

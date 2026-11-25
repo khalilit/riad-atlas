@@ -1,0 +1,18 @@
+uuid: 4cb9e8ec-05a6-4aa7-b66e-ab6c5d0c77af
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_featured
+field_name: field_featured
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

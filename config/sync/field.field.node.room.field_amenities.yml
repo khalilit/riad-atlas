@@ -1,0 +1,25 @@
+uuid: 3ffbaba3-7218-4494-b3d5-7ae83560770f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_amenities
+    - node.type.room
+    - taxonomy.vocabulary.amenities
+id: node.room.field_amenities
+field_name: field_amenities
+entity_type: node
+bundle: room
+label: Équipements
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      amenities: amenities
+    auto_create: false
+field_type: entity_reference
