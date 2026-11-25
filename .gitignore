@@ -1,0 +1,31 @@
+# Local environment (only .env.example is tracked)
+.env
+.env.*
+!.env.example
+
+# Composer / Drupal (rebuilt by composer install)
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal runtime
+/web/sites/*/settings.php
+/web/sites/*/files/
+/web/sites/*/private/
+/web/sites/*/settings.local.php
+/web/sites/*/services.local.yml
+/private/
+
+# Database dumps and backups
+*.sql
+*.sql.gz
+*.sql.zst
+/backups/
+
+# Tooling / OS
+node_modules/
+.idea/
+.DS_Store
