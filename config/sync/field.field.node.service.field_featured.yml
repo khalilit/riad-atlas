@@ -1,0 +1,23 @@
+uuid: 4391ac9f-b445-42dd-aac6-3b3492f85e99
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.service
+id: node.service.field_featured
+field_name: field_featured
+entity_type: node
+bundle: service
+label: 'Mise en avant'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

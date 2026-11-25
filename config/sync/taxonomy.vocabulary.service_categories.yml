@@ -1,0 +1,9 @@
+uuid: 564719f6-bc10-4cd2-ba1c-70329e23f606
+langcode: fr
+status: true
+dependencies: {  }
+name: 'Catégories de services'
+vid: service_categories
+description: null
+weight: 0
+new_revision: false

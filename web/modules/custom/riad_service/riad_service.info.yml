@@ -1,0 +1,7 @@
+name: 'Riad Service'
+type: module
+description: 'Pricing rules for the "service" content type (server-side validation, form behaviour, currency normalisation).'
+package: 'Riad Atlas'
+core_version_requirement: ^11.4
+dependencies:
+  - drupal:node

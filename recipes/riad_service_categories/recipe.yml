@@ -1,0 +1,3 @@
+name: 'Catégories de services'
+description: 'Termes initiaux du vocabulaire service_categories (Restauration, Bien-être, Transport, Loisirs, Confort). Le vocabulaire doit exister (config:import).'
+type: 'Riad Atlas'

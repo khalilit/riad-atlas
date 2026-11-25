@@ -1,0 +1,23 @@
+uuid: eb8ab21e-3537-443d-9636-63b48e396aca
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_currency
+    - node.type.service
+  module:
+    - options
+id: node.service.field_currency
+field_name: field_currency
+entity_type: node
+bundle: service
+label: Devise
+description: 'Obligatoire dès qu’un prix est renseigné. Effacée si le service n’a pas de prix.'
+required: false
+translatable: true
+default_value:
+  -
+    value: MAD
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,23 @@
+uuid: 5a35678c-76df-415a-a84c-cc8df9ef9758
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price
+    - node.type.service
+id: node.service.field_price
+field_name: field_price
+entity_type: node
+bundle: service
+label: Prix
+description: 'Obligatoire pour un tarif fixe (0 accepté), interdit pour un service inclus ou gratuit.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,28 @@
+uuid: ef4634ac-0d76-4d81-96a2-9490f2384f5b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_rooms
+    - node.type.room
+    - node.type.service
+id: node.service.field_rooms
+field_name: field_rooms
+entity_type: node
+bundle: service
+label: 'Chambres associées'
+description: 'Laisser vide : service proposé à l’ensemble des clients. Sinon, uniquement les chambres sélectionnées.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      room: room
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

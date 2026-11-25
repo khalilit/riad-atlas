@@ -1,0 +1,25 @@
+uuid: 70ca4365-3d58-48d7-8f5c-b34350cd2099
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_service_category
+    - node.type.service
+    - taxonomy.vocabulary.service_categories
+id: node.service.field_service_category
+field_name: field_service_category
+entity_type: node
+bundle: service
+label: Catégorie
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      service_categories: service_categories
+    auto_create: false
+field_type: entity_reference

@@ -1,0 +1,111 @@
+uuid: a5e44aaa-5dfe-4361-bbeb-c22a111be871
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.service.body
+    - field.field.node.service.field_currency
+    - field.field.node.service.field_featured
+    - field.field.node.service.field_gallery
+    - field.field.node.service.field_main_image
+    - field.field.node.service.field_price
+    - field.field.node.service.field_pricing_type
+    - field.field.node.service.field_reference
+    - field.field.node.service.field_rooms
+    - field.field.node.service.field_service_category
+    - field.field.node.service.field_service_status
+    - field.field.node.service.field_short_description
+    - image.style.large
+    - node.type.service
+  module:
+    - media
+    - options
+    - text
+    - user
+id: node.service.default
+targetEntityType: node
+bundle: service
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_currency:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_gallery:
+    type: media_thumbnail
+    label: above
+    settings:
+      image_link: ''
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_main_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_price:
+    type: number_decimal
+    label: inline
+    settings:
+      thousand_separator: ' '
+      decimal_separator: ','
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_pricing_type:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_service_category:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_short_description:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_featured: true
+  field_reference: true
+  field_rooms: true
+  field_service_status: true
+  langcode: true

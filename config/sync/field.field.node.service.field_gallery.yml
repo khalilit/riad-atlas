@@ -1,0 +1,25 @@
+uuid: 8468d163-1425-4abd-aa3e-50a11dd336e6
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_gallery
+    - media.type.image
+    - node.type.service
+id: node.service.field_gallery
+field_name: field_gallery
+entity_type: node
+bundle: service
+label: Galerie
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    auto_create: false
+field_type: entity_reference

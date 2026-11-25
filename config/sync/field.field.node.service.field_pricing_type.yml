@@ -1,0 +1,21 @@
+uuid: 795dcacf-150c-4bf1-839e-e12d234a2083
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_pricing_type
+    - node.type.service
+  module:
+    - options
+id: node.service.field_pricing_type
+field_name: field_pricing_type
+entity_type: node
+bundle: service
+label: 'Mode de tarification'
+description: 'Inclus dans le séjour et Gratuit n’ont pas de prix. Tarif fixe exige un prix. Sur demande : prix facultatif.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

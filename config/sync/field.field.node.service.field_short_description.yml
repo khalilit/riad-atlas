@@ -1,0 +1,19 @@
+uuid: bbe82078-bf5f-4a13-9453-0e97cbaf984a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_short_description
+    - node.type.service
+id: node.service.field_short_description
+field_name: field_short_description
+entity_type: node
+bundle: service
+label: 'Description courte'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
