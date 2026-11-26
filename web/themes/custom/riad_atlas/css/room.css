@@ -1,0 +1,185 @@
+/**
+ * @file
+ * Room sheet (templates/content/node--room--full.html.twig).
+ *
+ * Mobile: lead, gallery, practical information, description, amenities.
+ * Desktop: the practical information card sits in a sticky right column.
+ */
+
+.riad-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-block-end: var(--riad-space);
+}
+
+@media (min-width: 64rem) {
+  .riad-room {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-areas:
+      "lead facts"
+      "gallery facts"
+      "desc facts"
+      "amen facts";
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .riad-room__lead { grid-area: lead; }
+  .riad-room__gallery { grid-area: gallery; }
+  .riad-room__facts { grid-area: facts; position: sticky; inset-block-start: 2rem; }
+  .riad-room__description { grid-area: desc; }
+  .riad-room__amenities { grid-area: amen; }
+}
+
+.riad-room__lead {
+  margin: 0;
+  color: var(--riad-muted);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* Gallery. */
+.riad-room__main {
+  overflow: hidden;
+  background-color: var(--riad-sand);
+  line-height: 0;
+}
+
+.riad-room__main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.riad-room__thumbs {
+  margin-block-start: 0.75rem;
+}
+
+.riad-room__thumbs .field__items,
+.riad-room__thumbs > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.riad-room__thumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Practical information card. */
+.riad-room__facts {
+  padding: 1.75rem;
+  border: 1px solid var(--riad-line);
+  border-block-start: 4px solid var(--riad-terracotta);
+  border-radius: var(--riad-radius);
+  background-color: var(--riad-ivory-card);
+}
+
+.riad-room__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin-block: 0 1.25rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--riad-line);
+}
+
+.riad-room__price-label {
+  flex-basis: 100%;
+  color: var(--riad-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.riad-room__price-value {
+  color: var(--riad-terracotta-dark);
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1;
+}
+
+.riad-room__price-unit {
+  color: var(--riad-muted);
+  font-size: var(--font-size-s);
+}
+
+.riad-room__facts-list {
+  margin: 0;
+}
+
+.riad-room__facts-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--riad-line);
+}
+
+.riad-room__facts-list dt {
+  color: var(--riad-muted);
+  font-size: var(--font-size-s);
+}
+
+.riad-room__facts-list dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}
+
+.riad-room__back {
+  margin-block: 1.5rem 0;
+}
+
+.riad-room__back .riad-btn {
+  display: block;
+}
+
+/* Description and amenities. */
+.riad-room__section h2 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.riad-room__description {
+  max-width: 44rem;
+  font-size: var(--font-size-l);
+  line-height: 1.7;
+}
+
+.riad-room__amenity-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riad-room__amenity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--riad-line);
+}
+
+/* Small zellige-like diamond as the bullet. */
+.riad-room__amenity-list li::before {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--riad-terracotta);
+  content: "";
+  transform: rotate(45deg);
+}

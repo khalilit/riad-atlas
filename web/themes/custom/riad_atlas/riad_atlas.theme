@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * Riad Atlas theme hooks.
+ */
+
+declare(strict_types=1);
+
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ *
+ * The path-based breadcrumb only knows "Home" for /chambre/... and
+ * /service/... aliases (there is no parent page at those paths). Room and
+ * service pages get "Home > Rooms" / "Home > Services". The current page is
+ * not part of the trail, so the block never goes stale when a title changes.
+ * The block is already cached per parent path (url.path.parent), which maps
+ * one-to-one to the bundle.
+ */
+function riad_atlas_preprocess_breadcrumb(array &$variables): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!$node instanceof NodeInterface) {
+    return;
+  }
+  $section = match ($node->bundle()) {
+    'room' => ['/chambres', t('Chambres')],
+    'service' => ['/services', t('Services')],
+    default => NULL,
+  };
+  if ($section === NULL) {
+    return;
+  }
+  $variables['breadcrumb'] = [
+    ['text' => t('Accueil'), 'url' => '/'],
+    ['text' => $section[1], 'url' => $section[0]],
+  ];
+}

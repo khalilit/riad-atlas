@@ -20,7 +20,7 @@ dependencies:
     - field.field.node.room.field_short_description
     - field.field.node.room.field_single_beds
     - field.field.node.room.field_sofa_beds
-    - image.style.large
+    - image.style.wide
     - node.type.room
   module:
     - media
@@ -87,10 +87,10 @@ content:
     region: content
   field_gallery:
     type: media_thumbnail
-    label: above
+    label: hidden
     settings:
       image_link: ''
-      image_style: medium
+      image_style: riad_card
       image_loading:
         attribute: lazy
     third_party_settings: {  }
@@ -101,7 +101,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: large
+      image_style: wide
       image_loading:
         attribute: eager
     third_party_settings: {  }

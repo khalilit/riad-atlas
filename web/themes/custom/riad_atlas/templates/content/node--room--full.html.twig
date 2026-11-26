@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Full view of a room.
+ *
+ * Fields are read from the node (labels and values come from the data model);
+ * the images come from the display (content.field_main_image / field_gallery).
+ * Internal fields (reference, status, featured) are never printed.
+ */
+#}
+{% set adults = node.field_max_adults.value|default(0) + 0 %}
+{% set children = node.field_max_children.value|default(0) + 0 %}
+{% set singles = node.field_single_beds.value|default(0) + 0 %}
+{% set doubles = node.field_double_beds.value|default(0) + 0 %}
+{% set sofas = node.field_sofa_beds.value|default(0) + 0 %}
+{% set amenities = node.field_amenities %}
+<article{{ attributes.addClass('riad-room') }}>
+
+  {% if node.field_short_description.value %}
+    <p class="riad-room__lead">{{ node.field_short_description.value }}</p>
+  {% endif %}
+
+  <div class="riad-room__gallery">
+    <div class="riad-room__main">{{ content.field_main_image }}</div>
+    {% if content.field_gallery|render|striptags('<img>')|trim %}
+      <div class="riad-room__thumbs">{{ content.field_gallery }}</div>
+    {% endif %}
+  </div>
+
+  <aside class="riad-room__facts" aria-labelledby="riad-room-facts-title-{{ node.id }}">
+    <h2 class="visually-hidden" id="riad-room-facts-title-{{ node.id }}">{{ 'Informations pratiques'|t }}</h2>
+    <p class="riad-room__price">
+      <span class="riad-room__price-label">{{ 'À partir de'|t }}</span>
+      <span class="riad-room__price-value">{{ node.field_base_price.value|number_format(0, ',', ' ') }}</span>
+      <span class="riad-room__price-unit">{{ node.field_currency.value }} / {{ 'nuit'|t }}</span>
+    </p>
+    <dl class="riad-room__facts-list">
+      {% if node.field_room_type.entity %}
+        <div><dt>{{ 'Type'|t }}</dt><dd>{{ node.field_room_type.entity.label }}</dd></div>
+      {% endif %}
+      <div><dt>{{ 'Capacité'|t }}</dt><dd>{{ adults }} {{ adults > 1 ? 'adultes'|t : 'adulte'|t }}{% if children > 0 %}, {{ children }} {{ children > 1 ? 'enfants'|t : 'enfant'|t }}{% endif %}</dd></div>
+      <div><dt>{{ 'Surface'|t }}</dt><dd>{{ node.field_area.value|number_format(0, ',', ' ') }} m²</dd></div>
+      <div><dt>{{ 'Couchages'|t }}</dt><dd>
+        {%- set beds = [] -%}
+        {%- if doubles > 0 %}{% set beds = beds|merge([doubles ~ ' ' ~ (doubles > 1 ? 'lits doubles'|t : 'lit double'|t)]) %}{% endif -%}
+        {%- if singles > 0 %}{% set beds = beds|merge([singles ~ ' ' ~ (singles > 1 ? 'lits simples'|t : 'lit simple'|t)]) %}{% endif -%}
+        {%- if sofas > 0 %}{% set beds = beds|merge([sofas ~ ' ' ~ (sofas > 1 ? 'canapés-lits'|t : 'canapé-lit'|t)]) %}{% endif -%}
+        {{ beds|join(', ') }}
+      </dd></div>
+    </dl>
+    <p class="riad-room__back"><a class="riad-btn riad-btn--outline" href="/chambres">{{ 'Retour aux chambres'|t }}</a></p>
+  </aside>
+
+  {% if content.body|render|trim %}
+    <section class="riad-room__section riad-room__description" aria-labelledby="riad-room-desc-title-{{ node.id }}">
+      <h2 id="riad-room-desc-title-{{ node.id }}">{{ 'Description'|t }}</h2>
+      {{ content.body }}
+    </section>
+  {% endif %}
+
+  {% if amenities|length %}
+    <section class="riad-room__section riad-room__amenities" aria-labelledby="riad-room-eq-title-{{ node.id }}">
+      <h2 id="riad-room-eq-title-{{ node.id }}">{{ 'Équipements'|t }}</h2>
+      <ul class="riad-room__amenity-list">
+        {% for item in amenities %}
+          <li>{{ item.entity.label }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+</article>
