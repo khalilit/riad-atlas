@@ -14,6 +14,9 @@
 
 ## Compatibilité de l'hébergeur Sitequest
 
+> L'audit détaillé et à jour (tableau complet, bloqueurs, questions au support, plan) est dans
+> [SITEQUEST-MIGRATION.md](SITEQUEST-MIGRATION.md) ; ce tableau en est un résumé antérieur.
+
 Sources : pages officielles `site.quest` lues le 2026-11-26 (pages commerciales et documentation, **sans date de
 publication**) ; à reconfirmer auprès de l'hébergeur avant toute décision. Prix TTC.
 

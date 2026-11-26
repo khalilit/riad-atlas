@@ -1,5 +1,8 @@
 # Migrer le site vers un hébergement (procédure, sans exécution)
 
+> Plan spécifique à l'hébergeur Sitequest (offre gratuite), avec audit, bloqueurs et questions au support :
+> **[SITEQUEST-MIGRATION.md](SITEQUEST-MIGRATION.md)**.
+>
 > **Procédure préparée et vérifiée en local uniquement.** Aucune migration n'a été effectuée. Les étapes propres à
 > l'hébergeur sont marquées **(à confirmer)** : voir [DEPLOYMENT.md](DEPLOYMENT.md) pour ce qui est établi ou non.
 
