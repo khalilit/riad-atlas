@@ -7,24 +7,34 @@
  * here (same element, later in the cascade) is what makes the whole theme
  * follow the Riad Atlas palette without touching Olivero.
  *
- * Contrast ratios (WCAG, measured): terracotta on ivory 5.4:1, ivory on
- * terracotta 5.4:1 (ivory-card on terracotta, used by buttons: 5.7:1), ivory on
- * green 8.9:1, text on ivory 14.6:1, muted text on ivory 7.1:1, green on sand
- * 7.7:1. Form borders (gray-60) reach 3.9:1 on ivory, secondary text (gray-45)
- * 5.3:1.
+ * Contrast ratios (WCAG, measured):
+ * - terracotta on ivory 4.7:1; ivory-card on terracotta (buttons) 5.0:1;
+ *   terracotta-dark on ivory 6.5:1 (use it for text links and eyebrows);
+ * - green on ivory 9.3:1; ivory on green 9.3:1; sand on green 6.1:1;
+ * - text on ivory 13.0:1; muted text on ivory 7.1:1;
+ * - ivory on green-deep (footer) 12.0:1; sand on green-deep 8.0:1.
+ * Terracotta on sand (4.0:1) is for borders and decoration only, never text.
  */
 
 :root {
-  --riad-ivory: #fbf6ec;
-  --riad-ivory-card: #fffdf8;
-  --riad-sand: #efe5d0;
-  --riad-sand-line: #ddd0b4;
-  --riad-terracotta: #a8482a;
-  --riad-terracotta-dark: #8a3a20;
-  --riad-green: #1f4d3f;
-  --riad-text: #2b2118;
-  --riad-muted: #5e5143;
-  --riad-radius: 4px;
+  /* Palette. */
+  --riad-ivory: #f6f1e8;
+  --riad-ivory-card: #fbf8f2;
+  --riad-sand: #eadfcb;
+  --riad-sand-line: #d8c4a5;
+  --riad-line: #e2d4bb;
+  --riad-terracotta: #a95337;
+  --riad-terracotta-dark: #8a4129;
+  --riad-green: #254638;
+  --riad-green-deep: #1b3328;
+  --riad-text: #30271f;
+  --riad-muted: #5c4e41;
+
+  /* Shape and layout. */
+  --riad-radius: 2px;
+  --riad-gutter: clamp(1.25rem, 4vw, 3rem);
+  --riad-wide: 76rem;
+  --riad-space: clamp(3.5rem, 7vw, 6rem);
 
   /* Olivero primary scale -> terracotta. */
   --color--primary-30: var(--riad-terracotta-dark);
