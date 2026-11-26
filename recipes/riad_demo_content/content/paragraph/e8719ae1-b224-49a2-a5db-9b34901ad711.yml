@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: e8719ae1-b224-49a2-a5db-9b34901ad711
+  bundle: hero
+  default_langcode: fr
+  depends:
+    d5fefd98-a5ac-4836-a635-b9822cd58b7a: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: block_content
+  parent_field_name:
+    -
+      value: field_hero
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Illustration de démonstration'
+  field_eyebrow:
+    -
+      value: Contact
+  field_image:
+    -
+      entity: d5fefd98-a5ac-4836-a635-b9822cd58b7a
+  field_summary:
+    -
+      value: "Vous préparez un voyage à Marrakech ? Vous souhaitez obtenir des renseignements sur nos chambres ou nos services ?\n\nNotre équipe sera heureuse de répondre à vos questions et de vous accompagner dans la préparation de votre séjour."
+  field_title:
+    -
+      value: 'Parlons de votre prochain séjour'
+  field_variant:
+    -
+      value: compact

@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: block_content
+  uuid: 8b990a48-32f1-4433-ab2c-1dddbba36671
+  bundle: hero_block
+  default_langcode: fr
+  depends:
+    e8719ae1-b224-49a2-a5db-9b34901ad711: paragraph
+default:
+  status:
+    -
+      value: true
+  info:
+    -
+      value: 'Hero — Contact'
+  reusable:
+    -
+      value: true
+  revision_translation_affected:
+    -
+      value: true
+  field_hero:
+    -
+      entity: e8719ae1-b224-49a2-a5db-9b34901ad711

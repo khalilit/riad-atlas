@@ -1,0 +1,28 @@
+uuid: 97c46f10-a25e-4d01-ab5b-7be06185dcc0
+langcode: fr
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:d558eafc-0a9b-4575-abb5-e1db2dad7129'
+  module:
+    - block_content
+    - system
+  theme:
+    - riad_atlas
+id: riad_atlas_contact_info
+theme: riad_atlas
+region: content_above
+weight: 0
+provider: null
+plugin: 'block_content:d558eafc-0a9b-4575-abb5-e1db2dad7129'
+settings:
+  id: 'block_content:d558eafc-0a9b-4575-abb5-e1db2dad7129'
+  label: 'Contact — coordonnées'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contact

@@ -118,6 +118,17 @@ function riad_atlas_preprocess_paragraph__selection(array &$variables): void {
 }
 
 /**
+ * Implements hook_form_FORM_ID_alter() for the site-wide contact form.
+ *
+ * The submit button reads "Envoyer un message" (core says "Envoyer le
+ * message") and the preview step, useless for a contact message, is hidden.
+ */
+function riad_atlas_form_contact_message_contact_form_alter(array &$form): void {
+  $form['actions']['submit']['#value'] = t('Envoyer un message');
+  $form['actions']['preview']['#access'] = FALSE;
+}
+
+/**
  * Implements hook_page_attachments_alter() for the intro animation.
  *
  * On the front page only, a tiny inline script in <head> (before the first

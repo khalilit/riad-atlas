@@ -1,0 +1,28 @@
+uuid: 672e0dad-a1a6-42ec-beb0-aff83a4f125f
+langcode: fr
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:f67a49f1-ce95-4302-b2a5-ac8d38e66caa'
+  module:
+    - block_content
+    - system
+  theme:
+    - riad_atlas
+id: riad_atlas_contact_privacy
+theme: riad_atlas
+region: content_below
+weight: 0
+provider: null
+plugin: 'block_content:f67a49f1-ce95-4302-b2a5-ac8d38e66caa'
+settings:
+  id: 'block_content:f67a49f1-ce95-4302-b2a5-ac8d38e66caa'
+  label: 'Contact — mention de confidentialité'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contact
