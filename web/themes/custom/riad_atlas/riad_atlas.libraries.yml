@@ -10,3 +10,12 @@ global:
       css/service.css: {}
       css/footer.css: {}
       css/landing.css: {}
+
+intro:
+  css:
+    theme:
+      css/intro.css: {}
+  js:
+    js/intro.js:
+      attributes:
+        defer: true

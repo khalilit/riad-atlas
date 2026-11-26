@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Render\Markup;
 use Drupal\node\NodeInterface;
 
 /**
@@ -83,6 +84,7 @@ function riad_atlas_page_attachments_alter(array &$attachments): void {
     }
     $attachments['#attached']['html_head_link'][] = [$link];
   }
+  riad_atlas_intro_attachments($attachments);
 }
 
 /**
@@ -114,3 +116,25 @@ function riad_atlas_preprocess_paragraph__selection(array &$variables): void {
     $variables['selection_view'] = views_embed_view(...$sources[$source]);
   }
 }
+
+/**
+ * Implements hook_page_attachments_alter() for the intro animation.
+ *
+ * On the front page only, a tiny inline script in <head> (before the first
+ * paint, so there is no flash) adds "riad-intro-on" on <html> when the intro
+ * has not been played in this browser session and the visitor has no
+ * reduced-motion preference. The decision is made in the browser, so the page
+ * itself is identical for everyone and stays fully cacheable.
+ */
+function riad_atlas_intro_attachments(array &$attachments): void {
+  $attachments['#cache']['contexts'][] = 'url.path.is_front';
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [[
+    '#type' => 'html_tag',
+    '#tag' => 'script',
+    '#value' => Markup::create("try{if(!sessionStorage.getItem('riadIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('riad-intro-on');}}catch(e){}"),
+  ], 'riad_intro_flag'];
+}
+
