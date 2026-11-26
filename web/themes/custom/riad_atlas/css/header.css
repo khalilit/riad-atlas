@@ -20,13 +20,19 @@
   background: var(--riad-green);
 }
 
-/* Logo: arch mark + wordmark, ivory on the green block. */
+/* Logo: arch mark + wordmark, ivory on the green block. No hover effect: the
+ * hover rule repeats the resting colour to cancel Olivero's link hover colour. */
 .riad-logo {
   --riad-logo-accent: var(--riad-sand-line);
 
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
+  color: var(--riad-ivory);
+  text-decoration: none;
+}
+
+.riad-logo:hover {
   color: var(--riad-ivory);
   text-decoration: none;
 }
@@ -58,11 +64,6 @@
   letter-spacing: 0.34em;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.riad-logo:hover .riad-logo__name {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
 }
 
 .site-branding a:focus-visible {

@@ -38,12 +38,14 @@ Guide complet (prérequis, restauration d'une sauvegarde, dépannage, checklist)
 | `make composer c="…"` | Composer dans le conteneur |
 | `make demo-install` | installer le contenu de démonstration (rejouable sans doublon) |
 | `make demo-reset` | supprimer le contenu de démonstration (`DRY=1` : aperçu) |
-| `make db-dump` | sauvegarder la base dans `backups/` |
+| `make backup` | sauvegarde cohérente base + fichiers + sommes de contrôle dans `backups/` |
+| `make db-dump` / `make files-dump` | sauvegarder la base seule / les fichiers seuls |
+| `make files-check` | vérifier que tous les fichiers référencés existent |
 | `make db-import f=backups/….sql.gz` | restaurer une sauvegarde |
 
 ## Sauvegarde et restauration
 
-* **Base** : `make db-dump` (fichier dans `backups/`) ; restauration : voir
+* **Base + fichiers** : `make backup` (fichiers dans `backups/`) ; une base seule ne restaure pas les images ; restauration : voir
   [docs/INSTALLATION.md § E](docs/INSTALLATION.md#e-base-de-données). Les sauvegardes **ne sont jamais versionnées**
   (elles contiennent des comptes et des journaux).
 * **Fichiers** : le dossier `web/sites/default/files/` n'est pas dans Git ; les images de démonstration se
@@ -61,7 +63,10 @@ Voir [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (informatif : le dépôt ne déplo
 
 * [docs/INSTALLATION.md](docs/INSTALLATION.md) : réinstaller le projet pas à pas
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : modèle de contenu, configuration et contenu
-* [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) : points de contrôle avant mise en production
+* [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) : points de contrôle avant mise en production, SMTP, compatibilité Sitequest
+* [docs/MIGRATION.md](docs/MIGRATION.md) : sauvegarde et ordre de restauration vers un hébergeur
+* [docs/MEDIA.md](docs/MEDIA.md) : images provisoires et leur remplacement
+* [docs/PRIVACY-NOTICE-DRAFT.md](docs/PRIVACY-NOTICE-DRAFT.md) : proposition de mention de confidentialité (à valider)
 * [web/themes/custom/riad_atlas/README.md](web/themes/custom/riad_atlas/README.md) : thème
 * [recipes/riad_demo_content/README.md](recipes/riad_demo_content/README.md) : contenu de démonstration
 

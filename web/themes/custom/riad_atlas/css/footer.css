@@ -26,7 +26,7 @@ body:not(.is-always-mobile-nav) .site-footer {
 }
 
 /* Both footer regions use Olivero's offset content columns: span the whole
- * container instead, so the brand and the "powered by" line share one edge. */
+ * container instead, so the brand and the credit line (if any) share one edge. */
 .site-footer .layout--pass--content-medium > * {
   grid-column: 1 / -1;
 }
@@ -106,9 +106,4 @@ body:not(.is-always-mobile-nav) .site-footer {
 
 .site-footer .block {
   margin-block-end: 0;
-}
-
-.site-footer .block-system-powered-by-block {
-  color: var(--riad-sand);
-  font-size: var(--font-size-s);
 }

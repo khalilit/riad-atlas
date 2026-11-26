@@ -147,7 +147,8 @@ Points à connaître :
 
 * **Un dump ne contient pas les fichiers** (images). Sans eux, les médias existent en base mais les images
   répondent en 404 (constaté : 8 images sur 8 en erreur après un import seul). Deux solutions :
-  * restaurer l'archive du dossier `web/sites/default/files/` fournie avec le dump (images ajoutées par les éditeurs) ;
+  * restaurer l'archive des fichiers produite avec le dump par `make backup` : `make files-restore f=backups/files-AAAAMMJJ-HHMMSS.tar.gz` ;
+    puis `make files-check` doit afficher `missing: 0` ;
   * pour les **seules images de démonstration**, les recopier depuis la recette :
     `mkdir -p web/sites/default/files/demo && cp recipes/riad_demo_content/content/file/*.webp web/sites/default/files/demo/`
     puis `make drush c="cr"`.
@@ -234,25 +235,22 @@ Remplacer `8081` par votre `WEB_PORT`.
 - [ ] `make drush c="config:status"` : `No differences between DB and sync directory`.
 - [ ] `make drush c="cr"` se termine par `Cache rebuild complete`.
 - [ ] `make drush c="watchdog:show --severity-min=3"` : aucune erreur récente.
-- [ ] Formulaire `/contact` : les champs vides et un envoi trop rapide (< 5 s) sont refusés ; un envoi valide est
-      accepté. **L'envoi réel d'e-mail ne fonctionne pas dans la pile Docker locale** (voir ci-dessous).
+- [ ] Formulaire `/contact` : champs vides, e-mail invalide et envoi trop rapide (< 5 s) refusés ; un envoi valide
+      affiche **un seul** message de confirmation et le courriel apparaît dans Mailpit (voir ci-dessous).
+- [ ] `make files-check` : « missing: 0 » (tous les fichiers référencés existent).
 
-### Tester le formulaire de contact sans envoyer d'e-mail
+### Tester le formulaire de contact (Mailpit)
 
-En local, le conteneur PHP n'a pas de serveur de messagerie fonctionnel et Mailpit n'est pas branché sur PHP :
-un envoi valide affiche à la fois « Impossible d'envoyer le courriel » et « Votre message a bien été envoyé »,
-et l'erreur est journalisée (type `mail`). Pour contrôler le destinataire sans rien envoyer, utiliser le
-collecteur de test de Drupal :
+En local, PHP envoie les courriels à **Mailpit** (`sendmail_path` de `docker/php/php.ini`, binaire `mailpit sendmail`
+copié dans l'image par le `Dockerfile`) : rien ne part vers l'extérieur. Envoyer un message depuis `/contact`, puis
+l'ouvrir sur `http://localhost:8025` (ou lire `curl -s http://localhost:8025/api/v1/messages`). Les messages de
+Mailpit ne survivent pas à son redémarrage.
 
-```bash
-make drush c="config:set system.mail interface.default test_mail_collector -y"
-# envoyer un message depuis /contact, puis lire le message capté :
-make drush c="state:get system.test_mail_collector"
-# remettre l'état d'origine :
-make drush c="config:set system.mail interface.default php_mail -y"
-make drush c="state:delete system.test_mail_collector"
-make drush c="config:status"        # doit redevenir propre
-```
+* Le destinataire est celui de la configuration (adresse du riad) ou, si elle est définie, `CONTACT_FORM_RECIPIENT`
+  (à renseigner dans `.env`, puis `docker compose up -d php`).
+* Si l'envoi échoue (par exemple `docker compose stop mailpit`), seul le message d'erreur s'affiche et le formulaire
+  garde la saisie : le module `riad_contact` empêche le double message du cœur (voir son README).
+* Image PHP à reconstruire après un `git pull` qui modifie `docker/php/` : `make build && make up`.
 
 ## I. Dépannage
 
@@ -269,7 +267,17 @@ make drush c="config:status"        # doit redevenir propre
 | Erreur Composer (mémoire, réseau, lock) | message de `composer install` | Relancer ; la mémoire n'est pas limitée dans le conteneur. Vérifier la connexion. N'utilisez pas `composer update` : `composer.lock` fixe les versions validées. |
 | `drush : command not found` / erreur Drush | `make drush c="status"` | Toujours passer par `make drush c="…"` (Drush est dans `vendor/` du conteneur, pas sur le poste). `vendor/` absent : `composer install`. |
 | Journal `watchdog` plein d'erreurs anciennes | dates des entrées | Elles viennent d'un dump restauré : `make drush c="watchdog:delete all -y"`, puis refaire le test. |
-| Formulaire : « Impossible d'envoyer le courriel » | journal `mail` | Attendu en local (pas de MTA, voir § H). En production, l'envoi dépend de l'hébergeur (voir DEPLOYMENT.md). |
+| Formulaire : « Impossible d'envoyer le courriel » | `make drush c="watchdog:show --type=mail"` ; `make ps` (mailpit démarré ?) | Image PHP ancienne (sans `mailpit sendmail`) : `make build && make up`. Mailpit arrêté : `make up`. En production : voir DEPLOYMENT.md. |
+
+## Sauvegarder
+
+```bash
+make backup          # backups/db-<date>.sql.gz + files-<date>.tar.gz + backup-<date>.sha256 (même horodatage)
+cd backups && sha256sum -c backup-<date>.sha256
+```
+
+`make db-dump` et `make files-dump` produisent chacun leur moitié. **Une base seule ne restaure pas les images.**
+Voir [MIGRATION.md](MIGRATION.md) pour le transfert vers un hébergeur.
 
 ## Ce qui a été testé
 
@@ -282,8 +290,9 @@ distincts de l'environnement de travail (la base de travail n'a jamais été tou
 * restauration d'un dump antérieur à la V1 + `updb` + `config:import` + `make demo-install` : état identique, sans doublon ;
 * restauration du dump V1 (`make db-dump`) avec un dossier de fichiers vide : site complet, images en 404 jusqu'à
   la recopie des illustrations de la recette, puis 23 sur 23 en 200 ;
-* formulaire de contact : refus des champs vides, des envois trop rapides et du champ piège ; acceptation d'un envoi
-  valide ; envoi réel d'e-mail **impossible en local** (voir § H).
+* formulaire de contact : refus des champs vides, d'une adresse invalide, des envois trop rapides et du champ piège ;
+  un envoi valide donne un seul message de confirmation et arrive dans Mailpit ; transport arrêté : erreur seule, saisie
+  conservée (testé après la mise en place de Mailpit, sur l'environnement de travail).
 
 **Non testé** : une réinstallation depuis le dépôt GitHub public après le push (le clone venait du dépôt local, à
 l'identique), macOS/Windows, et un dump complet accompagné d'une archive `files/` réelle.

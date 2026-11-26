@@ -12,6 +12,7 @@ d'Olivero, contenu éditorial en sections Paragraphs.
 | `drupal/metatag` 2.2 (+ `token` 1.18) | titre et méta-description de l'accueil (`metatag.metatag_defaults.front`) |
 | `drupal/honeypot` 2.2 | anti-spam du formulaire de contact (champ piège + délai de 5 s) |
 | Thème `riad_atlas` (base Olivero) | gabarits Twig, CSS/JS écrits à la main, aucune compilation ; voir son [README](../web/themes/custom/riad_atlas/README.md) |
+| Module `riad_contact` | corrige le double message du formulaire de contact (confirmation seulement si l'envoi a réussi) ; voir son [README](../web/modules/custom/riad_contact/README.md) |
 | Module `riad_service` | règles métier du type « Service » (tarification) ; voir son [README](../web/modules/custom/riad_service/README.md) |
 | Recettes `riad_service_categories`, `riad_demo_content` | contenu initial (termes, démonstration) |
 
@@ -50,4 +51,4 @@ Honeypot, en gardant l'URL `/contact`). Honeypot 2.2.2 ne déclare pas encore la
 ## Infrastructure locale
 
 Docker Compose : `httpd` (Apache, `proxy:fcgi` vers PHP-FPM), `php` (8.4, Composer, Drush), `mariadb` 10.11,
-`mailpit` (non branché sur PHP en l'état). Le `Makefile` regroupe les commandes (`make help`).
+`mailpit` (PHP y envoie les courriels via `mailpit sendmail`, voir `docker/php/`). Le `Makefile` regroupe les commandes (`make help`).
