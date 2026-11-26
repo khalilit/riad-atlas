@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 11e635a1-f29a-4610-b02f-62b23b55fd07
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-excursion-atlas.webp
+  uri:
+    -
+      value: 'public://demo/service-excursion-atlas.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 21078
+  status:
+    -
+      value: true

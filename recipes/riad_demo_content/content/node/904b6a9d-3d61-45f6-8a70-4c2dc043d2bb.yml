@@ -1,0 +1,61 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 904b6a9d-3d61-45f6-8a70-4c2dc043d2bb
+  bundle: service
+  default_langcode: fr
+  depends:
+    a93b16ec-6c3f-4fe7-8e76-029a3621a9e8: media
+    7efa7980-cdd9-475f-80c2-ec530f757807: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Petit-déjeuner marocain'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/petit-dejeuner-marocain
+      langcode: fr
+  body:
+    -
+      value: '<p>Chaque matin, le petit-déjeuner est servi dans le patio ou en terrasse : msemen, baghrir, miel, confitures, olives, jus d’orange pressé et boissons chaudes.</p><p>Il est inclus dans le séjour.</p>'
+      format: basic_html
+      summary: ''
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: a93b16ec-6c3f-4fe7-8e76-029a3621a9e8
+  field_pricing_type:
+    -
+      value: included
+  field_reference:
+    -
+      value: RA-SV-01
+  field_service_category:
+    -
+      entity: 7efa7980-cdd9-475f-80c2-ec530f757807
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Pain, crêpes, confitures, olives, jus d’orange pressé et thé à la menthe, servis dans le patio.'

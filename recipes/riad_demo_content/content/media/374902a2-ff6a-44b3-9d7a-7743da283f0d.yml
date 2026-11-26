@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 374902a2-ff6a-44b3-9d7a-7743da283f0d
+  bundle: image
+  default_langcode: fr
+  depends:
+    8a8d1ca9-0a50-4ea4-b464-298473343d67: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Massage à l’huile d’argan'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : table de massage avec flacon d’huile d’argan, bougies et galets.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: 8a8d1ca9-0a50-4ea4-b464-298473343d67

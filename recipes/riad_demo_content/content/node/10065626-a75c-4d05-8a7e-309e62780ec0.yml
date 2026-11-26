@@ -1,0 +1,104 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 10065626-a75c-4d05-8a7e-309e62780ec0
+  bundle: room
+  default_langcode: fr
+  depends:
+    4b07b4ca-3a03-4fe0-accd-0be723729afa: taxonomy_term
+    77ee8e62-9bca-43ef-a75c-5566a3f4a08a: taxonomy_term
+    3a17cf55-d592-4cdd-b28e-2610d32a76e3: taxonomy_term
+    c69b6d39-ff40-4448-8dad-20fad94a0acf: taxonomy_term
+    00f9e262-062a-4c4d-93fc-437f5acb6294: taxonomy_term
+    4865c310-9553-43b3-b186-a848074899a6: taxonomy_term
+    0fc43251-c6e0-4b8c-b9a9-a5f51ca8b869: taxonomy_term
+    d5fefd98-a5ac-4836-a635-b9822cd58b7a: media
+    018f310f-c158-4c00-999b-90b047aad4fe: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Suite Atlas'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /chambre/suite-atlas
+      langcode: fr
+  body:
+    -
+      value: '<p>Terre cuite, ocre et bois sombre : cette suite s’inspire des paysages de l’Atlas. Le lit double est complété d’un lit simple pour une troisième personne.</p><p>Elle dispose d’une terrasse privée, d’une baignoire et d’un coffre-fort.</p>'
+      format: basic_html
+      summary: ''
+  field_amenities:
+    -
+      entity: 4b07b4ca-3a03-4fe0-accd-0be723729afa
+    -
+      entity: 77ee8e62-9bca-43ef-a75c-5566a3f4a08a
+    -
+      entity: 3a17cf55-d592-4cdd-b28e-2610d32a76e3
+    -
+      entity: c69b6d39-ff40-4448-8dad-20fad94a0acf
+    -
+      entity: 00f9e262-062a-4c4d-93fc-437f5acb6294
+    -
+      entity: 4865c310-9553-43b3-b186-a848074899a6
+    -
+      entity: 0fc43251-c6e0-4b8c-b9a9-a5f51ca8b869
+  field_area:
+    -
+      value: '45.00'
+  field_base_price:
+    -
+      value: '2800.00'
+  field_currency:
+    -
+      value: MAD
+  field_double_beds:
+    -
+      value: 1
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: d5fefd98-a5ac-4836-a635-b9822cd58b7a
+  field_max_adults:
+    -
+      value: 3
+  field_max_children:
+    -
+      value: 1
+  field_reference:
+    -
+      value: RA-CH-04
+  field_room_status:
+    -
+      value: active
+  field_room_type:
+    -
+      entity: 018f310f-c158-4c00-999b-90b047aad4fe
+  field_short_description:
+    -
+      value: 'Suite spacieuse aux couleurs de l’Atlas, avec terrasse privée, baignoire et vue sur le patio.'
+  field_single_beds:
+    -
+      value: 1
+  field_sofa_beds:
+    -
+      value: 0

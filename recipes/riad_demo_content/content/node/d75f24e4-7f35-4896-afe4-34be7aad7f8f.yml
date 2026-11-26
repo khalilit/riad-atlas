@@ -1,0 +1,61 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: d75f24e4-7f35-4896-afe4-34be7aad7f8f
+  bundle: service
+  default_langcode: fr
+  depends:
+    7544b4fb-12df-4fc4-bfe4-11882b0d788b: media
+    0945b0da-46f8-4949-b8b0-46f5c469ef7b: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Thé de bienvenue'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/the-de-bienvenue
+      langcode: fr
+  body:
+    -
+      value: '<p>À votre arrivée, un plateau de thé à la menthe et de pâtisseries vous est offert dans le patio, le temps de vous installer.</p>'
+      format: basic_html
+      summary: ''
+  field_featured:
+    -
+      value: false
+  field_main_image:
+    -
+      entity: 7544b4fb-12df-4fc4-bfe4-11882b0d788b
+  field_pricing_type:
+    -
+      value: free
+  field_reference:
+    -
+      value: RA-SV-02
+  field_service_category:
+    -
+      entity: 0945b0da-46f8-4949-b8b0-46f5c469ef7b
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Un thé à la menthe et quelques douceurs offerts à votre arrivée.'

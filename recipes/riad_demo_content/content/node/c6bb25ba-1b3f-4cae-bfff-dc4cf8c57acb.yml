@@ -1,0 +1,67 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: c6bb25ba-1b3f-4cae-bfff-dc4cf8c57acb
+  bundle: service
+  default_langcode: fr
+  depends:
+    001e5596-117d-44cf-8780-20b8c673f049: media
+    42cf3a57-6c94-4e5a-9185-aaa4842717c2: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Hammam traditionnel'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/hammam-traditionnel
+      langcode: fr
+  body:
+    -
+      value: '<p>Un moment de détente dans un hammam voûté : vapeur, savon noir et gommage au gant kessa.</p><p>Le service est payant, sur réservation auprès de la réception.</p>'
+      format: basic_html
+      summary: ''
+  field_currency:
+    -
+      value: MAD
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: 001e5596-117d-44cf-8780-20b8c673f049
+  field_price:
+    -
+      value: '350.00'
+  field_pricing_type:
+    -
+      value: fixed
+  field_reference:
+    -
+      value: RA-SV-03
+  field_service_category:
+    -
+      entity: 42cf3a57-6c94-4e5a-9185-aaa4842717c2
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Gommage au savon noir et rituel de vapeur dans un hammam traditionnel, sur réservation.'

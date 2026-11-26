@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 5c12c014-5d9e-4e6f-9da3-91f04a5da345
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: chambre-menthe.webp
+  uri:
+    -
+      value: 'public://demo/chambre-menthe.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 32042
+  status:
+    -
+      value: true

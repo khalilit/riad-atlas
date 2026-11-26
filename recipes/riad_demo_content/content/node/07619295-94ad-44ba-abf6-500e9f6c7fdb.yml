@@ -1,0 +1,98 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 07619295-94ad-44ba-abf6-500e9f6c7fdb
+  bundle: room
+  default_langcode: fr
+  depends:
+    4b07b4ca-3a03-4fe0-accd-0be723729afa: taxonomy_term
+    77ee8e62-9bca-43ef-a75c-5566a3f4a08a: taxonomy_term
+    3a17cf55-d592-4cdd-b28e-2610d32a76e3: taxonomy_term
+    c69b6d39-ff40-4448-8dad-20fad94a0acf: taxonomy_term
+    0fc43251-c6e0-4b8c-b9a9-a5f51ca8b869: taxonomy_term
+    88b751c4-a7f0-4221-97a3-553715491cdf: media
+    018f310f-c158-4c00-999b-90b047aad4fe: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Suite Menthe'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /chambre/suite-menthe
+      langcode: fr
+  body:
+    -
+      value: '<p>Une suite aux teintes vert tendre, organisée autour d’un espace nuit et d’un coin repos avec canapé-lit.</p><p>La baignoire et la terrasse privée en font un lieu idéal pour prendre le temps, le soir comme au petit matin.</p>'
+      format: basic_html
+      summary: ''
+  field_amenities:
+    -
+      entity: 4b07b4ca-3a03-4fe0-accd-0be723729afa
+    -
+      entity: 77ee8e62-9bca-43ef-a75c-5566a3f4a08a
+    -
+      entity: 3a17cf55-d592-4cdd-b28e-2610d32a76e3
+    -
+      entity: c69b6d39-ff40-4448-8dad-20fad94a0acf
+    -
+      entity: 0fc43251-c6e0-4b8c-b9a9-a5f51ca8b869
+  field_area:
+    -
+      value: '38.00'
+  field_base_price:
+    -
+      value: '2100.00'
+  field_currency:
+    -
+      value: MAD
+  field_double_beds:
+    -
+      value: 1
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: 88b751c4-a7f0-4221-97a3-553715491cdf
+  field_max_adults:
+    -
+      value: 2
+  field_max_children:
+    -
+      value: 1
+  field_reference:
+    -
+      value: RA-CH-03
+  field_room_status:
+    -
+      value: active
+  field_room_type:
+    -
+      entity: 018f310f-c158-4c00-999b-90b047aad4fe
+  field_short_description:
+    -
+      value: 'Suite fraîche et lumineuse aux tons de menthe, avec baignoire et terrasse privée.'
+  field_single_beds:
+    -
+      value: 0
+  field_sofa_beds:
+    -
+      value: 1

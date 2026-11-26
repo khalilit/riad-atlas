@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 14e88f55-baac-4b66-8196-2f9446fade70
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: chambre-atlas.webp
+  uri:
+    -
+      value: 'public://demo/chambre-atlas.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 32844
+  status:
+    -
+      value: true

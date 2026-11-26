@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 32673d50-257e-4b38-a010-b2263d833215
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: chambre-safran.webp
+  uri:
+    -
+      value: 'public://demo/chambre-safran.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 33944
+  status:
+    -
+      value: true

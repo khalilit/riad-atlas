@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 8231597a-f015-48f2-b893-67b83485d9f5
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-petit-dejeuner.webp
+  uri:
+    -
+      value: 'public://demo/service-petit-dejeuner.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 53690
+  status:
+    -
+      value: true

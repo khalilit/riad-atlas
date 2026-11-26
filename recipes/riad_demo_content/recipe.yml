@@ -1,0 +1,5 @@
+name: 'Riad Atlas - contenu de démonstration'
+description: '5 chambres, 6 services, leurs termes de taxonomie, médias, images et alias. Contenu de démonstration, à supprimer avant la mise en production.'
+type: 'Riad Atlas'
+recipes:
+  - riad_service_categories

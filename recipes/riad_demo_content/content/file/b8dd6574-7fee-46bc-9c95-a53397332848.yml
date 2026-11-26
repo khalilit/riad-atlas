@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: b8dd6574-7fee-46bc-9c95-a53397332848
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-transfert-aeroport.webp
+  uri:
+    -
+      value: 'public://demo/service-transfert-aeroport.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 35180
+  status:
+    -
+      value: true

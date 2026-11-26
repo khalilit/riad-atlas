@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 001e5596-117d-44cf-8780-20b8c673f049
+  bundle: image
+  default_langcode: fr
+  depends:
+    f59150ac-1fca-4a71-947f-f7b8ed964ea3: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Hammam traditionnel'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : salle de hammam voûtée aux murs de zellige, avec bancs de pierre et seau.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: f59150ac-1fca-4a71-947f-f7b8ed964ea3

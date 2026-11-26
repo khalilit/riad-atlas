@@ -1,0 +1,71 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 5d1f95fd-e14f-4069-af87-ce1b447dca80
+  bundle: service
+  default_langcode: fr
+  depends:
+    374902a2-ff6a-44b3-9d7a-7743da283f0d: media
+    07619295-94ad-44ba-abf6-500e9f6c7fdb: node
+    10065626-a75c-4d05-8a7e-309e62780ec0: node
+    8fd2cef9-a5e9-4f77-bc4b-0a2b68056382: node
+    42cf3a57-6c94-4e5a-9185-aaa4842717c2: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Massage à l’huile d’argan'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/massage-huile-argan
+      langcode: fr
+  body:
+    -
+      value: '<p>Un massage relaxant à l’huile d’argan, réalisé dans votre suite ou dans un espace dédié.</p><p>Disponible pour les suites uniquement, sur demande auprès de la réception : le tarif est communiqué à la réservation.</p>'
+      format: basic_html
+      summary: ''
+  field_featured:
+    -
+      value: false
+  field_main_image:
+    -
+      entity: 374902a2-ff6a-44b3-9d7a-7743da283f0d
+  field_pricing_type:
+    -
+      value: on_request
+  field_reference:
+    -
+      value: RA-SV-04
+  field_rooms:
+    -
+      entity: 07619295-94ad-44ba-abf6-500e9f6c7fdb
+    -
+      entity: 10065626-a75c-4d05-8a7e-309e62780ec0
+    -
+      entity: 8fd2cef9-a5e9-4f77-bc4b-0a2b68056382
+  field_service_category:
+    -
+      entity: 42cf3a57-6c94-4e5a-9185-aaa4842717c2
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Massage relaxant à l’huile d’argan, proposé aux clients des suites sur demande.'

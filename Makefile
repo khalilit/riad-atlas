@@ -6,7 +6,7 @@ DC  := docker compose
 PHP := $(DC) exec -u www-data php
 
 .DEFAULT_GOAL := help
-.PHONY: help env settings build up down restart ps logs sh composer drush db-cli db-dump db-import drupal-init
+.PHONY: help env settings build up down restart ps logs sh composer drush db-cli db-dump db-import drupal-init demo-install demo-reset
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -67,3 +67,9 @@ drupal-init: ## One-shot: scaffold Drupal 11 + Drush 13 in a non-empty directory
 	$(PHP) sh -c 'composer create-project drupal/recommended-project:^11 /tmp/drupal --no-interaction --no-install \
 	  && rsync -a --ignore-existing /tmp/drupal/ /var/www/html/'
 	$(PHP) composer require drush/drush:^13 --no-interaction
+
+demo-install: ## Install the demo content recipe (safe to re-run: existing UUIDs are skipped)
+	$(PHP) vendor/bin/drush recipe ../recipes/riad_demo_content
+
+demo-reset: ## Delete ONLY the demo content (by UUID); DRY=1 to preview
+	$(PHP) vendor/bin/drush php:script /var/www/html/recipes/riad_demo_content/scripts/reset.php $(if $(DRY),-- --dry-run,)

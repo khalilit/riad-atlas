@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 8a8d1ca9-0a50-4ea4-b464-298473343d67
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-massage-argan.webp
+  uri:
+    -
+      value: 'public://demo/service-massage-argan.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 35160
+  status:
+    -
+      value: true

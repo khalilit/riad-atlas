@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: cadf59dd-d2cb-4bf4-a6a7-13f7ebda9909
+  bundle: image
+  default_langcode: fr
+  depends:
+    11e635a1-f29a-4610-b02f-62b23b55fd07: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Excursion dans l’Atlas'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : paysage de montagnes de l’Atlas avec village en terre, chemin et dromadaire.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: 11e635a1-f29a-4610-b02f-62b23b55fd07

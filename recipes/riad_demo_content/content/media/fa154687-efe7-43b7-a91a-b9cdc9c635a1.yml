@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: fa154687-efe7-43b7-a91a-b9cdc9c635a1
+  bundle: image
+  default_langcode: fr
+  depends:
+    a22729b6-88bd-406e-8849-455c092590ba: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Chambre Jasmin'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : chambre au décor marocain, lit double sous une fenêtre en arc ouverte sur le patio.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: a22729b6-88bd-406e-8849-455c092590ba

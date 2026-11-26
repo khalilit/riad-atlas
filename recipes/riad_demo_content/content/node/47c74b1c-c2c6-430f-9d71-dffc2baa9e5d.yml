@@ -1,0 +1,98 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 47c74b1c-c2c6-430f-9d71-dffc2baa9e5d
+  bundle: room
+  default_langcode: fr
+  depends:
+    4b07b4ca-3a03-4fe0-accd-0be723729afa: taxonomy_term
+    11b24996-cc35-4ff7-b3df-7decfd554dde: taxonomy_term
+    77ee8e62-9bca-43ef-a75c-5566a3f4a08a: taxonomy_term
+    bf60e3c2-6e4e-491f-877d-586e06373ad9: taxonomy_term
+    4865c310-9553-43b3-b186-a848074899a6: taxonomy_term
+    bf0ed553-fbc4-45cb-a243-c66ff9e00b04: media
+    c7302f36-eba3-4480-a628-90e1c38f7dde: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Chambre Safran'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /chambre/safran
+      langcode: fr
+  body:
+    -
+      value: '<p>Les tons safran et miel donnent à cette chambre une atmosphère chaleureuse, même en hiver.</p><p>Le canapé-lit permet d’accueillir un enfant. Salle de bain privative, coffre-fort et chauffage complètent l’équipement.</p>'
+      format: basic_html
+      summary: ''
+  field_amenities:
+    -
+      entity: 4b07b4ca-3a03-4fe0-accd-0be723729afa
+    -
+      entity: 11b24996-cc35-4ff7-b3df-7decfd554dde
+    -
+      entity: 77ee8e62-9bca-43ef-a75c-5566a3f4a08a
+    -
+      entity: bf60e3c2-6e4e-491f-877d-586e06373ad9
+    -
+      entity: 4865c310-9553-43b3-b186-a848074899a6
+  field_area:
+    -
+      value: '26.00'
+  field_base_price:
+    -
+      value: '1450.00'
+  field_currency:
+    -
+      value: MAD
+  field_double_beds:
+    -
+      value: 1
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: bf0ed553-fbc4-45cb-a243-c66ff9e00b04
+  field_max_adults:
+    -
+      value: 2
+  field_max_children:
+    -
+      value: 1
+  field_reference:
+    -
+      value: RA-CH-02
+  field_room_status:
+    -
+      value: active
+  field_room_type:
+    -
+      entity: c7302f36-eba3-4480-a628-90e1c38f7dde
+  field_short_description:
+    -
+      value: 'Chambre chaleureuse aux teintes safran, avec lit double et canapé-lit pour un enfant.'
+  field_single_beds:
+    -
+      value: 0
+  field_sofa_beds:
+    -
+      value: 1

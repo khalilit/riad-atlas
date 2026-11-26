@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: f59150ac-1fca-4a71-947f-f7b8ed964ea3
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-hammam.webp
+  uri:
+    -
+      value: 'public://demo/service-hammam.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 44506
+  status:
+    -
+      value: true

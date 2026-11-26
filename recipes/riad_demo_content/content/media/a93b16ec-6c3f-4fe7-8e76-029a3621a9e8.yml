@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: a93b16ec-6c3f-4fe7-8e76-029a3621a9e8
+  bundle: image
+  default_langcode: fr
+  depends:
+    8231597a-f015-48f2-b893-67b83485d9f5: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Petit-déjeuner marocain'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : table de petit-déjeuner marocain avec théière, pains, olives et jus d’orange.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: 8231597a-f015-48f2-b893-67b83485d9f5

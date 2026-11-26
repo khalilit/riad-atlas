@@ -1,0 +1,61 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: a6307661-85dc-4ffc-83fb-9de6213921a1
+  bundle: service
+  default_langcode: fr
+  depends:
+    cadf59dd-d2cb-4bf4-a6a7-13f7ebda9909: media
+    ff5aac33-cdb8-4728-a4ca-3fd441b6a9ca: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Excursion dans l’Atlas'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/excursion-atlas
+      langcode: fr
+  body:
+    -
+      value: '<p>Une journée hors de Marrakech pour découvrir les villages de l’Atlas, la marche et la cuisine locale.</p><p>L’excursion s’organise sur demande ; le programme et le tarif sont définis avec la réception selon la saison.</p>'
+      format: basic_html
+      summary: ''
+  field_featured:
+    -
+      value: false
+  field_main_image:
+    -
+      entity: cadf59dd-d2cb-4bf4-a6a7-13f7ebda9909
+  field_pricing_type:
+    -
+      value: on_request
+  field_reference:
+    -
+      value: RA-SV-06
+  field_service_category:
+    -
+      entity: ff5aac33-cdb8-4728-a4ca-3fd441b6a9ca
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Journée dans les villages de l’Atlas, avec guide et déjeuner local, sur demande.'

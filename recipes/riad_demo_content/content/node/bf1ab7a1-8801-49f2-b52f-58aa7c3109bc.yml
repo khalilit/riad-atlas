@@ -1,0 +1,67 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: bf1ab7a1-8801-49f2-b52f-58aa7c3109bc
+  bundle: service
+  default_langcode: fr
+  depends:
+    7c27eaca-85e6-4405-9b2a-01bb29785184: media
+    e58d0fac-6af6-4790-b565-c6a4becdbc21: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Transfert aéroport'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /service/transfert-aeroport
+      langcode: fr
+  body:
+    -
+      value: '<p>Un chauffeur vous attend à l’aéroport et vous conduit jusqu’au riad. Le même service est possible au départ.</p><p>Tarif fixe par trajet, à réserver à l’avance avec l’horaire de vol.</p>'
+      format: basic_html
+      summary: ''
+  field_currency:
+    -
+      value: MAD
+  field_featured:
+    -
+      value: true
+  field_main_image:
+    -
+      entity: 7c27eaca-85e6-4405-9b2a-01bb29785184
+  field_price:
+    -
+      value: '250.00'
+  field_pricing_type:
+    -
+      value: fixed
+  field_reference:
+    -
+      value: RA-SV-05
+  field_service_category:
+    -
+      entity: e58d0fac-6af6-4790-b565-c6a4becdbc21
+  field_service_status:
+    -
+      value: active
+  field_short_description:
+    -
+      value: 'Transfert privé entre l’aéroport de Marrakech et le riad, à l’arrivée ou au départ.'

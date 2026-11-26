@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 02bf47b0-e54e-42c3-a0db-af5432a3da6e
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: chambre-oasis.webp
+  uri:
+    -
+      value: 'public://demo/chambre-oasis.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 33670
+  status:
+    -
+      value: true

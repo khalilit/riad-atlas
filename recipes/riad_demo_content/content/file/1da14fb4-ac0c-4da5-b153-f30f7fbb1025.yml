@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 1da14fb4-ac0c-4da5-b153-f30f7fbb1025
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: service-the-de-bienvenue.webp
+  uri:
+    -
+      value: 'public://demo/service-the-de-bienvenue.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 43690
+  status:
+    -
+      value: true

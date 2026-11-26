@@ -1,0 +1,101 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 8fd2cef9-a5e9-4f77-bc4b-0a2b68056382
+  bundle: room
+  default_langcode: fr
+  depends:
+    4b07b4ca-3a03-4fe0-accd-0be723729afa: taxonomy_term
+    11b24996-cc35-4ff7-b3df-7decfd554dde: taxonomy_term
+    77ee8e62-9bca-43ef-a75c-5566a3f4a08a: taxonomy_term
+    bf60e3c2-6e4e-491f-877d-586e06373ad9: taxonomy_term
+    c69b6d39-ff40-4448-8dad-20fad94a0acf: taxonomy_term
+    4865c310-9553-43b3-b186-a848074899a6: taxonomy_term
+    68b05087-cf8b-4930-af5c-1c6e08248064: media
+    04705b45-9248-4fd3-9c46-667d219e468b: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Suite familiale Oasis'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: /chambre/suite-familiale-oasis
+      langcode: fr
+  body:
+    -
+      value: '<p>Pensée pour les familles et les petits groupes, cette suite réunit un lit double, deux lits simples et un canapé-lit.</p><p>Terrasse privée, chauffage et coffre-fort : tout est prévu pour séjourner confortablement à plusieurs.</p>'
+      format: basic_html
+      summary: ''
+  field_amenities:
+    -
+      entity: 4b07b4ca-3a03-4fe0-accd-0be723729afa
+    -
+      entity: 11b24996-cc35-4ff7-b3df-7decfd554dde
+    -
+      entity: 77ee8e62-9bca-43ef-a75c-5566a3f4a08a
+    -
+      entity: bf60e3c2-6e4e-491f-877d-586e06373ad9
+    -
+      entity: c69b6d39-ff40-4448-8dad-20fad94a0acf
+    -
+      entity: 4865c310-9553-43b3-b186-a848074899a6
+  field_area:
+    -
+      value: '62.00'
+  field_base_price:
+    -
+      value: '3600.00'
+  field_currency:
+    -
+      value: MAD
+  field_double_beds:
+    -
+      value: 1
+  field_featured:
+    -
+      value: false
+  field_main_image:
+    -
+      entity: 68b05087-cf8b-4930-af5c-1c6e08248064
+  field_max_adults:
+    -
+      value: 4
+  field_max_children:
+    -
+      value: 2
+  field_reference:
+    -
+      value: RA-CH-05
+  field_room_status:
+    -
+      value: active
+  field_room_type:
+    -
+      entity: 04705b45-9248-4fd3-9c46-667d219e468b
+  field_short_description:
+    -
+      value: 'Grande suite familiale pour quatre adultes et deux enfants, avec plusieurs couchages et terrasse.'
+  field_single_beds:
+    -
+      value: 2
+  field_sofa_beds:
+    -
+      value: 1

@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 88b751c4-a7f0-4221-97a3-553715491cdf
+  bundle: image
+  default_langcode: fr
+  depends:
+    5c12c014-5d9e-4e6f-9da3-91f04a5da345: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Suite Menthe'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : suite aux tons de menthe avec lit double, canapé-lit et fenêtre en arc.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: 5c12c014-5d9e-4e6f-9da3-91f04a5da345

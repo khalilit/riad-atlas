@@ -1,0 +1,21 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: a22729b6-88bd-406e-8849-455c092590ba
+  default_langcode: fr
+default:
+  filename:
+    -
+      value: chambre-jasmin.webp
+  uri:
+    -
+      value: 'public://demo/chambre-jasmin.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 35660
+  status:
+    -
+      value: true

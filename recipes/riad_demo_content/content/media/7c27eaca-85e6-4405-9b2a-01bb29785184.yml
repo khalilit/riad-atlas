@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 7c27eaca-85e6-4405-9b2a-01bb29785184
+  bundle: image
+  default_langcode: fr
+  depends:
+    b8dd6574-7fee-46bc-9c95-a53397332848: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Transfert aéroport'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : voiture sur une route devant la silhouette de Marrakech, avec un minaret et des palmiers.'
+      title: ''
+      width: 1600
+      height: 1200
+      entity: b8dd6574-7fee-46bc-9c95-a53397332848
