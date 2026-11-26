@@ -7,4 +7,5 @@ global:
       css/cards.css: {}
       css/home.css: {}
       css/room.css: {}
+      css/service.css: {}
       css/footer.css: {}

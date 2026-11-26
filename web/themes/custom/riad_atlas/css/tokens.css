@@ -32,8 +32,13 @@
 
   /* Shape and layout. */
   --riad-radius: 2px;
-  --riad-gutter: clamp(1.25rem, 4vw, 3rem);
+  /* One horizontal gutter for the whole site: Olivero's own container padding
+   * (18px below 75rem, 36px above), so header, content, hero and footer line up.
+   * --riad-edge is the distance between the viewport edge and the content
+   * edge; use it as padding-inline on full-width bands. */
+  --riad-gutter: var(--container-padding);
   --riad-wide: 76rem;
+  --riad-edge: max(var(--riad-gutter), calc((100% - var(--riad-wide)) / 2));
   --riad-space: clamp(3.5rem, 7vw, 6rem);
 
   /* Olivero primary scale -> terracotta. */

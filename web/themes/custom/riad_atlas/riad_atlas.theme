@@ -37,3 +37,26 @@ function riad_atlas_preprocess_breadcrumb(array &$variables): void {
     ['text' => $section[1], 'url' => $section[0]],
   ];
 }
+
+/**
+ * Implements hook_preprocess_node__service().
+ *
+ * The service sheet reads the referenced rooms straight from the node (see
+ * node--service--full.html.twig), which bypasses the cache tags an entity
+ * reference formatter would add: a renamed, unpublished or deleted room would
+ * stay in the cached page. An empty render element carries the tags of the
+ * rooms and of the category; the template prints it.
+ */
+function riad_atlas_preprocess_node__service(array &$variables): void {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  $tags = [];
+  foreach (['field_rooms', 'field_service_category'] as $field_name) {
+    if ($node->hasField($field_name)) {
+      foreach ($node->get($field_name)->referencedEntities() as $entity) {
+        $tags = array_merge($tags, $entity->getCacheTags());
+      }
+    }
+  }
+  $variables['content']['riad_cache'] = ['#cache' => ['tags' => $tags]];
+}

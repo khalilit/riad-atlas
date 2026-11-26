@@ -1,0 +1,45 @@
+/**
+ * @file
+ * Service sheet (templates/content/node--service--full.html.twig).
+ *
+ * The layout, the gallery, the sticky card and the description reuse the room
+ * sheet rules of room.css (the article carries both .riad-room and
+ * .riad-service). Only what is specific to a service is here.
+ */
+
+/* The headline of the card can be a word ("Gratuit", "Sur demande") rather
+ * than an amount: keep it in the serif face but smaller than a number. */
+.riad-service__price-text {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+/* Rooms concerned: a short list of links. */
+.riad-service__rooms dd {
+  max-width: 14rem;
+}
+
+.riad-service__rooms ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riad-service__rooms li + li {
+  margin-block-start: 0.25rem;
+}
+
+.riad-service__rooms a {
+  color: var(--riad-terracotta-dark);
+  text-underline-offset: 0.2em;
+}
+
+/* No amenities block on a service: the description closes the left column. */
+@media (min-width: 64rem) {
+  .riad-service {
+    grid-template-areas:
+      "lead facts"
+      "gallery facts"
+      "desc facts";
+  }
+}
