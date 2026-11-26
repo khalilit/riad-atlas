@@ -40,6 +40,21 @@ Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
 | `images/hero-patio.webp`, `images/experience-patio.webp` | Illustrations de la **vue historique** (CSS). L'accueil actuel utilise des **médias** (modifiables en administration). |
 | `config/install/` | Placement des 13 blocs du thème. |
 
+## Contact, SEO et ancres
+
+* **Contact** : module cœur `contact` (formulaire `contact`, « Envoyer un message », page `/contact`) protégé par **Honeypot** (champ piège + délai minimum de 5 s). Le module `contact` est marqué `lifecycle: deprecated` par le cœur (voir `drush core:requirements`) : prévoir sa migration avant Drupal 12. Le libellé du bouton et le masquage de l'aperçu sont dans `riad_atlas_form_contact_message_contact_form_alter()`.
+* **Destinataire du formulaire** : la config exportée (`config/sync/contact.form.contact.yml`) contient l'adresse **du riad**, `contact@riad-atlas-marrakech.com`, valeur par défaut. La variable d'environnement `CONTACT_FORM_RECIPIENT` (une adresse, ou une liste séparée par des virgules) la **surcharge à l'exécution** (`settings.docker.php`, `$config['contact.form.contact']['recipients']`) ; une valeur invalide est ignorée. Rien n'est écrit dans `config/sync` : `config:status` et `config:export` ne voient pas la surcharge, et l'écran d'édition du formulaire affiche la valeur de base.
+  * **Première mise en production** : définir explicitement `CONTACT_FORM_RECIPIENT=<adresse de l’équipe LBA, communiquée hors dépôt>`. Ne pas se contenter de l'adresse par défaut du riad. Une fois le site confié au riad, supprimer la variable : l'adresse du riad s'applique.
+  * Hors Docker, copier dans le `settings.php` de l'environnement : `$config['contact.form.contact']['recipients'] = ['adresse@exemple.fr'];` (ou reprendre le bloc de `settings.docker.php`). Dans Docker, la variable se déclare dans `.env` (voir `.env.example`) et se transmet via `docker-compose.yml` ; recréer le conteneur après modification (`docker compose up -d php`).
+  * **Contrôle avant l'ouverture publique** : `drush config:get contact.form.contact recipients --include-overridden` doit afficher l'adresse attendue (sans l'option, Drush affiche la valeur de base). La variable doit être visible du processus web, pas seulement de la CLI : la confirmer en envoyant un message de test depuis `/contact` avec une boîte de réception surveillée.
+* **Page contact** : bloc Hero « Contact » (région `hero`), bloc « Contact — coordonnées » (`content_above`) et bloc « Contact — mention de confidentialité » (`content_below`). Ce dernier est **désactivé** et contient un texte à rédiger : à valider (RGPD) puis activer dans *Structure > Mise en page des blocs* ; rien ne prétend que la conformité est acquise.
+* **Ancre « Le Riad »** : le sur-titre (`field_eyebrow`) d’une section **Présentation** devient son `id` (`Notre maison` → `#notre-maison`, via `clean_id`). Les boutons « Découvrir le Riad » pointent vers `#notre-maison`. Renommer le sur-titre change l'ancre : mettre alors les liens à jour.
+* **Résumés** : les champs « résumé » (Hero, Sélection, Appel à l'action) sont du texte brut ; une ligne vide sépare deux paragraphes.
+* **Introductions de `/chambres` et `/services`** : zone de texte d'en-tête de l'affichage `page_1` des vues `riad_rooms` / `riad_services` (config).
+* **SEO** : module `metatag`. Titre et méta-description de l'accueil dans la configuration `metatag.metatag_defaults.front` ; les autres pages gardent `[titre de la page] | [nom du site]`.
+  * Expression principale : *Riad à Marrakech*.
+  * Expressions secondaires : *Riad authentique à Marrakech* ; *Hébergement à Marrakech* ; *Chambres à Marrakech* ; *Séjour en famille à Marrakech* ; *Séjour entre amis à Marrakech*. Ce ne sont pas des champs du site : elles guident la rédaction (titres, textes, descriptions des chambres).
+
 ## Animation d'introduction
 
 * Seulement sur la page d'accueil, **une fois par session** de navigateur (`sessionStorage`), jamais avec `prefers-reduced-motion`, jamais sans JavaScript.

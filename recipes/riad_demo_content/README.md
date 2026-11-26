@@ -57,6 +57,8 @@ Précautions :
   transfert aéroport (250 MAD), massage à l'argan (sur demande, suites uniquement), excursion (sur demande).
   URLs `/service/<nom>`. Mis en avant : petit-déjeuner, hammam, transfert.
 * Un service sans chambre associée concerne toutes les chambres.
+* **Textes éditoriaux** : accueil (6 sections), blocs Hero `/chambres`, `/services` et `/contact`, mis à jour avec les textes définitifs. Le bloc « Contact — coordonnées » et le bloc (désactivé) « Contact — mention de confidentialité » complètent la page `/contact` ; leurs placements sont dans `config/sync`.
+* Appliquer la recette sur un site existant ne **réécrit pas** les entités déjà présentes (UUID identiques ignorés) : pour mettre à jour des textes déjà en base, modifier les contenus dans l'administration, ou mettre à jour les fichiers puis réimporter sur une base neuve.
 * Les identifiants de nœud (`/node/N`) diffèrent d'une installation à l'autre ; les UUID et les alias, non.
 
 ## Images
