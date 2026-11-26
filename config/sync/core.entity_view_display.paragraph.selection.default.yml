@@ -1,0 +1,57 @@
+uuid: a2069ae3-e519-490f-bc25-4e80670623f0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.selection.field_eyebrow
+    - field.field.paragraph.selection.field_link
+    - field.field.paragraph.selection.field_source
+    - field.field.paragraph.selection.field_summary
+    - field.field.paragraph.selection.field_title
+    - paragraphs.paragraphs_type.selection
+id: paragraph.selection.default
+targetEntityType: paragraph
+bundle: selection
+mode: default
+content:
+  field_eyebrow:
+    type: string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_source:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

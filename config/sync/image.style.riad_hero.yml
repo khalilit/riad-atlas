@@ -1,0 +1,21 @@
+uuid: d91a1530-7726-433e-b119-d1449d588864
+langcode: fr
+status: true
+dependencies: {  }
+name: riad_hero
+label: 'Hero (2000 px de large)'
+effects:
+  -
+    uuid: ''
+    id: image_scale
+    weight: 1
+    data:
+      width: 2000
+      height: null
+      upscale: false
+  -
+    uuid: ''
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp

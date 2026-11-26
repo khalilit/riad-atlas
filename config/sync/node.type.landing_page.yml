@@ -1,0 +1,11 @@
+uuid: 7c6990ae-0edc-4787-a72a-a75be2eb33d3
+langcode: fr
+status: true
+dependencies: {  }
+name: 'Page éditoriale'
+type: landing_page
+description: 'Page composée de sections (hero, présentation, sélections, éditorial, appel à l’action), par exemple la page d’accueil.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,22 @@
+uuid: 1854eec1-ef4a-47f0-a707-6c90a74aae84
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.presentation
+  module:
+    - text
+id: paragraph.presentation.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: presentation
+label: Texte
+description: 'Deux paragraphes courts s’affichent en deux colonnes.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

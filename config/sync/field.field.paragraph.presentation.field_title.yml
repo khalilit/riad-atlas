@@ -1,0 +1,19 @@
+uuid: 724aadc3-48e8-41db-a5db-9e16951640bf
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.presentation
+id: paragraph.presentation.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: presentation
+label: Titre
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

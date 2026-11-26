@@ -1,0 +1,27 @@
+uuid: 931e5c6a-bf73-4ddc-ac2a-3f1be0919d4b
+langcode: fr
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_source
+field_name: field_source
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: rooms_featured
+      label: 'Chambres à la une'
+    -
+      value: services_featured
+      label: 'Services à la une'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

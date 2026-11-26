@@ -1,0 +1,19 @@
+uuid: d64c7181-fd32-4ad1-a9d8-a27e3723bc77
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_summary
+    - paragraphs.paragraphs_type.cta
+id: paragraph.cta.field_summary
+field_name: field_summary
+entity_type: paragraph
+bundle: cta
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

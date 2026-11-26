@@ -1,0 +1,51 @@
+uuid: 4a7a7e09-61c1-43fb-a2ab-aa363ea53bc3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sections
+    - node.type.landing_page
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.editorial
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.presentation
+    - paragraphs.paragraphs_type.selection
+  module:
+    - entity_reference_revisions
+id: node.landing_page.field_sections
+field_name: field_sections
+entity_type: node
+bundle: landing_page
+label: Sections
+description: 'Ajoutez, modifiez, supprimez ou réordonnez les sections (glisser-déposer).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+      presentation: presentation
+      selection: selection
+      editorial: editorial
+      cta: cta
+    negate: 0
+    target_bundles_drag_drop:
+      cta:
+        weight: 5
+        enabled: true
+      editorial:
+        weight: 4
+        enabled: true
+      hero:
+        weight: 1
+        enabled: true
+      presentation:
+        weight: 2
+        enabled: true
+      selection:
+        weight: 3
+        enabled: true
+field_type: entity_reference_revisions

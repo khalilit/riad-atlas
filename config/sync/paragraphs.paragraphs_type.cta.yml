@@ -1,0 +1,10 @@
+uuid: 1156daf9-9187-44a9-9ada-ca5759e237db
+langcode: fr
+status: true
+dependencies: {  }
+id: cta
+label: 'Appel à l’action'
+icon_uuid: null
+icon_default: null
+description: 'Bandeau final avec un ou deux liens.'
+behavior_plugins: {  }

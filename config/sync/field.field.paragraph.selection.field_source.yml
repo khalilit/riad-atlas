@@ -1,0 +1,21 @@
+uuid: 7c219bbb-f242-4412-94e8-5ed5bb4ca116
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_source
+    - paragraphs.paragraphs_type.selection
+  module:
+    - options
+id: paragraph.selection.field_source
+field_name: field_source
+entity_type: paragraph
+bundle: selection
+label: 'Contenu affiché'
+description: 'Les éléments sont choisis automatiquement (cases « mis en avant » des chambres ou services).'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string
