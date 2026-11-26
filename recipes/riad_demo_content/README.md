@@ -1,7 +1,7 @@
 # Riad Atlas - contenu de démonstration
 
 5 chambres, 6 services, 12 termes (types de chambres, équipements), **la page d'accueil**
-(page éditoriale de 6 sections), **2 blocs Hero** (pages `/chambres` et `/services`), 13 médias avec
+(page éditoriale de 6 sections), **3 blocs Hero** (pages `/chambres`, `/services` et `/contact`), **2 blocs simples** (coordonnées et mention de confidentialité de `/contact`, cette dernière désactivée), 13 médias avec
 leurs images et 12 alias d'URL. **Contenu de démonstration : à supprimer avant la mise en production.**
 
 Ce sont du **contenu** (pas de la configuration) : `config:export` ne peut pas les porter.
@@ -34,7 +34,7 @@ Précautions :
 
 * seuls les UUID listés dans `content/` sont concernés : les autres contenus ne sont jamais touchés ;
 * les catégories de services appartiennent à `riad_service_categories` et sont **conservées** ;
-* les **blocs Hero** (`/chambres`, `/services`), leurs paragraphes et leurs images sont de la structure du
+* les **blocs Hero** (`/chambres`, `/services`, `/contact`), les **blocs simples** de `/contact`, les paragraphes et les images des Hero sont de la structure du
   site, pas du contenu de démo : le reset les **conserve** (supprimer leur contenu supprimerait aussi leur
   placement, qui est de la configuration) ;
 * les paragraphes de la page d'accueil sont supprimés **explicitement** (Entity Reference Revisions ne les
@@ -88,7 +88,7 @@ make drush c="content:export node --bundle=room --bundle=service --with-dependen
 # ils sont déjà fournis par la recette riad_service_categories (mêmes UUID).
 ```
 
-* **Accueil et blocs Hero** (ne pas utiliser `content:export` : le cœur n'exporte comme références portables
+* **Accueil, blocs Hero et blocs simples** (ne pas utiliser `content:export` : le cœur n'exporte comme références portables
   que les champs `entity_reference`, `file` et `image`, pas ceux de Paragraphs) :
 
 ```bash
