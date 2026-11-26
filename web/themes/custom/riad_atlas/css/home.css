@@ -1,39 +1,217 @@
 /**
  * @file
- * Home page (view riad_home). The text itself lives in the view's header
- * area (config); only its layout is styled here. Buttons reuse Olivero's
- * .button classes, already recoloured by tokens.css.
+ * Home page (view riad_home, template page--front.html.twig).
+ *
+ * The texts live in the view's header areas (config); only their layout is
+ * styled here. Sections, in order: hero, introduction, rooms selection,
+ * experience, services selection, final call to action. The selections are
+ * the "block_featured" displays of the rooms and services views and reuse the
+ * card styles of cards.css.
  */
 
-.view-id-riad_home .riad-home__lead {
-  max-width: 40rem;
-  margin-block: 0 2rem;
-  color: var(--riad-green);
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.5;
+/* Olivero keeps a 90px column on the left of the main area (empty social
+ * bar) and a top padding: the front page uses the full width instead. */
+.path-frontpage .main-content {
+  width: 100%;
 }
 
-.view-id-riad_home .riad-home__tiles {
+.path-frontpage .social-bar {
+  display: none;
+}
+
+.riad-front {
+  padding-block-start: 0;
+}
+
+/* The main area of the front page has no container: each section manages its
+ * own width. Olivero's content region is a grid, flatten it here. */
+.riad-front .region--content,
+.riad-front .region--content > .block,
+.riad-front .region--content .view-id-riad_home {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.view-id-riad_home .view-header > * {
+  width: min(100% - 2 * var(--riad-gutter), var(--riad-wide));
+  margin-inline: auto;
+}
+
+/* Full-bleed bands. */
+.view-id-riad_home .view-header > .riad-hero,
+.view-id-riad_home .view-header > .riad-experience,
+.view-id-riad_home .view-header > .riad-cta {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* Hero: immersive picture, text on a solid panel (always readable). */
+.riad-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(30rem, 80vh, 46rem);
+  padding: clamp(1.25rem, 5vw, 4rem) var(--riad-gutter);
+  background: var(--riad-green) url("../images/hero-patio.webp") center / cover no-repeat;
+}
+
+.riad-hero__panel {
+  max-width: 34rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-inline-start: 4px solid var(--riad-terracotta);
+  background-color: rgb(246 241 232 / 96%);
+}
+
+.riad-hero__panel h1 {
+  margin-block: 0 1rem;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+}
+
+.riad-hero__lead {
+  margin-block: 0 1.75rem;
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+  line-height: 1.6;
+}
+
+.riad-hero__panel p:last-child {
+  margin-block-end: 0;
+}
+
+/* Honest label: the pictures of this demo are illustrations. */
+.riad-hero__credit,
+.riad-experience__visual span {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  background-color: rgb(27 51 40 / 88%);
+  color: var(--riad-ivory);
+  font-size: var(--font-size-xxs);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+/* Generic section. */
+.riad-section {
+  padding-block: var(--riad-space) 2.5rem;
+}
+
+.riad-section h2,
+.riad-experience h2,
+.riad-cta h2 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.riad-section__lead {
+  max-width: 42rem;
+  margin-block: 0;
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+}
+
+.riad-section--head {
+  padding-block-end: 2rem;
+}
+
+.riad-intro {
+  max-width: 52rem;
+  text-align: center;
+}
+
+.riad-intro__cols {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 1.5rem;
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+  text-align: start;
+}
+
+@media (min-width: 48rem) {
+  .riad-intro__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.riad-section__more {
+  margin-block: 2.5rem 0;
+  text-align: center;
+}
+
+/* Experience: picture and text side by side on a sand band. */
+.riad-experience {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  margin-block-start: var(--riad-space);
+  background-color: var(--riad-sand);
 }
 
-@media (min-width: 40rem) {
-  .view-id-riad_home .riad-home__tiles {
+@media (min-width: 56rem) {
+  .riad-experience {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.view-id-riad_home .riad-home__tile {
-  padding: 1.5rem;
-  border: 1px solid var(--riad-sand-line);
-  border-radius: var(--riad-radius);
-  background-color: var(--riad-ivory-card);
+.riad-experience__visual {
+  position: relative;
+  min-height: 22rem;
+  background: var(--riad-green) url("../images/experience-patio.webp") center / cover no-repeat;
 }
 
-.view-id-riad_home .riad-home__tile h2 {
-  margin-block-start: 0;
-  font-size: 1.5rem;
+.riad-experience__text {
+  align-self: center;
+  max-width: 38rem;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--riad-gutter);
+}
+
+.riad-experience__text p:not(.riad-eyebrow) {
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+}
+
+/* Spacing between the selection blocks and the following section. */
+.view-id-riad_home .view-header > .view {
+  margin-block-end: 0.5rem;
+}
+
+/* Final call to action. */
+.riad-cta {
+  margin-block-start: var(--riad-space);
+  padding: var(--riad-space) var(--riad-gutter);
+  background-color: var(--riad-green);
+  color: var(--riad-ivory);
+  text-align: center;
+}
+
+.riad-cta h2 {
+  color: var(--riad-ivory);
+}
+
+.riad-cta p {
+  max-width: 38rem;
+  margin-inline: auto;
+  color: var(--riad-sand);
+  font-size: var(--font-size-l);
+}
+
+.riad-cta .riad-btn {
+  margin-block: 0.5rem;
+  margin-inline: 0.5rem;
+}
+
+.riad-link-light {
+  display: inline-block;
+  margin-inline: 0.5rem;
+  color: var(--riad-ivory);
+  text-underline-offset: 0.25em;
+}
+
+.riad-cta a:focus-visible {
+  outline-color: var(--riad-ivory);
 }

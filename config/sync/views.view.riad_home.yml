@@ -2,13 +2,16 @@ uuid: 3167c3b6-2f50-4026-b298-20f68db9c262
 langcode: fr
 status: true
 dependencies:
+  config:
+    - views.view.riad_rooms
+    - views.view.riad_services
   module:
     - node
     - user
 id: riad_home
 label: Accueil
 module: views
-description: "Page d'accueil : le texte est dans la zone d'en-tête. Le filtre nid = 0 ne retourne jamais de contenu, la vue n'affiche que cet en-tête."
+description: "Accueil : les sections sont dans les zones d'en-tête (textes) et incluent les sélections de chambres et services. Le filtre nid = 0 ne retourne jamais de contenu. Le display block_footer fournit le pied de page."
 tag: ''
 base_table: node_field_data
 base_field: nid
@@ -19,7 +22,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Bienvenue au Riad Atlas'
+      title: 'Riad à Marrakech'
       fields:
         title:
           id: title
@@ -75,8 +78,8 @@ display:
         options: {  }
       relationships: {  }
       header:
-        area:
-          id: area
+        hero:
+          id: hero
           table: views
           field: area
           relationship: none
@@ -85,24 +88,216 @@ display:
           plugin_id: text
           empty: true
           content:
-            value: |
-              <p class="riad-home__lead">Un riad marocain contemporain à Marrakech : des chambres au calme, des services à la carte et un accueil attentionné.</p>
-              <div class="riad-home__tiles">
-                <section class="riad-home__tile">
-                  <h2>Nos chambres</h2>
-                  <p>Des chambres pensées pour le repos, du séjour en couple à la famille. Consultez leur capacité, leur surface et leur tarif.</p>
-                  <p><a class="button button--primary" href="/chambres">Découvrir les chambres</a></p>
-                </section>
-                <section class="riad-home__tile">
-                  <h2>Nos services</h2>
-                  <p>Restauration, bien-être, transport, loisirs et confort : retrouvez ce qui est inclus dans le séjour et ce qui se réserve à la carte.</p>
-                  <p><a class="button button--primary" href="/services">Découvrir les services</a></p>
-                </section>
-              </div>
+            value: |-
+              <section class="riad-hero">
+                <div class="riad-hero__panel">
+                  <p class="riad-eyebrow">Riad à Marrakech</p>
+                  <h1>Le calme d’un patio, dans un riad contemporain</h1>
+                  <p class="riad-hero__lead">Des chambres lumineuses, des services à la carte et l’art de recevoir à la marocaine.</p>
+                  <p><a class="riad-btn" href="/chambres">Découvrir nos chambres</a></p>
+                </div>
+                <p class="riad-hero__credit">Illustration de démonstration</p>
+              </section>
+            format: full_html
+          tokenize: false
+        intro:
+          id: intro
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <section class="riad-section riad-intro">
+                <p class="riad-eyebrow">Bienvenue</p>
+                <h2>Une maison d’hôtes pensée pour prendre son temps</h2>
+                <div class="riad-intro__cols">
+                  <p>Le Riad Atlas Marrakech s’organise autour d’un patio : zellige, lanternes, bois sculpté et lumière douce rythment les journées.</p>
+                  <p>Chambres et suites, petit-déjeuner servi dans le patio, hammam et excursions : chaque détail est pensé pour un séjour serein.</p>
+                </div>
+              </section>
+            format: full_html
+          tokenize: false
+        rooms_head:
+          id: rooms_head
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <section class="riad-section riad-section--head">
+                <p class="riad-eyebrow">Hébergement</p>
+                <h2>Nos chambres et suites</h2>
+                <p class="riad-section__lead">Une sélection de nos chambres, avec leur capacité, leur surface et leur tarif par nuit.</p>
+              </section>
+            format: full_html
+          tokenize: false
+        rooms:
+          id: rooms
+          table: views
+          field: view
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: view
+          empty: true
+          view_to_insert: 'riad_rooms:block_featured'
+          inherit_arguments: false
+        rooms_foot:
+          id: rooms_foot
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: '<p class="riad-section__more"><a class="riad-btn riad-btn--outline" href="/chambres">Voir toutes les chambres</a></p>'
+            format: full_html
+          tokenize: false
+        experience:
+          id: experience
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <section class="riad-experience">
+                <div class="riad-experience__visual" aria-hidden="true"><span>Illustration de démonstration</span></div>
+                <div class="riad-experience__text">
+                  <p class="riad-eyebrow">L’expérience</p>
+                  <h2>Le patio, cœur de la maison</h2>
+                  <p>Autour de la fontaine, les arcades s’ouvrent sur les chambres. C’est là que se prennent le petit-déjeuner, le thé à la menthe de bienvenue ou un moment de calme.</p>
+                  <p>Matières naturelles, zellige et artisanat marocain composent une ambiance chaleureuse, sobre et élégante.</p>
+                </div>
+              </section>
+            format: full_html
+          tokenize: false
+        services_head:
+          id: services_head
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <section class="riad-section riad-section--head">
+                <p class="riad-eyebrow">Services</p>
+                <h2>Pour que le séjour soit complet</h2>
+                <p class="riad-section__lead">Restauration, bien-être, transport ou excursion : certains services sont inclus, d’autres se réservent à la carte.</p>
+              </section>
+            format: full_html
+          tokenize: false
+        services:
+          id: services
+          table: views
+          field: view
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: view
+          empty: true
+          view_to_insert: 'riad_services:block_featured'
+          inherit_arguments: false
+        services_foot:
+          id: services_foot
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: '<p class="riad-section__more"><a class="riad-btn riad-btn--outline" href="/services">Voir tous les services</a></p>'
+            format: full_html
+          tokenize: false
+        cta:
+          id: cta
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <section class="riad-cta">
+                <h2>Prêt à choisir votre chambre ?</h2>
+                <p>Découvrez les chambres et suites du Riad Atlas, leurs équipements et leurs tarifs.</p>
+                <p><a class="riad-btn riad-btn--light" href="/chambres">Découvrir nos chambres</a> <a class="riad-link-light" href="/services">Découvrir les services</a></p>
+              </section>
             format: full_html
           tokenize: false
       footer: {  }
       display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  block_footer:
+    id: block_footer
+    display_title: 'Pied de page'
+    display_plugin: block
+    position: 2
+    display_options:
+      title: ''
+      defaults:
+        title: false
+        header: false
+      display_description: ''
+      header:
+        footer:
+          id: footer
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: |-
+              <div class="riad-footer">
+                <div class="riad-footer__brand">
+                  <p class="riad-footer__name">Riad Atlas Marrakech</p>
+                  <p>Un riad contemporain à Marrakech : chambres, services et art de recevoir.</p>
+                  <p class="riad-footer__note">Site de démonstration : contenus et illustrations fictifs.</p>
+                </div>
+                <nav class="riad-footer__nav" aria-labelledby="riad-footer-nav-title">
+                  <h2 class="riad-footer__title" id="riad-footer-nav-title">Découvrir</h2>
+                  <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/chambres">Chambres</a></li>
+                    <li><a href="/services">Services</a></li>
+                  </ul>
+                </nav>
+              </div>
+            format: full_html
+          tokenize: false
+      display_extenders: {  }
+      block_description: 'Riad Atlas : pied de page'
+      block_category: 'Riad Atlas'
     cache_metadata:
       max-age: -1
       contexts:

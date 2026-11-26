@@ -6,3 +6,4 @@ global:
       css/header.css: {}
       css/cards.css: {}
       css/home.css: {}
+      css/footer.css: {}

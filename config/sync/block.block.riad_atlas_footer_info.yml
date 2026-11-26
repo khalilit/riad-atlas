@@ -1,0 +1,24 @@
+uuid: d88f5514-cca7-43c4-9b8e-17c95adad4fd
+langcode: fr
+status: true
+dependencies:
+  config:
+    - views.view.riad_home
+  module:
+    - views
+  theme:
+    - riad_atlas
+id: riad_atlas_footer_info
+theme: riad_atlas
+region: footer_top
+weight: -10
+provider: null
+plugin: 'views_block:riad_home-block_footer'
+settings:
+  id: 'views_block:riad_home-block_footer'
+  label: 'Pied de page'
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility: {  }

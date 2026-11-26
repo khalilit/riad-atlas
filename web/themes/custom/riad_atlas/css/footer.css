@@ -1,0 +1,82 @@
+/**
+ * @file
+ * Footer: deep green band with the brand and a secondary navigation.
+ * The content is the "block_footer" display of the riad_home view, placed in
+ * the footer_top region.
+ */
+
+.site-footer {
+  background: var(--riad-green-deep);
+  color: var(--riad-ivory);
+}
+
+/* Olivero's black left strip (same specificity as its own rule). */
+body:not(.is-always-mobile-nav) .site-footer {
+  border-inline-start-color: var(--riad-terracotta);
+}
+
+.site-footer a {
+  color: var(--riad-sand);
+}
+
+.site-footer a:hover {
+  color: var(--riad-ivory);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--riad-ivory);
+}
+
+.riad-footer {
+  display: grid;
+  gap: 2rem;
+  padding-block: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .riad-footer {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.riad-footer__name {
+  margin-block: 0 0.75rem;
+  color: var(--riad-ivory);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.riad-footer p {
+  max-width: 34rem;
+  color: var(--riad-sand);
+}
+
+.riad-footer__note {
+  font-size: var(--font-size-s);
+}
+
+.riad-footer__title {
+  margin-block: 0 0.75rem;
+  color: var(--riad-ivory);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.riad-footer__nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riad-footer__nav li {
+  margin-block: 0.4rem;
+}
+
+.site-footer .block-system-powered-by-block {
+  color: var(--riad-sand);
+}
