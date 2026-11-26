@@ -22,18 +22,18 @@ default:
       value: true
   field_eyebrow:
     -
-      value: Hébergement
+      value: 'Nos chambres'
   field_link:
     -
       uri: 'internal:/chambres'
-      title: 'Voir toutes les chambres'
+      title: 'Découvrir nos chambres'
       options: {  }
   field_source:
     -
       value: rooms_featured
   field_summary:
     -
-      value: 'Une sélection de nos chambres, avec leur capacité, leur surface et leur tarif par nuit.'
+      value: "Après une journée à explorer les ruelles de la médina et les trésors de la ville, retrouvez le calme et le confort de votre chambre.\n\nDécouvrez nos chambres et choisissez celle qui accompagnera votre séjour."
   field_title:
     -
-      value: 'Nos chambres et suites'
+      value: 'Votre espace de repos à Marrakech'

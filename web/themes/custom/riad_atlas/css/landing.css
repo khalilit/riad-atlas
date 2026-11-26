@@ -230,3 +230,37 @@
 .riad-actions__secondary {
   margin-inline: 0;
 }
+
+/* Multi-paragraph summaries (one <p> per line of the field). */
+.riad-hero__lead + .riad-hero__lead,
+.riad-section__lead + .riad-section__lead,
+.riad-cta p + p {
+  margin-block-start: 1rem;
+}
+
+/* Anchor targets sit below the sticky header (e.g. #notre-maison). */
+.riad-presentation[id],
+.riad-anchor {
+  scroll-margin-block-start: 6rem;
+}
+
+/* Introduction at the top of a listing page (rooms, services). */
+.riad-listing-intro {
+  max-width: var(--riad-measure);
+  margin-block: 0 var(--riad-space);
+}
+
+.riad-listing-intro h2 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  text-wrap: balance;
+}
+
+.riad-listing-intro p {
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+}
+
+.riad-listing-intro .riad-btn {
+  margin-block-start: 0.5rem;
+}

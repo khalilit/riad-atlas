@@ -5,6 +5,9 @@
  * two columns on wide screens) and an optional picture.
  */
 #}
+{# The eyebrow doubles as the anchor: "Notre maison" -> #notre-maison. #}
+{% set anchor = paragraph.field_eyebrow.value ? (paragraph.field_eyebrow.value|clean_id) : '' %}
+{% if anchor %}{% set attributes = attributes.setAttribute('id', anchor) %}{% endif %}
 <section{{ attributes.addClass('riad-section', 'riad-presentation', 'riad-wrap') }}>
   {% if paragraph.field_eyebrow.value %}
     <p class="riad-eyebrow">{{ paragraph.field_eyebrow.value }}</p>

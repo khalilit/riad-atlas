@@ -33,15 +33,15 @@ default:
       entity: e515192c-2fa6-4da8-9e0d-6d1ccb836520
   field_link:
     -
-      uri: 'internal:/chambres'
-      title: 'Découvrir nos chambres'
+      uri: 'internal:#notre-maison'
+      title: 'Découvrez le Riad'
       options: {  }
   field_summary:
     -
-      value: 'Des chambres lumineuses, des services à la carte et l’art de recevoir à la marocaine.'
+      value: "Découvrez le charme d’un riad authentique où l’hospitalité marocaine et la douceur de vivre vous invitent à profiter pleinement de votre séjour.\n\nQue vous voyagiez en couple, en famille ou entre amis, le Riad Atlas vous accueille dans une atmosphère conviviale et chaleureuse."
   field_title:
     -
-      value: 'Le calme d’un patio, dans un riad contemporain'
+      value: 'Bienvenue chez vous, au cœur de Marrakech'
   field_variant:
     -
       value: full

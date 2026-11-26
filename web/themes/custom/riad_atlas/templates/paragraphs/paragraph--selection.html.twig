@@ -14,7 +14,9 @@
     {% endif %}
     <h2>{{ paragraph.field_title.value }}</h2>
     {% if paragraph.field_summary.value %}
-      <p class="riad-section__lead">{{ paragraph.field_summary.value }}</p>
+      {% for line in paragraph.field_summary.value|replace({"\r": ''})|split("\n") %}
+        {% if line|trim %}<p class="riad-section__lead">{{ line }}</p>{% endif %}
+      {% endfor %}
     {% endif %}
   </div>
   <div class="riad-wrap riad-selection__list">{{ selection_view }}</div>

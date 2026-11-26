@@ -50,7 +50,7 @@ body:not(.is-always-mobile-nav) .site-footer {
 
 @media (min-width: 48rem) {
   .riad-footer {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -81,6 +81,10 @@ body:not(.is-always-mobile-nav) .site-footer {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+.riad-footer__contact p {
+  margin-block: 0;
 }
 
 .riad-footer__nav ul {

@@ -22,17 +22,17 @@ default:
       value: true
   field_link:
     -
-      uri: 'internal:/chambres'
-      title: 'Découvrir nos chambres'
+      uri: 'internal:/contact'
+      title: 'Nous contacter'
       options: {  }
   field_link_secondary:
     -
-      uri: 'internal:/services'
-      title: 'Découvrir les services'
+      uri: 'internal:#notre-maison'
+      title: 'Découvrir le riad'
       options: {  }
   field_summary:
     -
-      value: 'Découvrez les chambres et suites du Riad Atlas, leurs équipements et leurs tarifs.'
+      value: "Un séjour en amoureux, des vacances en famille ou une escapade entre amis ? Le Riad Atlas vous ouvre ses portes pour découvrir Marrakech dans une ambiance chaleureuse et authentique.\n\nPréparez votre séjour et contactez-nous pour organiser votre venue."
   field_title:
     -
-      value: 'Prêt à choisir votre chambre ?'
+      value: 'Nous serons heureux de vous accueillir'

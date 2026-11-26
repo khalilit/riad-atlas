@@ -22,18 +22,18 @@ default:
       value: true
   field_eyebrow:
     -
-      value: Services
+      value: 'Nos services'
   field_link:
     -
       uri: 'internal:/services'
-      title: 'Voir tous les services'
+      title: 'Découvrir nos services'
       options: {  }
   field_source:
     -
       value: services_featured
   field_summary:
     -
-      value: 'Restauration, bien-être, transport ou excursion : certains services sont inclus, d’autres se réservent à la carte.'
+      value: "Parce que chaque voyage est différent, nous souhaitons vous proposer des moments de détente et des services qui rendent votre séjour plus agréable.\n\nDécouvrez les services du Riad Atlas et laissez-vous guider par vos envies."
   field_title:
     -
-      value: 'Pour que le séjour soit complet'
+      value: 'Des attentions pour profiter pleinement de votre séjour'

@@ -19,7 +19,9 @@
     {% endif %}
     <{{ tag }} class="riad-hero__title">{{ paragraph.field_title.value }}</{{ tag }}>
     {% if paragraph.field_summary.value %}
-      <p class="riad-hero__lead">{{ paragraph.field_summary.value }}</p>
+      {% for line in paragraph.field_summary.value|replace({"\r": ''})|split("\n") %}
+        {% if line|trim %}<p class="riad-hero__lead">{{ line }}</p>{% endif %}
+      {% endfor %}
     {% endif %}
     {% if paragraph.field_link.uri %}
       <div class="riad-actions">{{ content.field_link }}</div>

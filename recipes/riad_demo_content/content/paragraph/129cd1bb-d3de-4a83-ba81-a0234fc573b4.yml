@@ -27,7 +27,7 @@ default:
       value: 'Illustration de démonstration'
   field_eyebrow:
     -
-      value: L’expérience
+      value: 'L’esprit de Marrakech'
   field_image:
     -
       entity: 4010e8e5-8223-4276-8ced-3e730d9f312f
@@ -36,8 +36,8 @@ default:
       value: left
   field_text:
     -
-      value: '<p>Autour de la fontaine, les arcades s’ouvrent sur les chambres. C’est là que se prennent le petit-déjeuner, le thé à la menthe de bienvenue ou un moment de calme.</p><p>Matières naturelles, zellige et artisanat marocain composent une ambiance chaleureuse, sobre et élégante.</p>'
+      value: "<p>Marrakech se découvre au détour d’une ruelle, autour d’un thé à la menthe, dans la beauté de son artisanat et la richesse de ses traditions.</p><p>Profitez de votre séjour pour découvrir la médina, rencontrer ses habitants, goûter aux saveurs locales et créer de beaux souvenirs avec ceux qui vous accompagnent.</p>"
       format: basic_html
   field_title:
     -
-      value: 'Le patio, cœur de la maison'
+      value: 'Vivez Marrakech à votre rythme'
