@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: 01ce786e-7982-4da3-9109-5704e2acfa72
+  bundle: hero
+  default_langcode: fr
+  depends:
+    d5fefd98-a5ac-4836-a635-b9822cd58b7a: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: block_content
+  parent_field_name:
+    -
+      value: field_hero
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Illustration de démonstration'
+  field_eyebrow:
+    -
+      value: Hébergement
+  field_image:
+    -
+      entity: d5fefd98-a5ac-4836-a635-b9822cd58b7a
+  field_summary:
+    -
+      value: 'Du séjour en couple à la famille, chaque chambre s’ouvre sur la lumière du patio.'
+  field_title:
+    -
+      value: 'Des chambres autour du patio'
+  field_variant:
+    -
+      value: compact

@@ -1,0 +1,47 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: ac1fd2ae-abde-4814-b2b0-4f2ff84ce0f1
+  bundle: hero
+  default_langcode: fr
+  depends:
+    e515192c-2fa6-4da8-9e0d-6d1ccb836520: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Illustration de démonstration'
+  field_eyebrow:
+    -
+      value: 'Riad à Marrakech'
+  field_image:
+    -
+      entity: e515192c-2fa6-4da8-9e0d-6d1ccb836520
+  field_link:
+    -
+      uri: 'internal:/chambres'
+      title: 'Découvrir nos chambres'
+      options: {  }
+  field_summary:
+    -
+      value: 'Des chambres lumineuses, des services à la carte et l’art de recevoir à la marocaine.'
+  field_title:
+    -
+      value: 'Le calme d’un patio, dans un riad contemporain'
+  field_variant:
+    -
+      value: full

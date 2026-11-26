@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 4010e8e5-8223-4276-8ced-3e730d9f312f
+  bundle: image
+  default_langcode: fr
+  depends:
+    19a0a449-e980-4084-aa00-4f481b6c53e8: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Patio et fontaine (expérience)'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : grande arche ouverte sur un patio avec une fontaine, deux orangers et des palmiers.'
+      title: ''
+      width: 0
+      height: 0
+      entity: 19a0a449-e980-4084-aa00-4f481b6c53e8

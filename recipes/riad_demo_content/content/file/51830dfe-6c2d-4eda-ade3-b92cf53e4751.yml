@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 51830dfe-6c2d-4eda-ade3-b92cf53e4751
+  default_langcode: fr
+default:
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: hero-patio.webp
+  uri:
+    -
+      value: 'public://demo/hero-patio.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 97318
+  status:
+    -
+      value: true

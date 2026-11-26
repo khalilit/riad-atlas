@@ -1,0 +1,43 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: 129cd1bb-d3de-4a83-ba81-a0234fc573b4
+  bundle: editorial
+  default_langcode: fr
+  depends:
+    4010e8e5-8223-4276-8ced-3e730d9f312f: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Illustration de démonstration'
+  field_eyebrow:
+    -
+      value: L’expérience
+  field_image:
+    -
+      entity: 4010e8e5-8223-4276-8ced-3e730d9f312f
+  field_image_position:
+    -
+      value: left
+  field_text:
+    -
+      value: '<p>Autour de la fontaine, les arcades s’ouvrent sur les chambres. C’est là que se prennent le petit-déjeuner, le thé à la menthe de bienvenue ou un moment de calme.</p><p>Matières naturelles, zellige et artisanat marocain composent une ambiance chaleureuse, sobre et élégante.</p>'
+      format: basic_html
+  field_title:
+    -
+      value: 'Le patio, cœur de la maison'

@@ -1,0 +1,39 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: 0ab942f0-08e2-4b34-9568-8aea2b8daa93
+  bundle: selection
+  default_langcode: fr
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_eyebrow:
+    -
+      value: Services
+  field_link:
+    -
+      uri: 'internal:/services'
+      title: 'Voir tous les services'
+      options: {  }
+  field_source:
+    -
+      value: services_featured
+  field_summary:
+    -
+      value: 'Restauration, bien-être, transport ou excursion : certains services sont inclus, d’autres se réservent à la carte.'
+  field_title:
+    -
+      value: 'Pour que le séjour soit complet'

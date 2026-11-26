@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: 6be4829b-dd21-48c2-9ce4-84a5f770ba8b
+  bundle: hero
+  default_langcode: fr
+  depends:
+    a93b16ec-6c3f-4fe7-8e76-029a3621a9e8: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: block_content
+  parent_field_name:
+    -
+      value: field_hero
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Illustration de démonstration'
+  field_eyebrow:
+    -
+      value: Services
+  field_image:
+    -
+      entity: a93b16ec-6c3f-4fe7-8e76-029a3621a9e8
+  field_summary:
+    -
+      value: 'Restauration, bien-être, transport ou excursion : certains services sont inclus, d’autres se réservent à la carte.'
+  field_title:
+    -
+      value: 'Un séjour complet'
+  field_variant:
+    -
+      value: compact

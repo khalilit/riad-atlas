@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: e515192c-2fa6-4da8-9e0d-6d1ccb836520
+  bundle: image
+  default_langcode: fr
+  depends:
+    51830dfe-6c2d-4eda-ade3-b92cf53e4751: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Illustration — Patio du riad (accueil)'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Illustration de démonstration : patio d’un riad avec une fontaine centrale, des arcades, des orangers en pots et des lanternes suspendues.'
+      title: ''
+      width: 0
+      height: 0
+      entity: 51830dfe-6c2d-4eda-ade3-b92cf53e4751

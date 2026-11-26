@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: dd711dc8-f876-4be8-b0d1-2e7110eac543
+  bundle: presentation
+  default_langcode: fr
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_eyebrow:
+    -
+      value: Bienvenue
+  field_text:
+    -
+      value: '<p>Le Riad Atlas Marrakech s’organise autour d’un patio : zellige, lanternes, bois sculpté et lumière douce rythment les journées.</p><p>Chambres et suites, petit-déjeuner servi dans le patio, hammam et excursions : chaque détail est pensé pour un séjour serein.</p>'
+      format: basic_html
+  field_title:
+    -
+      value: 'Une maison d’hôtes pensée pour prendre son temps'

@@ -1,0 +1,38 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: a3b4eba0-f434-4398-b89b-b0745ce3165c
+  bundle: cta
+  default_langcode: fr
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_link:
+    -
+      uri: 'internal:/chambres'
+      title: 'Découvrir nos chambres'
+      options: {  }
+  field_link_secondary:
+    -
+      uri: 'internal:/services'
+      title: 'Découvrir les services'
+      options: {  }
+  field_summary:
+    -
+      value: 'Découvrez les chambres et suites du Riad Atlas, leurs équipements et leurs tarifs.'
+  field_title:
+    -
+      value: 'Prêt à choisir votre chambre ?'

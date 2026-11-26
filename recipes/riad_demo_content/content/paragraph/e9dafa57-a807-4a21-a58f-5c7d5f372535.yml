@@ -1,0 +1,39 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: e9dafa57-a807-4a21-a58f-5c7d5f372535
+  bundle: selection
+  default_langcode: fr
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_eyebrow:
+    -
+      value: Hébergement
+  field_link:
+    -
+      uri: 'internal:/chambres'
+      title: 'Voir toutes les chambres'
+      options: {  }
+  field_source:
+    -
+      value: rooms_featured
+  field_summary:
+    -
+      value: 'Une sélection de nos chambres, avec leur capacité, leur surface et leur tarif par nuit.'
+  field_title:
+    -
+      value: 'Nos chambres et suites'
