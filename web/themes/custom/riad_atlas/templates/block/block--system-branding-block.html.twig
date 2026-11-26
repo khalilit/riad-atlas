@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Site branding block: Olivero's wrapper (.site-branding, same classes and
+ * block structure) with the Riad Atlas logo instead of the plain site name.
+ * The visible wordmark is the accessible name of the link.
+ */
+#}
+{% extends "block.html.twig" %}
+{% set attributes = attributes.addClass('site-branding') %}
+{% block content %}
+  <div class="site-branding__inner">
+    {% include '@riad_atlas/components/logo.html.twig' only %}
+  </div>
+{% endblock %}

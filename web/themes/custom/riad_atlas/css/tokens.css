@@ -30,6 +30,12 @@
   --riad-text: #30271f;
   --riad-muted: #5c4e41;
 
+  /* Olivero stops the whole page at 1570px (page wrapper, sticky header,
+   * search, skip link) without centring it: on wider screens header, hero,
+   * bands and footer leave a blank strip on the right. 100% lets them follow
+   * the viewport (100vw would include the scrollbar and overflow). */
+  --max-bg-color: 100%;
+
   /* Shape and layout. */
   --riad-radius: 2px;
   /* One horizontal gutter for the whole site: Olivero's own container padding
@@ -37,7 +43,10 @@
    * --riad-edge is the distance between the viewport edge and the content
    * edge; use it as padding-inline on full-width bands. */
   --riad-gutter: var(--container-padding);
-  --riad-wide: 76rem;
+  /* Content width: 76rem at 1440px and below, growing with the screen up to
+   * 100rem, so wide screens are used without stretching the lines. */
+  --riad-wide: clamp(76rem, 80vw, 100rem);
+  --riad-measure: 42rem;
   --riad-edge: max(var(--riad-gutter), calc((100% - var(--riad-wide)) / 2));
   --riad-space: clamp(3.5rem, 7vw, 6rem);
 

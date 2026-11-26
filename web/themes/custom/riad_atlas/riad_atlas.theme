@@ -60,3 +60,27 @@ function riad_atlas_preprocess_node__service(array &$variables): void {
   }
   $variables['content']['riad_cache'] = ['#cache' => ['tags' => $tags]];
 }
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Favicon: the SVG mark for current browsers (the favicon.ico at the theme
+ * root, picked up automatically by Drupal, remains the fallback) and the
+ * Apple touch icon.
+ */
+function riad_atlas_page_attachments_alter(array &$attachments): void {
+  $path = '/' . \Drupal::service('extension.list.theme')->getPath('riad_atlas') . '/images/brand';
+  foreach ([
+    ['icon', 'image/svg+xml', 'favicon.svg', NULL],
+    ['apple-touch-icon', NULL, 'apple-touch-icon.png', '180x180'],
+  ] as [$rel, $type, $file, $sizes]) {
+    $link = ['rel' => $rel, 'href' => $path . '/' . $file];
+    if ($type) {
+      $link['type'] = $type;
+    }
+    if ($sizes) {
+      $link['sizes'] = $sizes;
+    }
+    $attachments['#attached']['html_head_link'][] = [$link];
+  }
+}

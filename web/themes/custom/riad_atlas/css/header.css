@@ -20,17 +20,47 @@
   background: var(--riad-green);
 }
 
-.site-branding__name,
-.site-branding__name a {
+/* Logo: arch mark + wordmark, ivory on the green block. */
+.riad-logo {
+  --riad-logo-accent: var(--riad-sand-line);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
   color: var(--riad-ivory);
+  text-decoration: none;
+}
+
+.riad-logo__mark {
+  flex: none;
+  width: clamp(1.75rem, 3vw, 2.5rem);
+  height: auto;
+}
+
+.riad-logo__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.riad-logo__name {
   font-family: var(--font-serif);
   font-size: clamp(1rem, 2vw, 1.375rem);
-  font-weight: 400;
   letter-spacing: 0.16em;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
-.site-branding__name a:hover {
+.riad-logo__place {
+  color: var(--riad-sand-line);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.riad-logo:hover .riad-logo__name {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }

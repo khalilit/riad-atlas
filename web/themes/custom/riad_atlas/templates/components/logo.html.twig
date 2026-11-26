@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Riad Atlas logo: the "Arche" mark (SVG, drawn with currentColor and a
+ * custom property for the accent) and the wordmark as real text, so it keeps
+ * the site fonts, scales with the page and stays readable by assistive
+ * technologies. Standalone SVG versions live in images/brand/.
+ *
+ * The visible wordmark ("Riad Atlas" + "Marrakech") is the accessible name of
+ * the link, so nothing is added for assistive technologies.
+ */
+#}
+<a href="{{ path('<front>') }}" rel="home" class="riad-logo" title="{{ 'Home'|t }}">
+  <svg class="riad-logo__mark" viewBox="0 0 100 120" width="40" height="48" aria-hidden="true" focusable="false">
+    <path d="M18 114V64A32 32 0 1 1 82 64V114" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M36 114V68A14 14 0 1 1 64 68V114Z" fill="var(--riad-logo-accent, #a95337)"/>
+  </svg>
+  <span class="riad-logo__text">
+    <span class="riad-logo__name">Riad Atlas</span>
+    <span class="riad-logo__place">Marrakech</span>
+  </span>
+</a>
