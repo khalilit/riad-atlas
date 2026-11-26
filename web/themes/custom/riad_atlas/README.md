@@ -1,48 +1,64 @@
 # Riad Atlas (sous-thème Olivero)
 
 Thème de Riad Atlas Marrakech, basé sur Olivero (thème de base, non modifié).
-Palette ivoire / vert profond / terracotta / sable, titres serif, sans JavaScript ni dépendance.
+Palette ivoire / vert profond / terracotta / sable, titres Lora, logo « Arche ».
+Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
+
+## Comment est construit le site
+
+| Pièce | Rôle |
+|---|---|
+| **Page d'accueil** | Nœud « Page éditoriale » (`landing_page`, alias `/accueil`) composé de **sections Paragraphs** : Hero, Présentation, Sélection, Section éditoriale, Appel à l'action. Le webmaster ajoute, modifie, supprime et réordonne les sections depuis l'administration. |
+| **Sélection** | Section qui affiche un affichage **existant** des vues (`riad_rooms` / `riad_services`, display `block_featured`) choisi dans une liste : le contenu des chambres et services n'est jamais dupliqué. La correspondance « valeur de la liste → vue » est `riad_atlas_preprocess_paragraph__selection()` dans `riad_atlas.theme`. |
+| **Hero réutilisable** | Un seul paragraphe `hero` (image, titre, texte, bouton, mention). Sur l'accueil c'est une section ; sur `/chambres` et `/services` c'est un bloc « Hero » (type de bloc `hero_block`, un champ qui contient un paragraphe `hero`) placé dans la région `hero`. Un seul gabarit, un seul CSS. |
+| **Bloc, paragraphe, Twig** | Le *bloc* dit **où** ça s'affiche (région, pages concernées) ; le *paragraphe* dit **quoi** (champs éditables, ordre) ; le *gabarit Twig* dit **comment** (HTML). |
+| **Anciens éléments** | La vue `riad_home` est conservée : elle fournit encore le pied de page (affichage `block_footer`) et peut servir de retour arrière. Son CSS est dans `home.css`. |
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
 | `riad_atlas.info.yml` | Déclare le thème, la bibliothèque `riad_atlas/global` et les régions (non héritées d'Olivero, redéclarées à l'identique). |
-| `riad_atlas.libraries.yml` | Bibliothèque `global` : charge les 7 CSS ci-dessous, dans cet ordre, sur toutes les pages. |
-| `riad_atlas.theme` | `riad_atlas_preprocess_breadcrumb()` : « Accueil > Chambres » sur les fiches chambre, « Accueil > Services » sur les fiches service (le fil d'Ariane par chemin ne connaît que « Accueil » pour `/chambre/...` et `/service/...`). La page courante n'y figure pas. |
-| `css/tokens.css` | Palette, largeurs, espacements ; surcharge les variables Olivero (`--color--primary-*`, gris chauds, `--color--white`). Rapports de contraste mesurés en commentaire. |
-| `css/base.css` | Fond, titres Lora, composants partagés `.riad-eyebrow` et `.riad-btn` (+ `--outline`, `--light`), élargissement des pages de listes et fiches, focus clavier, `prefers-reduced-motion`, astérisque des champs obligatoires. |
-| `css/header.css` | En-tête, bloc de marque vert, menu en petites capitales. |
-| `css/cards.css` | Grilles (1, 2 puis 3 colonnes à partir de 72 rem) et cartes des vues `riad_rooms` et `riad_services`, quel que soit le display (pages et sélections « à la une »). |
-| `css/home.css` | Accueil : hero, présentation, sections, expérience, appel à l'action. Utilise `images/hero-patio.webp` et `images/experience-patio.webp` (chemins relatifs `../images/`). |
-| `css/room.css` | Fiche chambre (`node--room--full`) : grille avec carte d'informations collante, galerie, équipements. |
-| `css/footer.css` | Pied de page vert profond et son contenu. |
-| `images/hero-patio.webp`, `images/experience-patio.webp` | Illustrations originales de démonstration du patio (pas des photographies), étiquetées « Illustration de démonstration » dans le texte de la vue d'accueil. Pour les remplacer, garder les noms de fichiers. |
-| `templates/layout/page--front.html.twig` | Copie de `page.html.twig` d'Olivero pour la page d'accueil : zone principale sans conteneur, sans fil d'Ariane ni titre de page (le hero porte l'unique `<h1>`). Garder l'en-tête et le pied de page synchronisés avec Olivero lors d'une montée de version. |
-| `templates/content/node--room--full.html.twig` | Fiche chambre : lit les champs du nœud (type, capacité, surface, couchages, tarif, équipements, descriptions) et les images de l'affichage. Les champs internes (référence, statut, mise en avant) ne sont jamais affichés. |
-| `config/install/` | Placement des 13 blocs du thème : copie de ceux d'Olivero plus `block.block.riad_atlas_footer_info`. |
+| `riad_atlas.libraries.yml` | `global` : les 9 CSS ci-dessous, dans l'ordre. `intro` : `css/intro.css` + `js/intro.js`, chargée par `page--front` seulement. |
+| `riad_atlas.theme` | Fil d'Ariane des fiches ; cache de la fiche service ; **favicon** (SVG + Apple touch icon) ; **hero** (`h1` sur l'accueil, `h2` ailleurs) ; **sélection** (vue intégrée) ; **drapeau de l'introduction** (script inline en `<head>`). |
+| `css/tokens.css` | Palette, gouttière (`--riad-gutter` = variable d'Olivero), largeur du contenu (`--riad-wide`, de 76 rem jusqu'à 100 rem selon l'écran), mesure de lecture (`--riad-measure`), et **`--max-bg-color: 100%`** : Olivero arrêtait toute la page à 1570 px sans la centrer (zone vide à droite sur grand écran). |
+| `css/base.css` | Fond, titres, boutons `.riad-btn`, mise en page des pages (zone principale pleine largeur), focus, mouvement réduit. |
+| `css/header.css` | En-tête, logo, menu. |
+| `css/cards.css` | Grilles et cartes des vues `riad_rooms` / `riad_services` (pages et sélections). |
+| `css/home.css` | Sections partagées (`.riad-section`, `.riad-experience`, `.riad-cta`) et ancienne vue d'accueil. |
+| `css/landing.css` | Pages éditoriales : conteneur `.riad-wrap`, hero (`<img>` en `object-fit`), boutons des liens, présentation, éditorial. |
+| `css/room.css`, `css/service.css` | Fiches chambre et service. |
+| `css/footer.css` | Pied de page aligné sur le conteneur. |
+| `css/intro.css`, `js/intro.js` | Animation d'introduction (voir plus bas). |
+| `templates/paragraphs/paragraph--{hero,presentation,selection,editorial,cta}.html.twig` | Rendu des 5 types de sections. |
+| `templates/content/node--landing-page.html.twig` | Les sections l'une après l'autre, sans enveloppe (les bandeaux vont d'un bord à l'autre). |
+| `templates/block/block--block-content--hero-block.html.twig` | Bloc Hero sans enveloppe. |
+| `templates/block/block--system-branding-block.html.twig`, `templates/components/logo.html.twig` | Marque du site : logo en SVG (`currentColor`) + mot-symbole en vrai texte. |
+| `templates/layout/page--front.html.twig` | Copie de `page.html.twig` d'Olivero pour l'accueil, plus le calque d'introduction. Garder en-tête et pied synchronisés avec Olivero. |
+| `templates/content/node--room--full.html.twig`, `node--service--full.html.twig` | Fiches chambre et service. |
+| `images/brand/` | `logo.svg` (horizontal, texte vivant : nécessite Lora), `logo-mark.svg`, `favicon.svg`, `apple-touch-icon.svg/.png`. `favicon.ico` à la racine du thème : repli (Drupal le prend automatiquement). |
+| `images/hero-patio.webp`, `images/experience-patio.webp` | Illustrations de la **vue historique** (CSS). L'accueil actuel utilise des **médias** (modifiables en administration). |
+| `config/install/` | Placement des 13 blocs du thème. |
 
-Pas de gabarit dédié aux fiches service : elles utilisent l'affichage Drupal par défaut, avec la palette, la largeur et le fil d'Ariane du thème.
+## Animation d'introduction
+
+* Seulement sur la page d'accueil, **une fois par session** de navigateur (`sessionStorage`), jamais avec `prefers-reduced-motion`, jamais sans JavaScript.
+* Un petit script inline dans `<head>` (avant le premier affichage) ajoute `riad-intro-on` sur `<html>` ; le CSS affiche alors le calque (logo, 1,8 s). Sans cette classe, le calque est `display: none` : le contenu n'est jamais bloqué.
+* « Passer l'introduction » est le premier élément focalisable (focus immédiat), Échap ferme aussi, la page derrière est `inert` pendant l'animation.
+* La décision est prise dans le navigateur : la page est identique pour tous et reste en cache.
 
 ## Dépendances avec la configuration du site
 
-* **Accueil** : la page `/` est la vue `riad_home` (`/accueil`, page d'accueil du site). Les textes des sections sont dans ses zones d'en-tête (format `full_html`) ; elle intègre les displays `block_featured` des vues `riad_rooms` et `riad_services` (zone « Global : vue ») : 3 chambres et 3 services marqués « mis en avant ». Elle n'affiche aucun résultat de liste : son filtre `nid = 0` ne retourne rien.
-* **Pied de page** : bloc `riad_atlas_footer_info` = bloc Views `riad_home:block_footer`, région `footer_top`.
-* **Listes** (`/chambres`, `/services`) : le titre de la carte est un lien étiré sur toute la carte (l'image n'a pas de lien) ; un titre `<h2>` masqué (« Liste des chambres/services ») évite un saut de niveau après le `<h1>`.
-* **Fiche chambre** : l'affichage `node.room.default` règle l'image principale en style `wide` et la galerie en style `riad_card` (640 x 480, 4:3), sans libellé de galerie.
-* **Style d'image** `riad_card` : utilisé par les cartes et la galerie.
-* **Couleur primaire** du formulaire Apparence d'Olivero : ignorée, les couleurs sont fixées dans `tokens.css`.
+* Paragraphs et Entity Reference Revisions (contrib) ; 5 types de paragraphes (`paragraphs.paragraphs_type.*`), type de contenu `landing_page`, type de bloc `hero_block`, style d'image `riad_hero`.
+* Blocs `riad_atlas_hero_chambres` et `riad_atlas_hero_services` : ils dépendent du **contenu** des blocs Hero (fourni par la recette de démonstration). Supprimer ce contenu supprime aussi leur placement : le reset de la recette conserve donc les blocs Hero.
+* Affichage `node.room.default` : image principale en style `wide`, galerie en `riad_card`.
+* Couleur primaire d'Apparence (Olivero) : ignorée, les couleurs sont dans `tokens.css`.
 
 ## Blocs : config exportée et config d'installation
 
-Les blocs par défaut du thème existent à deux endroits identiques : `config/install/` (livrés avec le thème)
-et `config/sync/block.block.riad_atlas_*.yml` (config exportée du site ; le fichier exporté contient en plus un `uuid`).
-Sur une installation neuve, `drush cim` / `site:install --existing-config` utilise `config/sync` et ignore `config/install`.
-Après modification d'un bloc, réexporter puis recopier le fichier dans `config/install/` sans `uuid`.
+Les blocs par défaut du thème existent à deux endroits identiques : `config/install/` et `config/sync/block.block.riad_atlas_*.yml` (le fichier exporté contient en plus un `uuid`). Sur une installation neuve, `drush cim` utilise `config/sync` et ignore `config/install`. Les blocs Hero ne sont que dans `config/sync`.
 
-**Ne pas relancer `drush theme:install riad_atlas` sur un site où ces blocs existent déjà** : Drupal
-refuse d'installer une config déjà présente. Pour réinstaller le thème, supprimer d'abord ses blocs
-(ou désinstaller le thème, ce qui les supprime), puis réexporter la config.
+**Ne pas relancer `drush theme:install riad_atlas` sur un site où ces blocs existent déjà** (Drupal refuse une config déjà présente) : désinstaller le thème d'abord, puis réexporter la config.
 
 ## Activation
 
