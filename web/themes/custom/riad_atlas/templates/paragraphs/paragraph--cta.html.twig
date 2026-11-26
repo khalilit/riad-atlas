@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Call to action paragraph: green band with a title, a text and one or two
+ * links.
+ */
+#}
+<section{{ attributes.addClass('riad-cta') }}>
+  <h2>{{ paragraph.field_title.value }}</h2>
+  {% if paragraph.field_summary.value %}
+    <p>{{ paragraph.field_summary.value }}</p>
+  {% endif %}
+  <div class="riad-actions riad-actions--light">
+    {{ content.field_link }}
+    {% if paragraph.field_link_secondary.uri %}
+      <span class="riad-actions__secondary">{{ content.field_link_secondary }}</span>
+    {% endif %}
+  </div>
+</section>

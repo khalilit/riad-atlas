@@ -84,3 +84,33 @@ function riad_atlas_page_attachments_alter(array &$attachments): void {
     $attachments['#attached']['html_head_link'][] = [$link];
   }
 }
+
+/**
+ * Implements hook_preprocess_paragraph__hero().
+ *
+ * The heading is the page's <h1> on the front page and an <h2> everywhere
+ * else (internal pages already have their own <h1>). The empty element
+ * carries the cache context; the template prints it.
+ */
+function riad_atlas_preprocess_paragraph__hero(array &$variables): void {
+  $variables['heading_tag'] = \Drupal::service('path.matcher')->isFrontPage() ? 'h1' : 'h2';
+  $variables['content']['riad_cache'] = ['#cache' => ['contexts' => ['url.path.is_front']]];
+}
+
+/**
+ * Implements hook_preprocess_paragraph__selection().
+ *
+ * A selection shows an EXISTING view display chosen in a list, never a copy
+ * of the content. This is the whole list of allowed sources: to offer a new
+ * one, add a value to field_source and one line here.
+ */
+function riad_atlas_preprocess_paragraph__selection(array &$variables): void {
+  $sources = [
+    'rooms_featured' => ['riad_rooms', 'block_featured'],
+    'services_featured' => ['riad_services', 'block_featured'],
+  ];
+  $source = $variables['paragraph']->get('field_source')->value;
+  if (isset($sources[$source])) {
+    $variables['selection_view'] = views_embed_view(...$sources[$source]);
+  }
+}

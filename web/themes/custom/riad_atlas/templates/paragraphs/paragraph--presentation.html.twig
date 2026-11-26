@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Presentation paragraph: eyebrow, title, text (two short paragraphs flow in
+ * two columns on wide screens) and an optional picture.
+ */
+#}
+<section{{ attributes.addClass('riad-section', 'riad-presentation', 'riad-wrap') }}>
+  {% if paragraph.field_eyebrow.value %}
+    <p class="riad-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+  {% endif %}
+  <h2>{{ paragraph.field_title.value }}</h2>
+  {% if content.field_image.0 %}
+    <div class="riad-presentation__image">{{ content.field_image.0 }}</div>
+  {% endif %}
+  {% if content.field_text|render|trim %}
+    <div class="riad-presentation__text">{{ content.field_text }}</div>
+  {% endif %}
+</section>

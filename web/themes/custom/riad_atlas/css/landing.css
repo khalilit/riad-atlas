@@ -1,0 +1,232 @@
+/**
+ * @file
+ * Editorial pages built with Paragraphs (templates/paragraphs/): the home
+ * page and any "Page éditoriale". One rule set per paragraph type, shared
+ * classes with the legacy home view where the markup is the same
+ * (.riad-section, .riad-experience, .riad-cta, see home.css).
+ *
+ * Width: .riad-wrap is the shared container (--riad-wide centred, never less
+ * than --riad-gutter from the edges); bands (hero, editorial, call to action)
+ * run edge to edge and pad themselves with --riad-edge.
+ */
+
+.riad-wrap {
+  width: min(100% - 2 * var(--riad-gutter), var(--riad-wide));
+  margin-inline: auto;
+}
+
+/* ---- Buttons made of the links of a paragraph ---------------------------
+ * Link fields render plain <a>: the wrapper decides how they look. */
+.riad-actions a {
+  display: inline-block;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--riad-terracotta);
+  border-radius: var(--riad-radius);
+  background-color: var(--riad-terracotta);
+  color: var(--riad-ivory-card);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.riad-actions a:hover {
+  border-color: var(--riad-terracotta-dark);
+  background-color: var(--riad-terracotta-dark);
+}
+
+.riad-actions--outline {
+  text-align: center;
+}
+
+.riad-actions--outline a {
+  border-color: var(--riad-green);
+  background-color: transparent;
+  color: var(--riad-green);
+}
+
+.riad-actions--outline a:hover {
+  background-color: var(--riad-green);
+  color: var(--riad-ivory);
+}
+
+.riad-actions--light a {
+  border-color: var(--riad-ivory);
+  background-color: var(--riad-ivory);
+  color: var(--riad-green);
+}
+
+.riad-actions--light a:hover {
+  border-color: var(--riad-sand);
+  background-color: var(--riad-sand);
+  color: var(--riad-green-deep);
+}
+
+/* Secondary link of a call to action: a plain underlined link. */
+.riad-actions--light .riad-actions__secondary a {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--riad-ivory);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.riad-actions__secondary {
+  display: inline-block;
+  margin-inline: 1rem;
+}
+
+/* ---- Hero ---------------------------------------------------------------
+ * Picture behind an opaque text panel. object-position 25% keeps the centre
+ * of the picture (the fountain of the demo picture) to the right of the
+ * panel when the picture is cropped. Compact variant for internal pages. */
+.riad-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(30rem, 76vh, 42rem);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--riad-edge);
+  background-color: var(--riad-green);
+}
+
+.riad-hero--compact {
+  min-height: clamp(16rem, 34vh, 22rem);
+}
+
+.riad-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.riad-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% center;
+}
+
+.riad-hero__panel {
+  position: relative;
+}
+
+.riad-hero__title {
+  margin-block: 0 1rem;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+.riad-hero--compact .riad-hero__title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+@media (max-width: 47.99rem) {
+  /* Mobile: the picture first, the text below it, nothing overlaps. */
+  .riad-hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background-color: var(--riad-ivory);
+  }
+
+  .riad-hero__media {
+    position: static;
+    aspect-ratio: 4 / 3;
+  }
+
+  .riad-hero__media img {
+    object-position: 50% center;
+  }
+
+  .riad-hero--compact .riad-hero__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Body text of the rich-text fields: the site sans-serif, muted, like the
+ * rest of the section (Olivero sets rich text in its serif face). */
+.riad-presentation__text,
+.riad-presentation__text .text-content,
+.riad-experience__text .text-content,
+.riad-experience__text p {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+/* ---- Presentation -------------------------------------------------------- */
+.riad-presentation {
+  max-width: 52rem;
+  text-align: center;
+}
+
+.riad-presentation__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-start: 1.5rem;
+}
+
+.riad-presentation__text {
+  margin-block-start: 1.5rem;
+  color: var(--riad-muted);
+  font-size: var(--font-size-l);
+  text-align: start;
+}
+
+.riad-presentation__text p {
+  margin-block: 0 1rem;
+}
+
+@media (min-width: 48rem) {
+  .riad-presentation__text {
+    column-count: 2;
+    column-gap: 2.5rem;
+  }
+
+  .riad-presentation__text p {
+    break-inside: avoid;
+  }
+}
+
+/* ---- Selection ----------------------------------------------------------- */
+.riad-selection {
+  padding-block-end: 0.5rem;
+}
+
+/* ---- Editorial ----------------------------------------------------------- */
+.riad-experience__visual img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 56rem) {
+  .riad-experience--right .riad-experience__visual {
+    order: 2;
+  }
+
+  .riad-experience--right .riad-experience__text {
+    padding-inline: var(--riad-edge) clamp(2rem, 5vw, 4rem);
+  }
+}
+
+/* Call to action: primary button and secondary link on one line. */
+.riad-actions--light {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+}
+
+.riad-actions__secondary {
+  margin-inline: 0;
+}

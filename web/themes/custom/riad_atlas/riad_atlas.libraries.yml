@@ -9,3 +9,4 @@ global:
       css/room.css: {}
       css/service.css: {}
       css/footer.css: {}
+      css/landing.css: {}

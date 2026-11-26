@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Selection paragraph: a title and a list of rooms or services. The list is
+ * NOT stored here: it is the "block_featured" display of the existing view
+ * (see riad_atlas_preprocess_paragraph__selection()), so rooms and services
+ * are never duplicated.
+ */
+#}
+<section{{ attributes.addClass('riad-selection') }}>
+  <div class="riad-section riad-section--head riad-wrap">
+    {% if paragraph.field_eyebrow.value %}
+      <p class="riad-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+    {% endif %}
+    <h2>{{ paragraph.field_title.value }}</h2>
+    {% if paragraph.field_summary.value %}
+      <p class="riad-section__lead">{{ paragraph.field_summary.value }}</p>
+    {% endif %}
+  </div>
+  <div class="riad-wrap riad-selection__list">{{ selection_view }}</div>
+  {% if paragraph.field_link.uri %}
+    <div class="riad-section__more riad-wrap riad-actions riad-actions--outline">{{ content.field_link }}</div>
+  {% endif %}
+</section>

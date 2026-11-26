@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Editorial paragraph: a picture and a text side by side on a sand band. The
+ * picture is on the left or on the right (field_image_position).
+ */
+#}
+<section{{ attributes.addClass('riad-experience', 'riad-experience--' ~ (paragraph.field_image_position.value|default('left'))) }}>
+  <div class="riad-experience__visual">
+    {{ content.field_image.0 }}
+    {% if paragraph.field_credit.value %}<span>{{ paragraph.field_credit.value }}</span>{% endif %}
+  </div>
+  <div class="riad-experience__text">
+    {% if paragraph.field_eyebrow.value %}
+      <p class="riad-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+    {% endif %}
+    <h2>{{ paragraph.field_title.value }}</h2>
+    {{ content.field_text }}
+  </div>
+</section>

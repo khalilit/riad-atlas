@@ -52,10 +52,11 @@
   margin-inline: 0;
 }
 
-/* Hero: immersive picture, text on an opaque panel (always readable).
+/* Hero of the LEGACY view page (picture as a CSS background). The editorial
+ * pages use the Hero paragraph (hero.css / landing.css) with a real <img>.
  * background-position 25% keeps the fountain, at the centre of the picture,
  * to the right of the panel when the picture is cropped at tablet width. */
-.riad-hero {
+.view-id-riad_home .riad-hero {
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -89,14 +90,14 @@
 
 /* Mobile: the picture first, the text below it, nothing overlaps. */
 @media (max-width: 47.99rem) {
-  .riad-hero {
+  .view-id-riad_home .riad-hero {
     display: block;
     min-height: 0;
     padding: 0;
     background: var(--riad-ivory);
   }
 
-  .riad-hero::before {
+  .view-id-riad_home .riad-hero::before {
     display: block;
     aspect-ratio: 4 / 3;
     background: var(--riad-green) url("../images/hero-patio.webp") 50% center / cover no-repeat;
@@ -196,6 +197,10 @@
 .riad-experience__visual {
   position: relative;
   min-height: 22rem;
+  background: var(--riad-green);
+}
+
+.view-id-riad_home .riad-experience__visual {
   background: var(--riad-green) url("../images/experience-patio.webp") center / cover no-repeat;
 }
 
