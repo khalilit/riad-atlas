@@ -107,3 +107,10 @@ body:not(.is-always-mobile-nav) .site-footer {
 .site-footer .block {
   margin-block-end: 0;
 }
+
+/* Copyright line (preprocess_page in riad_atlas.theme). */
+.riad-copyright {
+  margin: 0;
+  color: var(--riad-sand);
+  font-size: var(--font-size-s);
+}

@@ -292,6 +292,7 @@ display:
                     <li><a href="/chambres">Nos chambres</a></li>
                     <li><a href="/services">Nos services</a></li>
                     <li><a href="/contact">Contact</a></li>
+                    <li><a href="/credits-photos">Crédits photos</a></li>
                   </ul>
                 </nav>
                 <div class="riad-footer__contact">

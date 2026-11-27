@@ -118,6 +118,28 @@ function riad_atlas_preprocess_paragraph__selection(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_page().
+ *
+ * Copyright line in the footer. The year is computed when the page is built,
+ * never written in a template, and the element expires at the next 1 January
+ * (cache max-age), so cached pages roll over to the new year by themselves.
+ */
+function riad_atlas_preprocess_page(array &$variables): void {
+  $now = (new \DateTimeImmutable('@' . \Drupal::time()->getRequestTime()))
+    ->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+  $next_new_year = $now->setDate((int) $now->format('Y') + 1, 1, 1)->setTime(0, 0);
+  // The region wrapper is only added by core when a block is placed there.
+  $variables['page']['footer_bottom'] += ['#theme_wrappers' => ['region'], '#region' => 'footer_bottom'];
+  $variables['page']['footer_bottom']['riad_copyright'] = [
+    '#type' => 'inline_template',
+    '#template' => '<p class="riad-copyright">{% trans %}© {{ year }} Riad Atlas. Tous droits réservés.{% endtrans %}</p>',
+    '#context' => ['year' => $now->format('Y')],
+    '#weight' => 100,
+    '#cache' => ['max-age' => $next_new_year->getTimestamp() - $now->getTimestamp()],
+  ];
+}
+
+/**
  * Implements hook_form_FORM_ID_alter() for the site-wide contact form.
  *
  * The submit button reads "Envoyer un message" (core says "Envoyer le
