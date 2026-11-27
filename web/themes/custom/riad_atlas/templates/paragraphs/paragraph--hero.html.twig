@@ -5,11 +5,12 @@
  * home page (inside a landing page) and for internal pages (inside a Hero
  * block). The heading is the page's <h1> on the front page and an <h2>
  * elsewhere (the internal pages already have their own <h1>): see
- * riad_atlas_preprocess_paragraph__hero().
+ * riad_atlas_preprocess_paragraph__hero(). On the front page the Hero also
+ * carries the room search form (content.riad_search).
  */
 #}
 {% set tag = heading_tag|default('h2') %}
-<section{{ attributes.addClass('riad-hero', paragraph.field_variant.value == 'compact' ? 'riad-hero--compact') }}>
+<section{{ attributes.addClass('riad-hero', paragraph.field_variant.value == 'compact' ? 'riad-hero--compact', content.riad_search ? 'riad-hero--search') }}>
   {% if content.field_image.0 %}
     <div class="riad-hero__media">{{ content.field_image.0 }}</div>
   {% endif %}
@@ -27,6 +28,9 @@
       <div class="riad-actions">{{ content.field_link }}</div>
     {% endif %}
   </div>
+  {% if content.riad_search %}
+    <div class="riad-hero__search">{{ content.riad_search }}</div>
+  {% endif %}
   {% if paragraph.field_credit.value %}
     <p class="riad-hero__credit">{{ paragraph.field_credit.value }}</p>
   {% endif %}

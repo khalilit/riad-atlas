@@ -1,0 +1,99 @@
+/**
+ * @file
+ * Room search in the home page Hero.
+ *
+ * The form is the exposed form of /recherche-chambres; field, button and
+ * focus styles come from search.css (selectors shared through
+ * .riad-hero__search). This file only places the form in the Hero and gives it
+ * its deep-green card.
+ *
+ * Composition: the ivory text panel stays bottom-left and the picture stays on
+ * the right.
+ * - 72rem and up: the form sits at the bottom right, on the picture, aligned
+ *   with the bottom of the panel (the top of the picture stays clear).
+ * - 48rem to 72rem: no room beside the panel, so the form sits under it, as wide
+ *   as the Hero.
+ * - Below 48rem: the Hero is already stacked (picture, then text); the form
+ *   follows the text on the same ivory background.
+ */
+
+.riad-hero__search {
+  --search-field-border: #7d6c5a;
+  --search-track: #5d7a6a; /* 3.7:1 on the deep green card. */
+  --search-range: var(--riad-sand-line);
+
+  position: relative;
+}
+
+.riad-hero__search .views-exposed-form {
+  border: 0;
+  border-radius: var(--riad-radius);
+  background-color: var(--riad-green-deep);
+  color: var(--riad-ivory);
+}
+
+.riad-hero__search .views-exposed-form .form-item__label {
+  color: var(--riad-ivory);
+}
+
+.riad-hero__search .views-exposed-form .form-item__description,
+.riad-hero__search .views-exposed-form .facets-exposed-range-slider .fieldset__description {
+  color: var(--riad-sand);
+}
+
+.riad-hero__search .views-exposed-form .facets-exposed-range-slider .fieldset__legend,
+.riad-hero__search .views-exposed-form .facets-exposed-range-slider .form-item__label {
+  color: var(--riad-ivory);
+}
+
+.riad-hero__search .views-exposed-form .noUi-handle {
+  border-color: var(--riad-ivory);
+}
+
+.riad-hero__search .views-exposed-form .noUi-handle:focus-visible {
+  outline-color: var(--riad-ivory);
+}
+
+/* The card is dark: the focus ring must be light to stay visible on it. */
+.riad-hero__search .views-exposed-form :is(.form-text, .form-number, .form-select):focus-visible,
+.riad-hero__search .views-exposed-form .form-actions .button:focus-visible {
+  outline-color: var(--riad-ivory);
+}
+
+.riad-hero__search .views-exposed-form .form-actions .button {
+  width: 100%;
+}
+
+/* Tablet: under the panel, in the same column. */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .riad-hero--search {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .riad-hero--search .riad-hero__search {
+    width: 100%;
+  }
+}
+
+/* Desktop: bottom right, over the picture. */
+@media (min-width: 72rem) {
+  .riad-hero--search .riad-hero__search {
+    width: min(42rem, 100% - 32rem);
+    margin-inline-start: auto;
+  }
+}
+
+/* Mobile: after the text, same ivory background. */
+@media (max-width: 47.99rem) {
+  .riad-hero--search .riad-hero__search {
+    padding: 0 var(--riad-gutter) 2.5rem;
+    background-color: var(--riad-ivory);
+  }
+
+  .riad-hero--search .riad-hero__panel {
+    padding-block-end: 1.5rem;
+  }
+}

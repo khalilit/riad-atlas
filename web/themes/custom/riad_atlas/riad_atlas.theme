@@ -8,7 +8,9 @@
 declare(strict_types=1);
 
 use Drupal\Core\Render\Markup;
+use Drupal\Core\Utility\Error;
 use Drupal\node\NodeInterface;
+use Drupal\views\Views;
 
 /**
  * Implements hook_preprocess_breadcrumb().
@@ -95,8 +97,79 @@ function riad_atlas_page_attachments_alter(array &$attachments): void {
  * carries the cache context; the template prints it.
  */
 function riad_atlas_preprocess_paragraph__hero(array &$variables): void {
-  $variables['heading_tag'] = \Drupal::service('path.matcher')->isFrontPage() ? 'h1' : 'h2';
+  $is_front = \Drupal::service('path.matcher')->isFrontPage();
+  $variables['heading_tag'] = $is_front ? 'h1' : 'h2';
   $variables['content']['riad_cache'] = ['#cache' => ['contexts' => ['url.path.is_front']]];
+  // The home Hero carries the room search (same exposed form as the search
+  // page). The compact heroes of the internal pages do not.
+  if ($is_front && $variables['paragraph']->get('field_variant')->value !== 'compact') {
+    $search = riad_atlas_room_search_form();
+    if ($search) {
+      $variables['content']['riad_search'] = $search;
+    }
+    else {
+      // No form (view disabled or search backend down): do not cache that
+      // absence for long, so the form comes back once the cause is fixed.
+      $variables['content']['riad_cache']['#cache']['max-age'] = 60;
+    }
+  }
+}
+
+/**
+ * Builds the exposed form of the room search view (page display).
+ *
+ * It is the very form of /recherche-chambres: same filters (the text search and
+ * the type, capacity and price facets), same GET parameters, and it submits to
+ * that page. It is always built empty: the result is stored in the render
+ * cache of the Hero, shared by every visitor, so it must never depend on the
+ * query string of the page.
+ *
+ * Views reads its input from ViewExecutable::getExposedInput(), which falls
+ * back to the request query string (and to remembered session input) whenever
+ * the stored input is empty, and ViewsExposedForm::buildForm() copies it into
+ * the form state: an empty array, or an empty form-state input, changes
+ * nothing. A non-empty input that matches no filter does: every filter then
+ * keeps its default value.
+ *
+ * The facet filters (Facets Exposed Filters) take their choices and their
+ * slider bounds from the facet results of the search query, so the view has to
+ * run once, for one row only; the module then rebuilds the exposed form with
+ * those results (hook_views_post_execute()).
+ *
+ * @return array
+ *   The form, or an empty array when it cannot be built (view disabled, or any
+ *   failure, which is logged). The Hero is then shown without the search.
+ */
+function riad_atlas_room_search_form(): array {
+  try {
+    $view = Views::getView('riad_rooms_search');
+    if (!$view || !$view->storage->status() || !$view->setDisplay('page_1')) {
+      return [];
+    }
+    $view->setExposedInput(['riad_hero_search' => '1']);
+    $view->setItemsPerPage(1);
+    $view->execute();
+    $form = $view->exposed_widgets;
+  }
+  catch (\Throwable $e) {
+    Error::logException(
+      \Drupal::logger('riad_atlas'),
+      $e,
+      'Home Hero room search form not rendered: %type: @message in %function (line %line of %file).',
+    );
+    return [];
+  }
+  if (!is_array($form) || !$form) {
+    return [];
+  }
+  // The facet choices and slider bounds come from the index and depend on node
+  // access.
+  $form['#cache']['tags'][] = 'config:views.view.riad_rooms_search';
+  $form['#cache']['tags'][] = 'search_api_list:rooms';
+  $form['#cache']['tags'][] = 'taxonomy_term_list:room_types';
+  $form['#cache']['contexts'][] = 'user.node_grants:view';
+  $form['#cache']['contexts'][] = 'user.permissions';
+  return $form;
 }
 
 /**
@@ -156,7 +229,9 @@ function riad_atlas_form_contact_message_contact_form_alter(array &$form): void 
  * Views hard-codes the empty choice of an exposed select as "- Tout -"; it
  * reads "Tous les types" here. The range facets show the index bounds as
  * placeholders and get names for their handles (riad_atlas/range-slider), and
- * the form is a search landmark.
+ * the form is a search landmark. The same form sits in the home page Hero (see
+ * riad_atlas_preprocess_paragraph__hero()), where the button reads "Trouver ma
+ * chambre".
  */
 function riad_atlas_form_views_exposed_form_alter(array &$form, $form_state): void {
   if (!str_starts_with((string) ($form['#id'] ?? ''), 'views-exposed-form-riad-rooms-search')) {
@@ -171,6 +246,12 @@ function riad_atlas_form_views_exposed_form_alter(array &$form, $form_state): vo
   // Search landmark so screen-reader users can jump to the filters.
   $form['#attributes']['role'] = 'search';
   $form['#attributes']['aria-label'] = t('Filtrer les chambres');
+  // Home page Hero: same form, one clear action (nothing to reset yet).
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $form['actions']['submit']['#value'] = t('Trouver ma chambre');
+    $form['actions']['reset']['#access'] = FALSE;
+    $form['#attributes']['aria-label'] = t('Rechercher une chambre');
+  }
 }
 
 /**
