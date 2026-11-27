@@ -52,7 +52,7 @@ affirmer que Riad Atlas fonctionnera. Le plus économique est de poser les quest
 |---|---|
 | Dépendances (`web/core` 161 Mo, `vendor` 44 Mo, `web/modules/contrib` 11 Mo) | ≈ 216 Mo |
 | Code du projet, recettes, config | ≈ 4 Mo |
-| Fichiers publics utiles (13 médias, sans les dérivés régénérés) | ≈ 4 Mo (archive : 1,6 Mo) |
+| Fichiers publics utiles (20 médias, sans les dérivés régénérés) | ≈ 3 Mo |
 | Base de données (147 tables, caches inclus) | ≈ 36 Mo (dump compressé : 1,9 Mo) |
 | Dérivés d'images (`styles/`) | quelques dizaines de Mo, régénérés à la demande |
 | **Total estimé** | **≈ 300 Mo**, marge d'environ 700 Mo (la base compte-t-elle dans le Go ? non précisé) |
@@ -140,7 +140,7 @@ Légende : **[Panel]** tableau de bord ; **[SSH]** ; **[Composer]** ; **[Drush]*
 | 6 | Dépendances | `cd ~/riad-atlas && composer install --no-dev --optimize-autoloader`. **Plan B si limites** : construire en local (`composer install --no-dev`) et envoyer `vendor/` et `web/core/` (≈ 216 Mo) par SFTP, plus lent et sans garantie sur `tar`. | SSH + Composer |
 | 7 | `settings.php` | Créer le fichier privé hors du dossier public (voir ci-dessous), puis `web/sites/default/settings.php` avec l'inclusion seule. | SSH |
 | 8 | Base | **A (recommandée)** : `vendor/bin/drush site:install --existing-config -y --account-name=<admin> --account-mail=<adresse réelle> --account-pass=<mot de passe fort>` puis `vendor/bin/drush recipe ../recipes/riad_demo_content` (crée aussi les images de démonstration). **B** : `zcat db-<date>.sql.gz \| mysql -u<utilisateur> -p <base>` après envoi du dump par `scp` (`zcat`/`gunzip` à confirmer). | SSH + Drush / mysql |
-| 9 | Fichiers médias | Avec A : rien à faire (la recette copie les 13 images). Avec B : extraire `files-<date>.tar.gz` dans `web/sites/default/` (si `tar` existe) ou envoyer `files/demo/` par SFTP ; droits d'écriture pour l'utilisateur PHP. Puis `vendor/bin/drush php:script scripts/check-files.php` doit afficher `missing: 0`. | SFTP / SSH |
+| 9 | Fichiers médias | Avec A : rien à faire (la recette copie les 20 images). Avec B : extraire `files-<date>.tar.gz` dans `web/sites/default/` (si `tar` existe) ou envoyer `files/demo/` par SFTP ; droits d'écriture pour l'utilisateur PHP. Puis `vendor/bin/drush php:script scripts/check-files.php` doit afficher `missing: 0`. | SFTP / SSH |
 | 10 | Configuration | Avec A : déjà importée par `site:install --existing-config`. Avec B : `vendor/bin/drush config:status` (attendu : aucune différence), sinon `config:import -y`. | Drush |
 | 11 | Caches et mises à jour | `vendor/bin/drush updb -y` puis `vendor/bin/drush cr`. | Drush |
 | 12 | Vérification | Checklist de recette ci-dessous. | navigateur + Drush |
@@ -227,8 +227,8 @@ Performances (CPU/RAM) : aucune donnée chiffrée, à mesurer après la mise en 
 
 - [ ] `https://<sous-domaine>.site.quest/` répond en HTTPS (certificat valide) ; HTTP redirigé.
 - [ ] `/`, `/chambres`, `/services`, `/contact`, `/chambre/suite-atlas`, `/service/hammam-traditionnel` : HTTP 200 (**les URL propres prouvent la réécriture**).
-- [ ] Accueil : titre et méta-description (code source), 6 sections, lien `#notre-maison`.
-- [ ] 13 médias visibles, aucune 404 d'image ; `drush php:script scripts/check-files.php` : `missing: 0`.
+- [ ] Accueil : titre et méta-description (code source), 7 sections, lien `#notre-maison`.
+- [ ] 20 médias visibles, aucune 404 d'image ; `drush php:script scripts/check-files.php` : `missing: 0`.
 - [ ] 5 chambres, 6 services ; footer sans « Propulsé par Drupal » ; logo sans effet au survol.
 - [ ] `drush config:status` : aucune différence ; `drush cr` OK ; `drush watchdog:show --severity-min=3` : aucune erreur.
 - [ ] `drush config:get contact.form.contact recipients --include-overridden` : l'adresse V1.
