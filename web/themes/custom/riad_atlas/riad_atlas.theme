@@ -151,6 +151,61 @@ function riad_atlas_form_contact_message_contact_form_alter(array &$form): void 
 }
 
 /**
+ * Implements hook_form_FORM_ID_alter() for the room search filters.
+ *
+ * Views hard-codes the empty choice of an exposed select as "- Tout -"; it
+ * reads "Tous les types" here. The range facets show the index bounds as
+ * placeholders and get names for their handles (riad_atlas/range-slider), and
+ * the form is a search landmark.
+ */
+function riad_atlas_form_views_exposed_form_alter(array &$form, $form_state): void {
+  if (!str_starts_with((string) ($form['#id'] ?? ''), 'views-exposed-form-riad-rooms-search')) {
+    return;
+  }
+  if (isset($form['type']['#options']['All'])) {
+    $form['type']['#options']['All'] = t('Tous les types');
+  }
+  // The range facets are added to the form after this hook has run.
+  $form['#after_build'][] = 'riad_atlas_room_search_after_build';
+  $form['#attached']['library'][] = 'riad_atlas/range-slider';
+  // Search landmark so screen-reader users can jump to the filters.
+  $form['#attributes']['role'] = 'search';
+  $form['#attributes']['aria-label'] = t('Filtrer les chambres');
+}
+
+/**
+ * Form #after_build of the room search filters.
+ *
+ * Range facets (capacity, price): the empty fields mean "no limit", and the
+ * placeholders show the bounds of the index. Each range has a single free end:
+ * the capacity is a minimum (the maximum stays at the top of the index) and the
+ * price is a maximum (the minimum stays at the bottom). The lock, its "open"
+ * value (see range-slider.js) and the announced value text are set here and
+ * applied by riad_atlas/range-slider.
+ * The slider comes first in the source, as on screen, so that the keyboard
+ * order follows the visual order.
+ */
+function riad_atlas_room_search_after_build(array $form): array {
+  $ranges = [
+    'capacite' => ['max', '@value personnes ou plus', '999'],
+    'prix_max' => ['min', '@value MAD maximum', '0'],
+  ];
+  foreach ($ranges as $id => [$locked, $text, $open]) {
+    $bounds = $form[$id]['slider']['#attributes'] ?? NULL;
+    if (!isset($bounds['data-min'], $bounds['data-max'], $form[$id]['min'], $form[$id]['max'])) {
+      continue;
+    }
+    $free = $locked === 'max' ? 'min' : 'max';
+    $form[$id][$free]['#attributes']['placeholder'] = $bounds['data-' . $free];
+    $form[$id]['slider']['#attributes']['data-riad-lock'] = $locked;
+    $form[$id]['slider']['#attributes']['data-riad-open'] = $open;
+    $form[$id]['slider']['#attributes']['data-riad-valuetext'] = (string) t($text);
+    $form[$id]['slider']['#weight'] = -2;
+  }
+  return $form;
+}
+
+/**
  * Implements hook_page_attachments_alter() for the intro animation.
  *
  * On the front page only, a tiny inline script in <head> (before the first
