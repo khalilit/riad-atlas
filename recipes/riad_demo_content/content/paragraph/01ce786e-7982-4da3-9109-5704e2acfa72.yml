@@ -5,7 +5,7 @@ _meta:
   bundle: hero
   default_langcode: fr
   depends:
-    d5fefd98-a5ac-4836-a635-b9822cd58b7a: media
+    5ee08246-2578-4078-a9f4-37597760300f: media
 default:
   status:
     -
@@ -24,13 +24,13 @@ default:
       value: true
   field_credit:
     -
-      value: 'Illustration de démonstration'
+      value: 'Image provisoire, non contractuelle'
   field_eyebrow:
     -
       value: Hébergement
   field_image:
     -
-      entity: d5fefd98-a5ac-4836-a635-b9822cd58b7a
+      entity: 5ee08246-2578-4078-a9f4-37597760300f
   field_summary:
     -
       value: 'Des espaces accueillants pour vous reposer et profiter pleinement de votre séjour, que vous voyagiez seul, en couple, en famille ou entre amis.'

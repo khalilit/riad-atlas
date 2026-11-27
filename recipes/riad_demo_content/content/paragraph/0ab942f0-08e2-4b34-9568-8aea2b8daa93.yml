@@ -33,7 +33,10 @@ default:
       value: services_featured
   field_summary:
     -
-      value: "Parce que chaque voyage est différent, nous souhaitons vous proposer des moments de détente et des services qui rendent votre séjour plus agréable.\n\nDécouvrez les services du Riad Atlas et laissez-vous guider par vos envies."
+      value: |-
+        Parce que chaque voyage est différent, nous souhaitons vous proposer des moments de détente et des services qui rendent votre séjour plus agréable.
+
+        Découvrez les services du Riad Atlas et laissez-vous guider par vos envies.
   field_title:
     -
       value: 'Des attentions pour profiter pleinement de votre séjour'

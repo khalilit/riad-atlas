@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Illustration — Suite familiale Oasis'
+      value: 'Photo — Suite familiale Oasis'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Illustration de démonstration : suite familiale avec un lit double, deux lits simples, un canapé et un tapis, sous une fenêtre en arc.'
+      alt: 'Patio d’un riad avec sol en zellige, bassin central, plantes et banquettes de repos.'
       title: ''
-      width: 1600
-      height: 1200
+      width: 1400
+      height: 1050
       entity: 02bf47b0-e54e-42c3-a0db-af5432a3da6e

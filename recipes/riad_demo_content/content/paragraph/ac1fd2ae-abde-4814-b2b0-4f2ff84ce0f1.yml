@@ -24,7 +24,7 @@ default:
       value: true
   field_credit:
     -
-      value: 'Illustration de démonstration'
+      value: 'Image provisoire, non contractuelle'
   field_eyebrow:
     -
       value: 'Riad à Marrakech'
@@ -38,7 +38,10 @@ default:
       options: {  }
   field_summary:
     -
-      value: "Découvrez le charme d’un riad authentique où l’hospitalité marocaine et la douceur de vivre vous invitent à profiter pleinement de votre séjour.\n\nQue vous voyagiez en couple, en famille ou entre amis, le Riad Atlas vous accueille dans une atmosphère conviviale et chaleureuse."
+      value: |-
+        Découvrez le charme d’un riad authentique où l’hospitalité marocaine et la douceur de vivre vous invitent à profiter pleinement de votre séjour.
+
+        Que vous voyagiez en couple, en famille ou entre amis, le Riad Atlas vous accueille dans une atmosphère conviviale et chaleureuse.
   field_title:
     -
       value: 'Bienvenue chez vous, au cœur de Marrakech'

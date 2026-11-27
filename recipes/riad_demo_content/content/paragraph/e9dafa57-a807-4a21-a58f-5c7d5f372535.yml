@@ -33,7 +33,10 @@ default:
       value: rooms_featured
   field_summary:
     -
-      value: "Après une journée à explorer les ruelles de la médina et les trésors de la ville, retrouvez le calme et le confort de votre chambre.\n\nDécouvrez nos chambres et choisissez celle qui accompagnera votre séjour."
+      value: |-
+        Après une journée à explorer les ruelles de la médina et les trésors de la ville, retrouvez le calme et le confort de votre chambre.
+
+        Découvrez nos chambres et choisissez celle qui accompagnera votre séjour.
   field_title:
     -
       value: 'Votre espace de repos à Marrakech'

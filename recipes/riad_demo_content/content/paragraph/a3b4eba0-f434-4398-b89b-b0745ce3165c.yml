@@ -32,7 +32,10 @@ default:
       options: {  }
   field_summary:
     -
-      value: "Un séjour en amoureux, des vacances en famille ou une escapade entre amis ? Le Riad Atlas vous ouvre ses portes pour découvrir Marrakech dans une ambiance chaleureuse et authentique.\n\nPréparez votre séjour et contactez-nous pour organiser votre venue."
+      value: |-
+        Un séjour en amoureux, des vacances en famille ou une escapade entre amis ? Le Riad Atlas vous ouvre ses portes pour découvrir Marrakech dans une ambiance chaleureuse et authentique.
+
+        Préparez votre séjour et contactez-nous pour organiser votre venue.
   field_title:
     -
       value: 'Nous serons heureux de vous accueillir'

@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 84dec768-3e79-4f38-b9ca-80ba60eeee79
+  default_langcode: fr
+default:
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: hero-chambres.webp
+  uri:
+    -
+      value: 'public://demo/hero-chambres.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 153790
+  status:
+    -
+      value: true

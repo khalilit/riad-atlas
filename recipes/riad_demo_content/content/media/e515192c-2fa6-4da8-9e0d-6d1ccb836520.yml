@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Illustration — Patio du riad (accueil)'
+      value: 'Photo — Patio et bassin (accueil)'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Illustration de démonstration : patio d’un riad avec une fontaine centrale, des arcades, des orangers en pots et des lanternes suspendues.'
+      alt: 'Patio d’un riad à Marrakech aux murs ocre rouge, avec palmiers, arcades en bois sculpté et bassin.'
       title: ''
-      width: 0
-      height: 0
+      width: 2400
+      height: 1050
       entity: 51830dfe-6c2d-4eda-ade3-b92cf53e4751

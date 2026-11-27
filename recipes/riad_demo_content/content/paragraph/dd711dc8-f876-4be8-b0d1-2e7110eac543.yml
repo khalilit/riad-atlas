@@ -25,7 +25,7 @@ default:
       value: 'Notre maison'
   field_text:
     -
-      value: "<p>Au cœur de Marrakech, le Riad Atlas vous ouvre ses portes pour une expérience placée sous le signe du partage et de la découverte.</p><p>Nous souhaitons faire de votre séjour un moment agréable, dans un cadre inspiré du charme marocain et de ses traditions d’accueil.</p><p>En couple, avec vos enfants, entre amis ou en voyage en solo, chacun est le bienvenu. Prenez le temps de vous reposer, de découvrir la ville et de savourer l’atmosphère unique de Marrakech.</p>"
+      value: '<p>Au cœur de Marrakech, le Riad Atlas vous ouvre ses portes pour une expérience placée sous le signe du partage et de la découverte.</p><p>Nous souhaitons faire de votre séjour un moment agréable, dans un cadre inspiré du charme marocain et de ses traditions d’accueil.</p><p>En couple, avec vos enfants, entre amis ou en voyage en solo, chacun est le bienvenu. Prenez le temps de vous reposer, de découvrir la ville et de savourer l’atmosphère unique de Marrakech.</p>'
       format: basic_html
   field_title:
     -

@@ -5,7 +5,7 @@ _meta:
   bundle: hero
   default_langcode: fr
   depends:
-    d5fefd98-a5ac-4836-a635-b9822cd58b7a: media
+    b3249c5b-c61c-4668-87c2-78e1c06f55dc: media
 default:
   status:
     -
@@ -24,16 +24,19 @@ default:
       value: true
   field_credit:
     -
-      value: 'Illustration de démonstration'
+      value: 'Image provisoire, non contractuelle'
   field_eyebrow:
     -
       value: Contact
   field_image:
     -
-      entity: d5fefd98-a5ac-4836-a635-b9822cd58b7a
+      entity: b3249c5b-c61c-4668-87c2-78e1c06f55dc
   field_summary:
     -
-      value: "Vous préparez un voyage à Marrakech ? Vous souhaitez obtenir des renseignements sur nos chambres ou nos services ?\n\nNotre équipe sera heureuse de répondre à vos questions et de vous accompagner dans la préparation de votre séjour."
+      value: |-
+        Vous préparez un voyage à Marrakech ? Vous souhaitez obtenir des renseignements sur nos chambres ou nos services ?
+
+        Notre équipe sera heureuse de répondre à vos questions et de vous accompagner dans la préparation de votre séjour.
   field_title:
     -
       value: 'Parlons de votre prochain séjour'

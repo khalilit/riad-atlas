@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Illustration — Hammam traditionnel'
+      value: 'Photo — Hammam traditionnel'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Illustration de démonstration : salle de hammam voûtée aux trois arcades carrelées, avec un banc de pierre, un seau et des serviettes.'
+      alt: 'Salle chaude voûtée d’un hammam traditionnel à Fès : enduit à la chaux, arcades et plinthe en zellige noir et blanc.'
       title: ''
-      width: 1600
-      height: 1200
+      width: 1400
+      height: 1050
       entity: f59150ac-1fca-4a71-947f-f7b8ed964ea3

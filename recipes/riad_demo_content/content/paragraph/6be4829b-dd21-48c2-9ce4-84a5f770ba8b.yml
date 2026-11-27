@@ -5,7 +5,7 @@ _meta:
   bundle: hero
   default_langcode: fr
   depends:
-    a93b16ec-6c3f-4fe7-8e76-029a3621a9e8: media
+    5ff3f243-89bb-4343-9013-331243464363: media
 default:
   status:
     -
@@ -24,13 +24,13 @@ default:
       value: true
   field_credit:
     -
-      value: 'Illustration de démonstration'
+      value: 'Image provisoire, non contractuelle'
   field_eyebrow:
     -
       value: Services
   field_image:
     -
-      entity: a93b16ec-6c3f-4fe7-8e76-029a3621a9e8
+      entity: 5ff3f243-89bb-4343-9013-331243464363
   field_summary:
     -
       value: 'Découvrez les services du Riad Atlas et profitez de Marrakech à votre rythme.'
