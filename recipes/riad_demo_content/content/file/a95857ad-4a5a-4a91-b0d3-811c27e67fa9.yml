@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: a95857ad-4a5a-4a91-b0d3-811c27e67fa9
+  default_langcode: fr
+default:
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: galerie-koutoubia.webp
+  uri:
+    -
+      value: 'public://demo/galerie-koutoubia.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 81382
+  status:
+    -
+      value: true

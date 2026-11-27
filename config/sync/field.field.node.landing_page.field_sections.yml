@@ -7,6 +7,7 @@ dependencies:
     - node.type.landing_page
     - paragraphs.paragraphs_type.cta
     - paragraphs.paragraphs_type.editorial
+    - paragraphs.paragraphs_type.gallery
     - paragraphs.paragraphs_type.hero
     - paragraphs.paragraphs_type.presentation
     - paragraphs.paragraphs_type.selection
@@ -31,6 +32,7 @@ settings:
       selection: selection
       editorial: editorial
       cta: cta
+      gallery: gallery
     negate: 0
     target_bundles_drag_drop:
       cta:
@@ -38,6 +40,9 @@ settings:
         enabled: true
       editorial:
         weight: 4
+        enabled: true
+      gallery:
+        weight: 6
         enabled: true
       hero:
         weight: 1

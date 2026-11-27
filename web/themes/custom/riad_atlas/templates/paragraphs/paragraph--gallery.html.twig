@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Gallery paragraph: eyebrow, title, optional summary and a grid of pictures
+ * (the media of field_images, rendered lazily with the "wide" image style).
+ * Same 4:3 ratio for every tile so the grid stays even.
+ */
+#}
+<section{{ attributes.addClass('riad-gallery') }}>
+  <div class="riad-section riad-section--head riad-wrap">
+    {% if paragraph.field_eyebrow.value %}
+      <p class="riad-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+    {% endif %}
+    <h2>{{ paragraph.field_title.value }}</h2>
+    {% if paragraph.field_summary.value %}
+      {% for line in paragraph.field_summary.value|replace({"\r": ''})|split("\n") %}
+        {% if line|trim %}<p class="riad-section__lead">{{ line }}</p>{% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+  <div class="riad-wrap riad-gallery__grid">
+    {% for key, item in content.field_images %}
+      {% if key|first != '#' %}<figure class="riad-gallery__item">{{ item }}</figure>{% endif %}
+    {% endfor %}
+  </div>
+</section>
