@@ -8,7 +8,7 @@ Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
 
 | Pièce | Rôle |
 |---|---|
-| **Page d'accueil** | Nœud « Page éditoriale » (`landing_page`, alias `/accueil`) composé de **sections Paragraphs** : Hero, Présentation, Sélection, Section éditoriale, Appel à l'action. Le webmaster ajoute, modifie, supprime et réordonne les sections depuis l'administration. |
+| **Page d'accueil** | Nœud « Page éditoriale » (`landing_page`, alias `/accueil`) composé de **sections Paragraphs** : Hero, Présentation, Sélection, Section éditoriale, Galerie (4 à 6 images, grille 4:3 responsive), Appel à l'action. Le webmaster ajoute, modifie, supprime et réordonne les sections depuis l'administration. |
 | **Sélection** | Section qui affiche un affichage **existant** des vues (`riad_rooms` / `riad_services`, display `block_featured`) choisi dans une liste : le contenu des chambres et services n'est jamais dupliqué. La correspondance « valeur de la liste → vue » est `riad_atlas_preprocess_paragraph__selection()` dans `riad_atlas.theme`. |
 | **Hero réutilisable** | Un seul paragraphe `hero` (image, titre, texte, bouton, mention). Sur l'accueil c'est une section ; sur `/chambres` et `/services` c'est un bloc « Hero » (type de bloc `hero_block`, un champ qui contient un paragraphe `hero`) placé dans la région `hero`. Un seul gabarit, un seul CSS. |
 | **Bloc, paragraphe, Twig** | Le *bloc* dit **où** ça s'affiche (région, pages concernées) ; le *paragraphe* dit **quoi** (champs éditables, ordre) ; le *gabarit Twig* dit **comment** (HTML). |
@@ -44,7 +44,7 @@ Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
 
 * **Contact** : module cœur `contact` (formulaire `contact`, « Envoyer un message », page `/contact`) protégé par **Honeypot** (champ piège + délai minimum de 5 s). Le module `contact` est marqué `lifecycle: deprecated` par le cœur (voir `drush core:requirements`) : prévoir sa migration avant Drupal 12. Le libellé du bouton et le masquage de l'aperçu sont dans `riad_atlas_form_contact_message_contact_form_alter()`.
 * **Message de confirmation** : le module `riad_contact` n'affiche la confirmation que si l'envoi a réussi (le cœur l'affiche toujours, même après une erreur d'envoi).
-* **Pied de page** : le bloc « Propulsé par Drupal » n'est plus placé (placement supprimé de `config/sync` et de `config/install` du thème). **Logo** : aucun effet au survol (`header.css`, règle `.riad-logo:hover` qui reprend la couleur de repos).
+* **Pied de page** : le bloc « Propulsé par Drupal » n'est plus placé (placement supprimé de `config/sync` et de `config/install` du thème). **Copyright** : la ligne « © année Riad Atlas. Tous droits réservés. » est ajoutée dans la région `footer_bottom` par `riad_atlas_preprocess_page()` (Twig `{% trans %}`, année calculée au rendu, jamais écrite en dur) ; son cache expire au 1er janvier suivant, donc les pages en cache passent à la nouvelle année seules. **Logo** : aucun effet au survol (`header.css`, règle `.riad-logo:hover` qui reprend la couleur de repos).
 * **Destinataire du formulaire** : la config exportée (`config/sync/contact.form.contact.yml`) contient l'adresse **du riad**, `contact@riad-atlas-marrakech.com`, valeur par défaut. La variable d'environnement `CONTACT_FORM_RECIPIENT` (une adresse, ou une liste séparée par des virgules) la **surcharge à l'exécution** (`settings.docker.php`, `$config['contact.form.contact']['recipients']`) ; une valeur invalide est ignorée. Rien n'est écrit dans `config/sync` : `config:status` et `config:export` ne voient pas la surcharge, et l'écran d'édition du formulaire affiche la valeur de base.
   * **Première mise en production** : définir explicitement `CONTACT_FORM_RECIPIENT=<adresse de l’équipe LBA, communiquée hors dépôt>`. Ne pas se contenter de l'adresse par défaut du riad. Une fois le site confié au riad, supprimer la variable : l'adresse du riad s'applique.
   * Hors Docker, copier dans le `settings.php` de l'environnement : `$config['contact.form.contact']['recipients'] = ['adresse@exemple.fr'];` (ou reprendre le bloc de `settings.docker.php`). Dans Docker, la variable se déclare dans `.env` (voir `.env.example`) et se transmet via `docker-compose.yml` ; recréer le conteneur après modification (`docker compose up -d php`).
@@ -56,6 +56,11 @@ Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
 * **SEO** : module `metatag`. Titre et méta-description de l'accueil dans la configuration `metatag.metatag_defaults.front` ; les autres pages gardent `[titre de la page] | [nom du site]`.
   * Expression principale : *Riad à Marrakech*.
   * Expressions secondaires : *Riad authentique à Marrakech* ; *Hébergement à Marrakech* ; *Chambres à Marrakech* ; *Séjour en famille à Marrakech* ; *Séjour entre amis à Marrakech*. Ce ne sont pas des champs du site : elles guident la rédaction (titres, textes, descriptions des chambres).
+
+## Images
+
+* Les images actuelles sont des **photographies provisoires de tiers** : sources, auteurs et licences dans `docs/IMAGE-LICENSES.md`, crédits publics sur `/credits-photos` (lien dans le pied de page). Remplacement : `docs/MEDIA.md`.
+* Formats : cartes et fiches en 4:3 (`riad_card` 640×480, `wide` 1090), bannières `riad_hero` (largeur 2000, bandeau compact ≈ 4:1 : sujet au centre), section éditoriale en portrait.
 
 ## Animation d'introduction
 

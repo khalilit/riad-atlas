@@ -1,8 +1,8 @@
 # Riad Atlas - contenu de démonstration
 
 5 chambres, 6 services, 12 termes (types de chambres, équipements), **la page d'accueil**
-(page éditoriale de 6 sections), **3 blocs Hero** (pages `/chambres`, `/services` et `/contact`), **2 blocs simples** (coordonnées et mention de confidentialité de `/contact`, cette dernière désactivée), 13 médias avec
-leurs images et 12 alias d'URL. **Contenu de démonstration : à supprimer avant la mise en production.**
+(page éditoriale de 7 sections, galerie comprise), **la page `/credits-photos`**, **3 blocs Hero** (pages `/chambres`, `/services` et `/contact`), **2 blocs simples** (coordonnées et mention de confidentialité de `/contact`, cette dernière désactivée), 20 médias avec
+leurs images et 13 alias d'URL. **Contenu de démonstration : à supprimer avant la mise en production.**
 
 Ce sont du **contenu** (pas de la configuration) : `config:export` ne peut pas les porter.
 Ils sont versionnés ici au format de contenu par défaut du cœur Drupal, avec des UUID stables.
@@ -63,13 +63,14 @@ Précautions :
 
 ## Images
 
-Les 11 images (`content/file/*.webp`, 1600x1200) sont des **illustrations originales de démonstration**,
-créées pour ce projet : elles ne sont pas des photographies du riad. Leurs textes alternatifs
-commencent par « Illustration de démonstration : ». Aucun générateur n'est versionné.
+Les 20 images (`content/file/*.webp`) sont des **photographies de tiers** (Unsplash et Wikimedia Commons, licences vérifiées
+dans [docs/IMAGE-LICENSES.md](../../docs/IMAGE-LICENSES.md)) ; il ne reste aucune illustration. Aucune n'est une photographie du
+riad : les bannières et la section éditoriale portent la mention « Image provisoire, non contractuelle », et la page
+`/credits-photos` les crédite.
 
-Pour utiliser de vraies photos (dont vous détenez les droits) : remplacer le fichier `.webp` de même nom
-dans `content/file/` (ou en faire un autre avec une nouvelle entrée), adapter les textes alternatifs dans
-`content/media/*.yml`, puis `make demo-reset demo-install`.
+Pour utiliser de vraies photos (dont vous détenez les droits) : remplacer le fichier `.webp` de même nom dans
+`content/file/`, adapter les textes alternatifs dans `content/media/*.yml`, mettre à jour `docs/IMAGE-LICENSES.md` et la
+page de crédits, puis `make demo-reset demo-install`. Voir [docs/MEDIA.md](../../docs/MEDIA.md).
 
 ## Limites
 
@@ -84,6 +85,7 @@ dans `content/file/` (ou en faire un autre avec une nouvelle entrée), adapter l
 ```bash
 rm -r recipes/riad_demo_content/content
 make drush c="content:export node --bundle=room --bundle=service --with-dependencies --dir=../recipes/riad_demo_content/content"
+# images modifiées : content:export media --dir=... ne réécrit PAS un .webp déjà présent : le copier à la main dans content/file/
 # supprimer ensuite les 5 termes service_categories exportés par dépendance :
 # ils sont déjà fournis par la recette riad_service_categories (mêmes UUID).
 ```

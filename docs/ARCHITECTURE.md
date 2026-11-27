@@ -21,7 +21,7 @@ d'Olivero, contenu éditorial en sections Paragraphs.
 * **Nœuds** : `room` (chambre), `service`, `landing_page` (page éditoriale : accueil sur `/accueil`, affichée aussi sur `/`).
 * **Taxonomies** : `room_types`, `amenities`, `service_categories`, `tags`.
 * **Médias** : type `image` (styles `riad_hero`, `riad_card`).
-* **Paragraphes** : `hero`, `presentation`, `selection`, `editorial`, `cta`. Une *sélection* affiche un affichage
+* **Paragraphes** : `hero`, `presentation`, `selection`, `editorial`, `gallery`, `cta`. Une *sélection* affiche un affichage
   **existant** des vues (`riad_rooms` / `riad_services`, display `block_featured`) : le contenu n'est jamais dupliqué.
 * **Blocs de contenu** : `hero_block` (un paragraphe `hero`, placé dans la région `hero` des pages `/chambres`,
   `/services`, `/contact`) et `basic` (coordonnées et mention de confidentialité de `/contact`).

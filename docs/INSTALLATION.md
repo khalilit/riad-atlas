@@ -202,9 +202,9 @@ make demo-install     # = drush recipe ../recipes/riad_demo_content   (à lancer
 
 Ce que la recette crée, avec des UUID stables (`recipes/riad_demo_content/content/`) :
 
-* 5 chambres et 6 services, leurs 17 termes (types de chambre, équipements, catégories de services) et 12 alias d'URL ;
-* 13 médias et 13 fichiers (illustrations `.webp`, copiées dans `web/sites/default/files/demo/`) ;
-* la **page d'accueil** (`landing_page`, alias `/accueil`) et ses 6 sections Paragraphs, rattachées au nœud ;
+* 5 chambres et 6 services, leurs 17 termes (types de chambre, équipements, catégories de services) et 13 alias d'URL ;
+* 20 médias et 20 fichiers (20 photographies de tiers, `.webp`, copiées dans `web/sites/default/files/demo/` ; voir [IMAGE-LICENSES.md](IMAGE-LICENSES.md)) ;
+* la **page d'accueil** (`landing_page`, alias `/accueil`) et ses 7 sections Paragraphs (dont la galerie), rattachées au nœud, et la page `/credits-photos` ;
 * 3 blocs « Hero » (pages `/chambres`, `/services`, `/contact`) avec leur paragraphe, et 2 blocs simples
   (coordonnées ; mention de confidentialité, désactivée) pour `/contact`.
 
@@ -213,12 +213,12 @@ recette. L'ordre à respecter est **configuration, puis recette** (les placement
 configuration qui pointe vers des blocs de contenu).
 
 * **Rejouable sans doublon** : une entité dont l'UUID existe déjà est ignorée. Vérifié : deux passages donnent
-  12 nœuds, 9 paragraphes, 5 blocs, 13 médias, 17 termes.
+  13 nœuds, 11 paragraphes, 5 blocs, 20 médias, 17 termes.
 * **Elle ne met pas à jour** un contenu modifié à la main. Pour repartir de l'état d'origine :
   `make demo-reset DRY=1` (aperçu), `make demo-reset`, puis `make demo-install`.
 * Les vues (`riad_rooms`, `riad_services`, `riad_home`) n'ont besoin d'aucune donnée propre : elles affichent
   les nœuds existants. Les introductions de `/chambres` et `/services` sont dans la configuration des vues.
-* Les images sont des **illustrations de démonstration**, pas des photographies du riad.
+* Les images sont des **photographies provisoires de tiers**, pas des photographies du riad (voir `docs/IMAGE-LICENSES.md`).
 * Détails et régénération de la recette : [recipes/riad_demo_content/README.md](../recipes/riad_demo_content/README.md).
 
 ## H. Checklist de validation
@@ -228,10 +228,10 @@ Remplacer `8081` par votre `WEB_PORT`.
 - [ ] `make ps` : les 4 conteneurs sont `running` (mariadb `healthy`).
 - [ ] `make drush c="status"` : Drupal 11.4.x, base `Connected`.
 - [ ] Pages en HTTP 200 : `for u in / /accueil /chambres /services /contact /chambre/suite-atlas /service/hammam-traditionnel /user/login; do curl -s -o /dev/null -w "$u %{http_code}\n" http://localhost:8081$u; done`
-- [ ] Accueil : 6 sections (hero, présentation « Notre maison », sélection de chambres, éditorial, sélection de services, appel à l'action) ; le lien « Découvrez le Riad » mène à `#notre-maison`.
+- [ ] Accueil : 7 sections (hero, présentation « Notre maison », sélection de chambres, éditorial, sélection de services, galerie, appel à l'action) ; le lien « Découvrez le Riad » mène à `#notre-maison`.
 - [ ] 5 chambres sur `/chambres` et 6 services sur `/services`.
 - [ ] Les images s'affichent (aucune 404 dans l'onglet réseau du navigateur) ; sinon voir § E « fichiers ».
-- [ ] Compteurs attendus pour la démo : 12 nœuds, 9 paragraphes, 5 blocs, 13 médias, 13 fichiers, 17 termes, 12 alias.
+- [ ] Compteurs attendus pour la démo : 13 nœuds, 11 paragraphes, 5 blocs, 20 médias, 20 fichiers, 17 termes, 13 alias.
 - [ ] `make drush c="config:status"` : `No differences between DB and sync directory`.
 - [ ] `make drush c="cr"` se termine par `Cache rebuild complete`.
 - [ ] `make drush c="watchdog:show --severity-min=3"` : aucune erreur récente.
@@ -289,7 +289,7 @@ distincts de l'environnement de travail (la base de travail n'a jamais été tou
   attendus, 8 pages en HTTP 200, 23 images sur 23 en 200, aucune erreur au journal ;
 * restauration d'un dump antérieur à la V1 + `updb` + `config:import` + `make demo-install` : état identique, sans doublon ;
 * restauration du dump V1 (`make db-dump`) avec un dossier de fichiers vide : site complet, images en 404 jusqu'à
-  la recopie des illustrations de la recette, puis 23 sur 23 en 200 ;
+  la recopie des images de la recette, puis 23 sur 23 en 200 ;
 * formulaire de contact : refus des champs vides, d'une adresse invalide, des envois trop rapides et du champ piège ;
   un envoi valide donne un seul message de confirmation et arrive dans Mailpit ; transport arrêté : erreur seule, saisie
   conservée (testé après la mise en place de Mailpit, sur l'environnement de travail).

@@ -2,56 +2,53 @@
 
 ## État actuel
 
-Les 13 images du site sont des **illustrations originales de démonstration** (dessins plats, `.webp`), pas des
-photographies. Leur texte alternatif commence par « Illustration de démonstration : » et les Heros portent la mention
-« Illustration de démonstration ». **Aucune vraie photographie du riad n'est encore intégrée.**
+Le site utilise **20 photographies de tiers** (Unsplash et Wikimedia Commons) en remplacement provisoire des illustrations ; il ne reste **aucune illustration**. **Aucune n'est une photographie du
+riad.** La provenance, l'auteur et la licence de chaque image sont dans [IMAGE-LICENSES.md](IMAGE-LICENSES.md) ; la page
+publique `/credits-photos` (lien « Crédits photos » du pied de page) les récapitule.
 
-Aucune image photoréaliste n'a été ajoutée : ni générateur d'images, ni banque d'images à licence vérifiée n'était
-disponible, et aucun fichier n'a été fabriqué ou téléchargé sans source. Voir « Ce qui reste à fournir ».
+* Les bannières et la section éditoriale portent la mention visible « Image provisoire, non contractuelle »
+  (champ « Mention sur l'image »).
+* Le texte alternatif décrit l'image (sans préfixe « Image provisoire » : le statut est porté par la mention visible, la page de
+  crédits et ce document, pour ne pas alourdir la lecture par un lecteur d'écran).
+* Ne jamais présenter ces images comme des photos du riad (mentions légales, réseaux sociaux, annonces).
 
 ## Inventaire (média → emplacement)
 
-| Fichier (`public://demo/…`) | Média | Taille | Utilisé par |
+| Fichier (`public://demo/…`) | Média | Taille | Emplacement |
 |---|---|---|---|
-| `hero-patio.webp` | 151 | 2400×1050, 95 Ko | Hero de l'accueil |
-| `experience-patio.webp` | 152 | 1200×1400 (portrait), 63 Ko | section éditoriale de l'accueil |
-| `chambre-atlas.webp` | 115 | 1600×1200, 25 Ko | Suite Atlas ; Heros de `/chambres` et `/contact` |
-| `service-petit-dejeuner.webp` | 118 | 1600×1200, 52 Ko | service Petit-déjeuner ; Hero de `/services` |
-| `chambre-jasmin`, `-safran`, `-menthe`, `-oasis` | 146, 149, 147, 150 | 1600×1200 | les 4 autres chambres |
-| `service-massage-argan`, `-the-de-bienvenue`, `-hammam`, `-transfert-aeroport`, `-excursion-atlas` | 148, 153–156 | 1600×1200 | les 5 autres services |
+| `hero-patio.webp` | 151 | 2400×1050 | Bannière de l'accueil |
+| `experience-patio.webp` | 152 | 1200×1400 (portrait) | section éditoriale de l'accueil |
+| `hero-chambres.webp` | 157 | 2400×1000 | bannière de `/chambres` (nouveau) |
+| `hero-services.webp` | 158 | 2400×1000 | bannière de `/services` (nouveau) |
+| `hero-contact.webp` | 159 | 2400×1000 | bannière de `/contact` (nouveau) |
+| `chambre-atlas`, `-jasmin`, `-menthe`, `-oasis`, `-safran` | 115, 146, 147, 150, 149 | 1400×1050 (4:3) | les 5 chambres |
+| `service-petit-dejeuner`, `service-the-de-bienvenue`, `service-excursion-atlas`, `service-hammam-photo`, `service-massage-argan-photo`, `service-transfert-aeroport-photo` | 118, 153, 156, 154, 148, 155 | 1400×1050 | les 6 services |
+| `galerie-citronniers`, `-bahia-fontaine`, `-bahia-plafond`, `-koutoubia` | 160 à 163 | 1400×1050 | galerie de l'accueil (nouveau type de section) |
 
-Styles d'image : `riad_hero` (largeur 2000, sans agrandissement, sortie `webp`), `riad_card` (recadrage 640×480, sortie
-`webp`). Les images de chambres et de services sont donc recadrées en **4:3** : le sujet doit rester au centre.
+Styles d'image : `riad_hero` (largeur 2000, sans agrandissement, sortie `webp`), `riad_card` (recadrage 640×480, sortie `webp`),
+`wide` (largeur 1090, fiches et galerie). Les cartes et fiches sont en **4:3** : le sujet doit rester au centre. Les
+bannières compactes (`/chambres`, `/services`, `/contact`) s'affichent en bandeau très large (environ 4:1) : le sujet doit
+être au milieu de l'image, dans un cadrage 2,4:1.
 
-## Les six espaces prévus et où les placer
+## Section « Galerie »
 
-| # | Espace à illustrer | Emplacement existant (média à remplacer) | Format conseillé |
-|---|---|---|---|
-| 1 | Patio et piscine | Hero de l'accueil : `hero-patio.webp` (151) | paysage large 2400×1050 (≈ 21:9), < 150 Ko |
-| 2 | Chambres et suites | `chambre-atlas.webp` (115) : Suite Atlas et Hero `/chambres` | 1600×1200 (4:3), < 120 Ko |
-| 3 | Terrasse et rooftop | **à créer** : Hero `/contact` (aujourd'hui il réutilise le média 115) | 1600×1200 ou plus large, < 120 Ko |
-| 4 | Salon et décoration marocaine | `experience-patio.webp` (152) : section éditoriale | portrait 1200×1400, < 120 Ko |
-| 5 | Petit-déjeuner et restaurant | `service-petit-dejeuner.webp` (118) : service et Hero `/services` | 1600×1200 (4:3), < 120 Ko |
-| 6 | Architecture et détails | **à créer** : image optionnelle de la section Présentation de l'accueil | 1600×1200, < 120 Ko |
-
-Les 8 autres illustrations (4 chambres, 4 services) restent des illustrations tant qu'il n'y a pas d'autres photos.
+Nouveau type de paragraphe `gallery` (config `paragraphs.paragraphs_type.gallery`) : sur-titre, titre, résumé et
+**4 à 6 images** (média multiples). Gabarit `paragraph--gallery.html.twig` ; grille responsive en CSS (`landing.css`),
+tuiles 4:3 chargées en différé. À ajouter depuis le formulaire de la page éditoriale comme les autres sections.
 
 ## Ce qui reste à fournir
 
-* **6 fichiers image indépendants** (pas de collage), avec pour chacun : **source, auteur, licence vérifiable, date**,
-  et un texte alternatif.
-* Soit des fichiers que vous fournissez, soit l'autorisation d'utiliser un outil de génération d'images (aucun n'est
-  branché à cette session) ; dans ce cas, noter l'outil et la date dans le registre ci-dessous.
-* Une banque d'images libre n'a pas été utilisée : une licence « vérifiable » exige de retenir chaque image une à une,
-  avec ses obligations d'attribution. À décider avec vous.
+* **De vraies photographies du riad** : à terme, elles remplacent toutes les images ci-dessus.
+* Des images **propres à ces deux services** : le massage montre un flacon d'huile de soin (pas d'argan spécifique) et le transfert une berline noire hors du Maroc, plaque floutée.
+* Une photographie de chambre au style marocain pour la bannière de `/chambres` : l'actuelle est une chambre d'hôtel générique.
 
-## Étiquetage : ce ne sont pas des photos du riad
+## Pistes écartées pour le massage et le transfert (2026-11-26)
 
-Tant que ce ne sont pas de vraies photographies de l'établissement :
-
-* texte alternatif commençant par « Image provisoire : » (ou « Illustration provisoire : ») ;
-* champ « Mention sur l’image » des Heros : « Image provisoire, non contractuelle » ;
-* ne jamais les présenter comme des photos authentiques du riad (mentions légales, réseaux sociaux, annonces).
+* **Massage à l'huile d'argan** : les photos d'huile d'argan libres de droits trouvées montrent des coopératives avec des personnes
+  reconnaissables, un bol d'huile trouble sur une moquette (Wikimedia Commons, « Argan oil 01 ») ou des flacons à étiquette de marque.
+  Un rameau d'arbre à argan du Souss-Massa (Unsplash, Camping Aourir) reste une piste correcte pour la plante, pas pour un soin.
+* **Transfert aéroport** : aucune photo d'un véhicule élégant seul au Maroc ; la seule voiture marocaine trouvée est un SUV banal
+  (panneau publicitaire, conducteur visible). Une berline noire de luxe (Unsplash, hors Maroc) a été retenue, plaque floutée.
 
 ## Remplacer une image
 
@@ -63,9 +60,11 @@ et au texte alternatif.
 2. **Site existant** : copier le fichier sur `web/sites/default/files/demo/<même nom>.webp`, puis
    `make drush c="image:flush --all"` et `make drush c="cr"`. Mettre à jour le texte alternatif dans
    *Contenu > Médias > Modifier*.
-3. **Installations futures** (recette) : remplacer aussi `recipes/riad_demo_content/content/file/<même nom>.webp` et le
-   texte alternatif dans `content/media/<uuid>.yml`, puis commiter.
-4. Vérifier `/`, `/chambres`, `/services`, `/contact` sur ordinateur et mobile, et `make files-check`.
+3. **Installations futures** (recette) : régénérer la recette depuis la base (`content:export media` puis
+   `scripts/export_landing.php`, voir son README), **et copier les `.webp` modifiés dans `content/file/`** (l'exporteur du cœur
+   ne réécrit pas un fichier image déjà présent), puis commiter.
+4. **Mettre à jour [IMAGE-LICENSES.md](IMAGE-LICENSES.md) et la page `/credits-photos`** (source, auteur, licence).
+5. Vérifier `/`, `/chambres`, `/services`, `/contact` sur ordinateur et mobile, et `make files-check`.
 
 Pour un **nouveau** média (espaces 3 et 6) : *Contenu > Médias > Ajouter > Image*, puis le choisir dans le Hero ou la
 section concernée ; l'ajouter ensuite à la recette si l'installation neuve doit le reproduire.

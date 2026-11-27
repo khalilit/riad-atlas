@@ -71,6 +71,6 @@ fichiers d'origine ; le code se rétablit par `git`.
 
 ## Vérifié en local
 
-`make backup`, contrôle des sommes `sha256`, contenu de l'archive (dont les 13 images de démonstration, identiques aux
+`make backup`, contrôle des sommes `sha256`, contenu de l'archive (dont les 20 images de démonstration, identiques aux
 originaux après extraction), détection d'un fichier manquant par `make files-check`, restauration d'un dump et d'une
 archive sur un clone isolé (voir INSTALLATION.md). **Non vérifié** : tout ce qui dépend de l'hébergeur.
