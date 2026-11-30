@@ -83,9 +83,29 @@ Les trois sont des filtres `facets_filter` sur des champs de l'index (aucun cham
 
 | Facette | Champ de l'index | Paramètre GET | Widget | Condition |
 |---|---|---|---|---|
-| Type de chambre | `room_type` (entier, terme) | `type=169` (`All` = tous) | liste déroulante (BEF « défaut »), libellés via `translate_entity` | égalité |
+| Type de chambre | `room_type` (entier, terme) | `type[169]=169&type[179]=179` | **cases à cocher** (BEF « Checkboxes/Radio Buttons »), choix multiple, libellés via `translate_entity` | égalité, **OR** entre les types cochés |
 | Capacité minimale | `capacity` | `capacite[min]=4&capacite[max]=999` | curseur à **une poignée** (le minimum) + champ | `capacity >= N` |
 | Prix maximum par nuit (MAD) | `base_price` | `prix_max[min]=0&prix_max[max]=2100` | curseur à **une poignée** (le maximum) + champ | `base_price <= N` |
+
+**Type de chambre : choix multiple.** Le filtre a `expose.multiple: true` et le widget BEF `bef` (cases à cocher dans un
+`fieldset` dont la légende est « Type de chambre »). Natif : pas de JavaScript personnalisé pour ce choix (BEF charge toutefois sa bibliothèque native `select_all_none`, sans effet visible ici).
+
+* **OR entre les types, AND avec le reste.** La facette garde `query_operator: or` : les types cochés forment un groupe
+  `room_type = A OR room_type = B`, et ce groupe s'ajoute en AND aux autres conditions (fixes, texte, capacité, prix).
+  Chambre + Suite donne les chambres de l'un ou l'autre type ; Chambre + Suite avec capacité ≥ 4 donne Atlas seule.
+* **Aucune case cochée = tous les types** (il n'y a plus de choix « Tous »). « Réinitialiser les filtres » décoche tout.
+* **URL** : une case cochée par paramètre, `type[169]=169&type[179]=179` (forme native). Les formes `type[]=169&type[]=179`
+  (liste), `type=179` (ancienne URL) et `type=All` (ancien Hero) sont acceptées ; la page restitue alors les cases cochées.
+  Un identifiant inconnu donne 0 résultat.
+* **Deux présentations, un seul formulaire.** Sur `/recherche-chambres` : cases classiques (`search.css`, palette du site,
+  coche tracée dans la couleur du thème). Dans le Hero : **pastilles** (`hero-search.css`) ; la case native reste en place,
+  invisible et de la taille de la pastille, donc le clavier (Tab, Espace), les lecteurs d'écran (groupe « Type de chambre »,
+  case cochée ou non) et le clic fonctionnent. L'état coché se voit par une coche et un fond plein, pas seulement par la couleur.
+* **Synchronisation Hero / page de recherche.** Elle passe par l'URL : le Hero (toujours vierge, voir plus bas) envoie les
+  types choisis en GET, la page de résultats les restitue, on les modifie sur cette page, et le Hero reste vierge au retour
+  sur l'accueil.
+* Les types proposés sont ceux qui ont des résultats : la facette ne se filtre pas elle-même (les autres types restent
+  cochables), mais un type sans chambre pour les autres critères (par exemple capacité ≥ 6) disparaît de la liste.
 
 **Logique des curseurs.** Facets n'a pas d'opérateur `>=` ni `<=` : il exprime un intervalle fermé `champ BETWEEN min AND max`, et exige
 **les deux bornes**. Chaque curseur n'a qu'une extrémité libre ; l'autre est **verrouillée** (`range-slider.js`, selon
@@ -96,7 +116,7 @@ Les trois sont des filtres `facets_filter` sur des champs de l'index (aucun cham
 * Prix : maximum libre, minimum verrouillé. Le formulaire envoie `prix_max[min]=0`. Prix maximum 2 099 = `0..2099` : exclut une
   chambre à 2 100 ; 2 100 l'inclut (borne incluse).
 * Pourquoi 999 et 0 plutôt que les bornes de l'index : les bornes suivent les autres filtres (après « Suite », la capacité passe
-  de 2–6 à 3–4). Un `capacite[max]=4` envoyé alors, puis un retour à « Tous les types », exclurait Oasis. Les valeurs ouvertes
+  de 2–6 à 3–4). Un `capacite[max]=4` envoyé alors, puis un changement de type, exclurait Oasis. Les valeurs ouvertes
   restent justes quels que soient les autres filtres.
 * Poignée au bout de sa course, champ vide ou formulaire non touché = **aucune limite** (rien d'actif n'est envoyé).
 * Une URL fabriquée peut fixer l'extrémité verrouillée (`capacite[max]=5`) : le formulaire la remet à sa borne à l'affichage, mais
@@ -139,8 +159,9 @@ Affichage unique `page_1`, chemin `recherche-chambres`, titre « Trouvez votre c
   « Réinitialiser les filtres » (toujours affiché).
 * Thème : [search.css](../web/themes/custom/riad_atlas/css/search.css) (formulaire et curseurs, limités à la page et au Hero) ;
   `cards.css` cible aussi `.view-id-riad_rooms_search` ; `riad_atlas_form_views_exposed_form_alter()` (`riad_atlas.theme`)
-  renomme « - Tout - » en « Tous les types », ajoute le repère `search` et, via un `#after_build`, les bornes de l'index en
-  placeholder des champs ; [range-slider.js](../web/themes/custom/riad_atlas/js/range-slider.js) donne un nom accessible aux
+  ajoute le repère `search` et, via un `#after_build`, les bornes de l'index en placeholder des champs. Son réglage de
+  l'option « Tous les types » (`#options['All']`) ne sert plus : avec les cases à cocher il n'y a plus de choix « Tous », et
+  « tous les types » s'obtient lorsqu'aucune case n'est cochée ; [range-slider.js](../web/themes/custom/riad_atlas/js/range-slider.js) donne un nom accessible aux
   poignées des curseurs, verrouille l'extrémité non libre de chaque intervalle et rend exactes les valeurs saisies. Tout cela vaut uniquement pour cette vue.
 
 ### Paramètres GET
@@ -148,12 +169,12 @@ Affichage unique `page_1`, chemin `recherche-chambres`, titre « Trouvez votre c
 | Paramètre | Filtre | Valeurs |
 |---|---|---|
 | `recherche` | texte intégral (ET entre les mots, 2 caractères minimum) sur titre, description, description courte, référence, type, équipements | texte |
-| `type` | facette type de chambre | identifiant du terme (`room_types`), `All` = tous |
+| `type[ID]` | facette type de chambre (choix multiple, OR) | `type[169]=169` par type coché (identifiant du terme `room_types`) ; `type=179` et `type=All` acceptés |
 | `capacite[min]`, `capacite[max]` | facette capacité (`capacity BETWEEN`) | nombres, voir « Les trois facettes » |
 | `prix_max[min]`, `prix_max[max]` | facette prix (`base_price BETWEEN`) | nombres |
 | `page` | pagination (commence à 0) | entier |
 
-Exemples : `/recherche-chambres?recherche=terrasse&type=179&capacite[min]=4&capacite[max]=6&prix_max[min]=1200&prix_max[max]=3000` ;
+Exemples : `/recherche-chambres?recherche=terrasse&type[169]=169&type[179]=179&capacite[min]=4&capacite[max]=999&prix_max[min]=0&prix_max[max]=3000` ;
 `/recherche-chambres?capacite[min]=2&capacite[max]=6&page=1`. La pagination conserve tous les paramètres. Les valeurs
 invalides ne provoquent pas d'erreur (aucun filtre ou 0 résultat selon le cas). Les anciennes URL à valeur simple
 (`capacite=4`, `prix_max=2100`, de la version avec filtres Views simples, jamais mise en production) donnent **0 résultat**.
@@ -177,7 +198,7 @@ GET vers `/recherche-chambres` ; aucune vue ni filtre n'est dupliqué.
   `setUserInput([])` seul ne changent donc rien. Le code donne une entrée non vide qui ne correspond à aucun filtre
   (`['riad_hero_search' => '1']`) : chaque filtre garde sa valeur par défaut. Les filtres de facettes lisent aussi
   `getExposedInput()`, donc la protection les couvre. **À rejouer après toute mise à jour de Drupal, Views, Facets ou BEF** :
-  `drush cr`, ouvrir `/?recherche=X&type=179&capacite[min]=3&capacite[max]=4`, puis `/?zz=1` : le formulaire doit rester vierge.
+  `drush cr`, ouvrir `/?recherche=X&type[169]=169&type[179]=179&capacite[min]=3&capacite[max]=4`, puis `/?zz=1` : le formulaire (texte, curseurs et **cases de type**) doit rester vierge.
 * **Cache** : tags `config:views.view.riad_rooms_search`, `search_api_list:rooms` (réindexation), `taxonomy_term_list:room_types`,
   contextes `user.node_grants:view` et `user.permissions` ; durée permanente, sans `url.query_args`.
 * **Repli en cas d'erreur** : toute exception (serveur ou index Search API indisponible, vue cassée) est journalisée (canal
@@ -246,5 +267,8 @@ Page vide alors que des chambres existent : vérifier `search-api:status` (0 % =
   Search API. Views le construit avant la requête (il lit et valide l'entrée), puis Facets Exposed Filters le reconstruit avec les
   résultats de facettes (`hook_views_post_execute()`). C'est inévitable sans modifier Facets, et sans effet : les identifiants restent
   uniques et les `label for` correspondent.
+* Facets 3.0.7 plante (HTTP 500, erreur PHP `TypeError` dans `SearchApiString::addActiveItemCondition()`) sur un paramètre de type
+  imbriqué fabriqué à la main (`type[169][x]=1`). Ce n'est pas lié au choix multiple (même comportement avant) et aucun formulaire
+  n'envoie cela ; le Hero n'est pas touché (valeur sentinelle). Une protection demanderait du code dans un module.
 * Le compteur est avant le formulaire dans le code source, repositionné par CSS (`order`).
 * Piste : compteurs par type, recherche sur les services, auto-complétion.
