@@ -1,0 +1,10 @@
+uuid: 9694e91b-dc29-437f-b337-53c3790f841c
+langcode: fr
+status: true
+dependencies: {  }
+id: selection
+label: Sélection
+icon_uuid: null
+icon_default: null
+description: 'Chambres ou services à la une (liste automatique) avec titre et lien.'
+behavior_plugins: {  }

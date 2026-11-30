@@ -1,0 +1,7 @@
+name: 'Riad Contact'
+type: module
+description: 'Shows the contact form confirmation only when the e-mail was actually accepted by the mail transport.'
+package: 'Riad Atlas'
+core_version_requirement: ^11.4
+dependencies:
+  - drupal:contact

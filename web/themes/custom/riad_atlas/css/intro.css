@@ -1,0 +1,110 @@
+/**
+ * @file
+ * Intro animation overlay (front page). Hidden by default: it only shows when
+ * the inline head script has added .riad-intro-on to <html> (first visit of
+ * the session, no reduced-motion preference). Total length 1.8 s (2 s at most):
+ * logo fades in (0.7 s), holds, overlay fades out (0.5 s starting at 1.3 s).
+ */
+
+.riad-intro {
+  display: none;
+}
+
+html.riad-intro-on .riad-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  width: auto;
+  max-width: none;
+  place-items: center;
+  background-color: var(--riad-green);
+  color: var(--riad-ivory);
+  animation: riad-intro-out 0.5s ease 1.3s forwards;
+}
+
+.riad-intro__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  animation: riad-intro-in 0.7s ease both;
+}
+
+.riad-intro__mark {
+  width: clamp(3.5rem, 12vw, 5rem);
+  height: auto;
+  --riad-logo-accent: var(--riad-sand-line);
+}
+
+.riad-intro__name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.riad-intro__place {
+  display: block;
+  margin-block-start: 0.5rem;
+  color: var(--riad-sand-line);
+  font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.riad-intro__skip {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--riad-sand-line);
+  border-radius: var(--riad-radius);
+  background: transparent;
+  color: var(--riad-ivory);
+  font: inherit;
+  font-size: var(--font-size-s);
+  cursor: pointer;
+}
+
+.riad-intro__skip:hover {
+  background-color: var(--riad-ivory);
+  color: var(--riad-green);
+}
+
+.riad-intro__skip:focus-visible {
+  outline: 3px solid var(--riad-ivory);
+  outline-offset: 3px;
+}
+
+@keyframes riad-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes riad-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Safety: with a reduced-motion preference the overlay never shows, whatever
+ * the class on <html>. */
+@media (prefers-reduced-motion: reduce) {
+  html.riad-intro-on .riad-intro {
+    display: none;
+  }
+}

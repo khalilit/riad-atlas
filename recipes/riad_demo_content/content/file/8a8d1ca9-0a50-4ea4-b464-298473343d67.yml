@@ -6,16 +6,16 @@ _meta:
 default:
   filename:
     -
-      value: service-massage-argan.webp
+      value: service-massage-argan-photo.webp
   uri:
     -
-      value: 'public://demo/service-massage-argan.webp'
+      value: 'public://demo/service-massage-argan-photo.webp'
   filemime:
     -
       value: image/webp
   filesize:
     -
-      value: 35160
+      value: 198600
   status:
     -
       value: true

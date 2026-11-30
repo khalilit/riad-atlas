@@ -1,0 +1,10 @@
+{#
+/**
+ * @file
+ * Hero block: renders its Hero paragraph with no block wrapper, so the hero
+ * keeps its full-width layout (placed in the "hero" region).
+ */
+#}
+{% for key, item in content.field_hero %}
+  {% if key|first != '#' %}{{ item }}{% endif %}
+{% endfor %}

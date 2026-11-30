@@ -7,24 +7,27 @@
  * experience, services selection, final call to action. The selections are
  * the "block_featured" displays of the rooms and services views and reuse the
  * card styles of cards.css.
+ *
+ * Horizontal rhythm: sections use the shared container (--riad-wide centred,
+ * --riad-gutter minimum); full-bleed bands (hero, experience, call to action)
+ * pad themselves with --riad-edge so their content lines up with it.
  */
 
-/* Olivero keeps a 90px column on the left of the main area (empty social
- * bar) and a top padding: the front page uses the full width instead. */
-.path-frontpage .main-content {
-  width: 100%;
-}
-
-.path-frontpage .social-bar {
-  display: none;
-}
-
+/* The front page main area has no Olivero container: each section manages
+ * its own width. Olivero's content region is a grid, flatten it here. */
 .riad-front {
-  padding-block-start: 0;
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
 }
 
-/* The main area of the front page has no container: each section manages its
- * own width. Olivero's content region is a grid, flatten it here. */
+/* Olivero adds 54px under every block (and the content region): on the front
+ * page the call to action must touch the footer. */
+.riad-front .region--content,
+.riad-front .region--content > .block {
+  margin-block-end: 0;
+}
+
 .riad-front .region--content,
 .riad-front .region--content > .block,
 .riad-front .region--content .view-id-riad_home {
@@ -34,43 +37,48 @@
   padding: 0;
 }
 
-.view-id-riad_home .view-header > * {
+/* The view riad_home has two displays: the page (these sections) and the
+ * footer block, so every rule below is scoped to the page display. */
+.view-id-riad_home.view-display-id-page_1 .view-header > * {
   width: min(100% - 2 * var(--riad-gutter), var(--riad-wide));
   margin-inline: auto;
 }
 
 /* Full-bleed bands. */
-.view-id-riad_home .view-header > .riad-hero,
-.view-id-riad_home .view-header > .riad-experience,
-.view-id-riad_home .view-header > .riad-cta {
+.view-id-riad_home.view-display-id-page_1 .view-header > .riad-hero,
+.view-id-riad_home.view-display-id-page_1 .view-header > .riad-experience,
+.view-id-riad_home.view-display-id-page_1 .view-header > .riad-cta {
   width: 100%;
   margin-inline: 0;
 }
 
-/* Hero: immersive picture, text on a solid panel (always readable). */
-.riad-hero {
+/* Hero of the LEGACY view page (picture as a CSS background). The editorial
+ * pages use the Hero paragraph (hero.css / landing.css) with a real <img>.
+ * background-position 25% keeps the fountain, at the centre of the picture,
+ * to the right of the panel when the picture is cropped at tablet width. */
+.view-id-riad_home .riad-hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(30rem, 80vh, 46rem);
-  padding: clamp(1.25rem, 5vw, 4rem) var(--riad-gutter);
-  background: var(--riad-green) url("../images/hero-patio.webp") center / cover no-repeat;
+  min-height: clamp(30rem, 76vh, 42rem);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--riad-edge);
+  background: var(--riad-green) url("../images/hero-patio.webp") 25% center / cover no-repeat;
 }
 
 .riad-hero__panel {
-  max-width: 34rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  max-width: 30rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   border-inline-start: 4px solid var(--riad-terracotta);
-  background-color: rgb(246 241 232 / 96%);
+  background-color: var(--riad-ivory);
 }
 
 .riad-hero__panel h1 {
   margin-block: 0 1rem;
-  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
 }
 
 .riad-hero__lead {
-  margin-block: 0 1.75rem;
+  margin-block: 0 1.5rem;
   color: var(--riad-muted);
   font-size: var(--font-size-l);
   line-height: 1.6;
@@ -78,6 +86,29 @@
 
 .riad-hero__panel p:last-child {
   margin-block-end: 0;
+}
+
+/* Mobile: the picture first, the text below it, nothing overlaps. */
+@media (max-width: 47.99rem) {
+  .view-id-riad_home .riad-hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: var(--riad-ivory);
+  }
+
+  .view-id-riad_home .riad-hero::before {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--riad-green) url("../images/hero-patio.webp") 50% center / cover no-repeat;
+    content: "";
+  }
+
+  .riad-hero__panel {
+    max-width: none;
+    padding: 2rem var(--riad-gutter) 2.5rem;
+    border-inline-start: 0;
+  }
 }
 
 /* Honest label: the pictures of this demo are illustrations. */
@@ -105,6 +136,7 @@
 .riad-cta h2 {
   margin-block: 0 1rem;
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  text-wrap: balance;
 }
 
 .riad-section__lead {
@@ -125,11 +157,15 @@
 
 .riad-intro__cols {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   margin-block-start: 1.5rem;
   color: var(--riad-muted);
   font-size: var(--font-size-l);
   text-align: start;
+}
+
+.riad-intro__cols p {
+  margin: 0;
 }
 
 @media (min-width: 48rem) {
@@ -161,6 +197,10 @@
 .riad-experience__visual {
   position: relative;
   min-height: 22rem;
+  background: var(--riad-green);
+}
+
+.view-id-riad_home .riad-experience__visual {
   background: var(--riad-green) url("../images/experience-patio.webp") center / cover no-repeat;
 }
 
@@ -170,20 +210,27 @@
   padding: clamp(2.5rem, 6vw, 5rem) var(--riad-gutter);
 }
 
+@media (min-width: 56rem) {
+  /* Text column: starts after the picture, ends on the container edge. */
+  .riad-experience__text {
+    padding-inline: clamp(2rem, 5vw, 4rem) var(--riad-gutter);
+  }
+}
+
 .riad-experience__text p:not(.riad-eyebrow) {
   color: var(--riad-muted);
   font-size: var(--font-size-l);
 }
 
 /* Spacing between the selection blocks and the following section. */
-.view-id-riad_home .view-header > .view {
+.view-id-riad_home.view-display-id-page_1 .view-header > .view {
   margin-block-end: 0.5rem;
 }
 
-/* Final call to action. */
+/* Final call to action: flush with the footer. */
 .riad-cta {
-  margin-block-start: var(--riad-space);
-  padding: var(--riad-space) var(--riad-gutter);
+  margin-block: var(--riad-space) 0;
+  padding: var(--riad-space) var(--riad-edge);
   background-color: var(--riad-green);
   color: var(--riad-ivory);
   text-align: center;

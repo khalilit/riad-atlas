@@ -1,10 +1,11 @@
 /**
  * @file
- * Rooms and services listings (/chambres, /services and the selections of the
- * home page).
+ * Rooms and services listings (/chambres, /recherche-chambres, /services and the
+ * selections of the home page).
  *
- * Scoped to the two views (.view-id-riad_rooms / .view-id-riad_services, any
- * display) so the other Views grids of the site keep Olivero's behaviour.
+ * Scoped to the room views (.view-id-riad_rooms, .view-id-riad_rooms_search) and
+ * .view-id-riad_services (any display) so the other Views grids of the site keep
+ * Olivero's behaviour.
  *
  * Markup produced by the views (grid style, fields row):
  *   .views-view-grid > .views-view-grid__item
@@ -15,7 +16,7 @@
 
 /* Responsive columns: 1 (mobile), 2 (tablet), 3 (desktop). Olivero's own
  * grid keeps 3 columns at any width because of its 100px column minimum. */
-.view-id-riad_rooms .views-view-grid--horizontal,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid--horizontal,
 .view-id-riad_services .views-view-grid--horizontal {
   --views-grid--layout-gap: clamp(1.25rem, 2.5vw, 2rem);
 
@@ -23,14 +24,14 @@
 }
 
 @media (min-width: 40rem) {
-  .view-id-riad_rooms .views-view-grid--horizontal,
+  :is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid--horizontal,
   .view-id-riad_services .views-view-grid--horizontal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 72rem) {
-  .view-id-riad_rooms .views-view-grid--horizontal,
+  :is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid--horizontal,
   .view-id-riad_services .views-view-grid--horizontal {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -39,7 +40,7 @@
 /* Card. The title link is stretched over the whole card (::after), so the
  * picture needs no link of its own and keyboard users get one stop for the
  * card plus the action button. */
-.view-id-riad_rooms .views-view-grid__item-inner,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid__item-inner,
 .view-id-riad_services .views-view-grid__item-inner {
   position: relative;
   display: flex;
@@ -52,21 +53,21 @@
   transition: border-color 0.2s ease;
 }
 
-.view-id-riad_rooms .views-view-grid__item-inner:hover,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid__item-inner:hover,
 .view-id-riad_services .views-view-grid__item-inner:hover,
-.view-id-riad_rooms .views-view-grid__item-inner:focus-within,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid__item-inner:focus-within,
 .view-id-riad_services .views-view-grid__item-inner:focus-within {
   border-color: var(--riad-terracotta);
 }
 
 /* Every field except the image sits inside the card padding. */
-:where(.view-id-riad_rooms, .view-id-riad_services) .views-field:not(.views-field-field-main-image) {
+:where(:is(.view-id-riad_rooms, .view-id-riad_rooms_search), .view-id-riad_services) .views-field:not(.views-field-field-main-image) {
   margin-block: 0;
   padding-inline: 1.5rem;
 }
 
 /* Image: 4:3, full width, same height for every card, gentle zoom. */
-.view-id-riad_rooms .views-field-field-main-image,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-main-image,
 .view-id-riad_services .views-field-field-main-image {
   order: 1;
   overflow: hidden;
@@ -74,7 +75,7 @@
   line-height: 0;
 }
 
-.view-id-riad_rooms .views-field-field-main-image img,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-main-image img,
 .view-id-riad_services .views-field-field-main-image img {
   display: block;
   width: 100%;
@@ -84,13 +85,13 @@
   transition: transform 0.5s ease;
 }
 
-.view-id-riad_rooms .views-view-grid__item-inner:hover .views-field-field-main-image img,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-view-grid__item-inner:hover .views-field-field-main-image img,
 .view-id-riad_services .views-view-grid__item-inner:hover .views-field-field-main-image img {
   transform: scale(1.03);
 }
 
 /* Type / category: small label above the title. */
-.view-id-riad_rooms .views-field-field-room-type,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-room-type,
 .view-id-riad_services .views-field-field-service-category {
   order: 2;
   margin-block-start: 1.5rem;
@@ -102,13 +103,13 @@
 }
 
 /* Title. */
-.view-id-riad_rooms .views-field-title,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-title,
 .view-id-riad_services .views-field-title {
   order: 3;
   margin-block-start: 0.4rem;
 }
 
-.view-id-riad_rooms .views-field-title .field-content,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-title .field-content,
 .view-id-riad_services .views-field-title .field-content {
   margin: 0;
   font-family: var(--font-serif);
@@ -117,20 +118,20 @@
   line-height: 1.25;
 }
 
-.view-id-riad_rooms .views-field-title a,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-title a,
 .view-id-riad_services .views-field-title a {
   color: var(--riad-green);
   text-decoration: none;
 }
 
-.view-id-riad_rooms .views-field-title a:hover,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-title a:hover,
 .view-id-riad_services .views-field-title a:hover {
   color: var(--riad-terracotta-dark);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.view-id-riad_rooms .views-field-title a::after,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-title a::after,
 .view-id-riad_services .views-field-title a::after {
   position: absolute;
   inset: 0;
@@ -138,7 +139,7 @@
 }
 
 /* Short description. */
-.view-id-riad_rooms .views-field-field-short-description,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-short-description,
 .view-id-riad_services .views-field-field-short-description {
   order: 4;
   margin-block-start: 0.5rem;
@@ -146,20 +147,20 @@
 }
 
 /* Secondary information: capacity and surface. */
-.view-id-riad_rooms .views-field-field-max-adults,
-.view-id-riad_rooms .views-field-field-area {
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-max-adults,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-area {
   order: 5;
   color: var(--riad-muted);
   font-size: var(--font-size-s);
 }
 
-.view-id-riad_rooms .views-field-field-max-adults {
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-max-adults {
   margin-block-start: 0.75rem;
 }
 
 /* Room price: the strongest element of the card. margin-block-start: auto
  * pins price and button to the bottom so they line up across a row. */
-.view-id-riad_rooms .views-field-field-base-price {
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-field-base-price {
   order: 6;
   margin-block-start: auto;
   padding-block-start: 1rem;
@@ -187,19 +188,19 @@
 }
 
 /* Action link. */
-.view-id-riad_rooms .views-field-nothing,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-nothing,
 .view-id-riad_services .views-field-nothing {
   order: 7;
   margin-block: 0;
   padding-block: 1.25rem 1.5rem;
 }
 
-.view-id-riad_rooms .views-field-nothing p,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-nothing p,
 .view-id-riad_services .views-field-nothing p {
   margin: 0;
 }
 
-.view-id-riad_rooms .views-field-nothing a,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-nothing a,
 .view-id-riad_services .views-field-nothing a {
   position: relative;
   z-index: 1;
@@ -217,14 +218,14 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.view-id-riad_rooms .views-field-nothing a:hover,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .views-field-nothing a:hover,
 .view-id-riad_services .views-field-nothing a:hover {
   border-color: var(--riad-terracotta-dark);
   background-color: var(--riad-terracotta-dark);
 }
 
 /* Empty state. */
-.view-id-riad_rooms .view-empty,
+:is(.view-id-riad_rooms, .view-id-riad_rooms_search) .view-empty,
 .view-id-riad_services .view-empty {
   color: var(--riad-muted);
 }

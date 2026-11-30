@@ -280,18 +280,25 @@ display:
             value: |-
               <div class="riad-footer">
                 <div class="riad-footer__brand">
-                  <p class="riad-footer__name">Riad Atlas Marrakech</p>
-                  <p>Un riad contemporain à Marrakech : chambres, services et art de recevoir.</p>
-                  <p class="riad-footer__note">Site de démonstration : contenus et illustrations fictifs.</p>
+                  <p class="riad-footer__name">Riad Atlas — Marrakech</p>
+                  <p>Une maison accueillante pour découvrir Marrakech, profiter de son charme et partager de beaux moments.</p>
+                  <p class="riad-footer__note">Au plaisir de vous accueillir à Marrakech.</p>
                 </div>
                 <nav class="riad-footer__nav" aria-labelledby="riad-footer-nav-title">
-                  <h2 class="riad-footer__title" id="riad-footer-nav-title">Découvrir</h2>
+                  <h2 class="riad-footer__title" id="riad-footer-nav-title">Navigation</h2>
                   <ul>
                     <li><a href="/">Accueil</a></li>
-                    <li><a href="/chambres">Chambres</a></li>
-                    <li><a href="/services">Services</a></li>
+                    <li><a href="/#notre-maison">Le Riad</a></li>
+                    <li><a href="/chambres">Nos chambres</a></li>
+                    <li><a href="/services">Nos services</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/credits-photos">Crédits photos</a></li>
                   </ul>
                 </nav>
+                <div class="riad-footer__contact">
+                  <h2 class="riad-footer__title">Contact</h2>
+                  <p><a href="mailto:contact@riad-atlas-marrakech.com">contact@riad-atlas-marrakech.com</a></p>
+                </div>
               </div>
             format: full_html
           tokenize: false

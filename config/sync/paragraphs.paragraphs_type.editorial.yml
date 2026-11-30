@@ -1,0 +1,10 @@
+uuid: 0bcea522-4076-4a4a-8a9a-d85d07d726fc
+langcode: fr
+status: true
+dependencies: {  }
+id: editorial
+label: 'Section éditoriale'
+icon_uuid: null
+icon_default: null
+description: 'Image et texte côte à côte.'
+behavior_plugins: {  }

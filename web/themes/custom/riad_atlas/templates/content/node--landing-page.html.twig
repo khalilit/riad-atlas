@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Landing page ("Page éditoriale"): the sections one after the other, with no
+ * extra wrapper so that bands (hero, editorial, call to action) can run from
+ * edge to edge. Each section is a paragraph (templates/paragraphs/).
+ */
+#}
+<article{{ attributes.addClass('riad-landing') }}>
+  {% for key, section in content.field_sections %}
+    {% if key|first != '#' %}{{ section }}{% endif %}
+  {% endfor %}
+</article>

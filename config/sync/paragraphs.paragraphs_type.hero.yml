@@ -1,0 +1,10 @@
+uuid: bf200b5e-ae4e-4d00-8e15-1cea2edc7de8
+langcode: fr
+status: true
+dependencies: {  }
+id: hero
+label: Hero
+icon_uuid: null
+icon_default: null
+description: 'Bandeau d’en-tête : image, titre, texte et bouton.'
+behavior_plugins: {  }

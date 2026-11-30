@@ -1,0 +1,23 @@
+_meta:
+  version: '1.0'
+  entity_type: block_content
+  uuid: d558eafc-0a9b-4575-abb5-e1db2dad7129
+  bundle: basic
+  default_langcode: fr
+default:
+  status:
+    -
+      value: true
+  info:
+    -
+      value: 'Contact — coordonnées'
+  reusable:
+    -
+      value: true
+  revision_translation_affected:
+    -
+      value: true
+  body:
+    -
+      value: "<p>E-mail : <a href=\"mailto:contact@riad-atlas-marrakech.com\">contact@riad-atlas-marrakech.com</a></p>"
+      format: basic_html

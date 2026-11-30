@@ -1,0 +1,45 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: dc0cc7d2-ea40-4624-b243-a66ff95d405d
+  bundle: gallery
+  default_langcode: fr
+  depends:
+    e518e990-7bc1-40e4-a0a9-28fd889ae744: media
+    71acac04-a7cf-4858-9bb4-faab961d2178: media
+    ebaab9fc-39ac-499f-8a03-239a3ada4a94: media
+    98906e80-bd6a-4be8-905b-beae387e75ca: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_eyebrow:
+    -
+      value: Galerie
+  field_images:
+    -
+      entity: e518e990-7bc1-40e4-a0a9-28fd889ae744
+    -
+      entity: 71acac04-a7cf-4858-9bb4-faab961d2178
+    -
+      entity: ebaab9fc-39ac-499f-8a03-239a3ada4a94
+    -
+      entity: 98906e80-bd6a-4be8-905b-beae387e75ca
+  field_summary:
+    -
+      value: 'Patios, fontaines, zelliges et lumière du soir : quelques images de l’esprit des riads de Marrakech.'
+  field_title:
+    -
+      value: 'Ambiances de Marrakech'

@@ -1,0 +1,19 @@
+uuid: ed19b7e6-5cd9-4c69-9204-640a1d75484c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_eyebrow
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_eyebrow
+field_name: field_eyebrow
+entity_type: paragraph
+bundle: hero
+label: Sur-titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

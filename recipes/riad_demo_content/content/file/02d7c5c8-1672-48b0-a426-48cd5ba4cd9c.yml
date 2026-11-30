@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: 02d7c5c8-1672-48b0-a426-48cd5ba4cd9c
+  default_langcode: fr
+default:
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: galerie-bahia-plafond.webp
+  uri:
+    -
+      value: 'public://demo/galerie-bahia-plafond.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 330704
+  status:
+    -
+      value: true

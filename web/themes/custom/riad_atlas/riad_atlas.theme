@@ -7,7 +7,10 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Utility\Error;
 use Drupal\node\NodeInterface;
+use Drupal\views\Views;
 
 /**
  * Implements hook_preprocess_breadcrumb().
@@ -37,3 +40,270 @@ function riad_atlas_preprocess_breadcrumb(array &$variables): void {
     ['text' => $section[1], 'url' => $section[0]],
   ];
 }
+
+/**
+ * Implements hook_preprocess_node__service().
+ *
+ * The service sheet reads the referenced rooms straight from the node (see
+ * node--service--full.html.twig), which bypasses the cache tags an entity
+ * reference formatter would add: a renamed, unpublished or deleted room would
+ * stay in the cached page. An empty render element carries the tags of the
+ * rooms and of the category; the template prints it.
+ */
+function riad_atlas_preprocess_node__service(array &$variables): void {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  $tags = [];
+  foreach (['field_rooms', 'field_service_category'] as $field_name) {
+    if ($node->hasField($field_name)) {
+      foreach ($node->get($field_name)->referencedEntities() as $entity) {
+        $tags = array_merge($tags, $entity->getCacheTags());
+      }
+    }
+  }
+  $variables['content']['riad_cache'] = ['#cache' => ['tags' => $tags]];
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Favicon: the SVG mark for current browsers (the favicon.ico at the theme
+ * root, picked up automatically by Drupal, remains the fallback) and the
+ * Apple touch icon.
+ */
+function riad_atlas_page_attachments_alter(array &$attachments): void {
+  $path = '/' . \Drupal::service('extension.list.theme')->getPath('riad_atlas') . '/images/brand';
+  foreach ([
+    ['icon', 'image/svg+xml', 'favicon.svg', NULL],
+    ['apple-touch-icon', NULL, 'apple-touch-icon.png', '180x180'],
+  ] as [$rel, $type, $file, $sizes]) {
+    $link = ['rel' => $rel, 'href' => $path . '/' . $file];
+    if ($type) {
+      $link['type'] = $type;
+    }
+    if ($sizes) {
+      $link['sizes'] = $sizes;
+    }
+    $attachments['#attached']['html_head_link'][] = [$link];
+  }
+  riad_atlas_intro_attachments($attachments);
+}
+
+/**
+ * Implements hook_preprocess_paragraph__hero().
+ *
+ * The heading is the page's <h1> on the front page and an <h2> everywhere
+ * else (internal pages already have their own <h1>). The empty element
+ * carries the cache context; the template prints it.
+ */
+function riad_atlas_preprocess_paragraph__hero(array &$variables): void {
+  $is_front = \Drupal::service('path.matcher')->isFrontPage();
+  $variables['heading_tag'] = $is_front ? 'h1' : 'h2';
+  $variables['content']['riad_cache'] = ['#cache' => ['contexts' => ['url.path.is_front']]];
+  // The home Hero carries the room search (same exposed form as the search
+  // page). The compact heroes of the internal pages do not.
+  if ($is_front && $variables['paragraph']->get('field_variant')->value !== 'compact') {
+    $search = riad_atlas_room_search_form();
+    if ($search) {
+      $variables['content']['riad_search'] = $search;
+    }
+    else {
+      // No form (view disabled or search backend down): do not cache that
+      // absence for long, so the form comes back once the cause is fixed.
+      $variables['content']['riad_cache']['#cache']['max-age'] = 60;
+    }
+  }
+}
+
+/**
+ * Builds the exposed form of the room search view (page display).
+ *
+ * It is the very form of /recherche-chambres: same filters (the text search and
+ * the type, capacity and price facets), same GET parameters, and it submits to
+ * that page. It is always built empty: the result is stored in the render
+ * cache of the Hero, shared by every visitor, so it must never depend on the
+ * query string of the page.
+ *
+ * Views reads its input from ViewExecutable::getExposedInput(), which falls
+ * back to the request query string (and to remembered session input) whenever
+ * the stored input is empty, and ViewsExposedForm::buildForm() copies it into
+ * the form state: an empty array, or an empty form-state input, changes
+ * nothing. A non-empty input that matches no filter does: every filter then
+ * keeps its default value.
+ *
+ * The facet filters (Facets Exposed Filters) take their choices and their
+ * slider bounds from the facet results of the search query, so the view has to
+ * run once, for one row only; the module then rebuilds the exposed form with
+ * those results (hook_views_post_execute()).
+ *
+ * @return array
+ *   The form, or an empty array when it cannot be built (view disabled, or any
+ *   failure, which is logged). The Hero is then shown without the search.
+ */
+function riad_atlas_room_search_form(): array {
+  try {
+    $view = Views::getView('riad_rooms_search');
+    if (!$view || !$view->storage->status() || !$view->setDisplay('page_1')) {
+      return [];
+    }
+    $view->setExposedInput(['riad_hero_search' => '1']);
+    $view->setItemsPerPage(1);
+    $view->execute();
+    $form = $view->exposed_widgets;
+  }
+  catch (\Throwable $e) {
+    Error::logException(
+      \Drupal::logger('riad_atlas'),
+      $e,
+      'Home Hero room search form not rendered: %type: @message in %function (line %line of %file).',
+    );
+    return [];
+  }
+  if (!is_array($form) || !$form) {
+    return [];
+  }
+  // The facet choices and slider bounds come from the index and depend on node
+  // access.
+  $form['#cache']['tags'][] = 'config:views.view.riad_rooms_search';
+  $form['#cache']['tags'][] = 'search_api_list:rooms';
+  $form['#cache']['tags'][] = 'taxonomy_term_list:room_types';
+  $form['#cache']['contexts'][] = 'user.node_grants:view';
+  $form['#cache']['contexts'][] = 'user.permissions';
+  return $form;
+}
+
+/**
+ * Implements hook_preprocess_paragraph__selection().
+ *
+ * A selection shows an EXISTING view display chosen in a list, never a copy
+ * of the content. This is the whole list of allowed sources: to offer a new
+ * one, add a value to field_source and one line here.
+ */
+function riad_atlas_preprocess_paragraph__selection(array &$variables): void {
+  $sources = [
+    'rooms_featured' => ['riad_rooms', 'block_featured'],
+    'services_featured' => ['riad_services', 'block_featured'],
+  ];
+  $source = $variables['paragraph']->get('field_source')->value;
+  if (isset($sources[$source])) {
+    $variables['selection_view'] = views_embed_view(...$sources[$source]);
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Copyright line in the footer. The year is computed when the page is built,
+ * never written in a template, and the element expires at the next 1 January
+ * (cache max-age), so cached pages roll over to the new year by themselves.
+ */
+function riad_atlas_preprocess_page(array &$variables): void {
+  $now = (new \DateTimeImmutable('@' . \Drupal::time()->getRequestTime()))
+    ->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+  $next_new_year = $now->setDate((int) $now->format('Y') + 1, 1, 1)->setTime(0, 0);
+  // The region wrapper is only added by core when a block is placed there.
+  $variables['page']['footer_bottom'] += ['#theme_wrappers' => ['region'], '#region' => 'footer_bottom'];
+  $variables['page']['footer_bottom']['riad_copyright'] = [
+    '#type' => 'inline_template',
+    '#template' => '<p class="riad-copyright">{% trans %}© {{ year }} Riad Atlas. Tous droits réservés.{% endtrans %}</p>',
+    '#context' => ['year' => $now->format('Y')],
+    '#weight' => 100,
+    '#cache' => ['max-age' => $next_new_year->getTimestamp() - $now->getTimestamp()],
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the site-wide contact form.
+ *
+ * The submit button reads "Envoyer un message" (core says "Envoyer le
+ * message") and the preview step, useless for a contact message, is hidden.
+ */
+function riad_atlas_form_contact_message_contact_form_alter(array &$form): void {
+  $form['actions']['submit']['#value'] = t('Envoyer un message');
+  $form['actions']['preview']['#access'] = FALSE;
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the room search filters.
+ *
+ * Views hard-codes the empty choice of an exposed select as "- Tout -"; it
+ * reads "Tous les types" here. The range facets show the index bounds as
+ * placeholders and get names for their handles (riad_atlas/range-slider), and
+ * the form is a search landmark. The same form sits in the home page Hero (see
+ * riad_atlas_preprocess_paragraph__hero()), where the button reads "Trouver ma
+ * chambre".
+ */
+function riad_atlas_form_views_exposed_form_alter(array &$form, $form_state): void {
+  if (!str_starts_with((string) ($form['#id'] ?? ''), 'views-exposed-form-riad-rooms-search')) {
+    return;
+  }
+  if (isset($form['type']['#options']['All'])) {
+    $form['type']['#options']['All'] = t('Tous les types');
+  }
+  // The range facets are added to the form after this hook has run.
+  $form['#after_build'][] = 'riad_atlas_room_search_after_build';
+  $form['#attached']['library'][] = 'riad_atlas/range-slider';
+  // Search landmark so screen-reader users can jump to the filters.
+  $form['#attributes']['role'] = 'search';
+  $form['#attributes']['aria-label'] = t('Filtrer les chambres');
+  // Home page Hero: same form, one clear action (nothing to reset yet).
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $form['actions']['submit']['#value'] = t('Trouver ma chambre');
+    $form['actions']['reset']['#access'] = FALSE;
+    $form['#attributes']['aria-label'] = t('Rechercher une chambre');
+  }
+}
+
+/**
+ * Form #after_build of the room search filters.
+ *
+ * Range facets (capacity, price): the empty fields mean "no limit", and the
+ * placeholders show the bounds of the index. Each range has a single free end:
+ * the capacity is a minimum (the maximum stays at the top of the index) and the
+ * price is a maximum (the minimum stays at the bottom). The lock, its "open"
+ * value (see range-slider.js) and the announced value text are set here and
+ * applied by riad_atlas/range-slider.
+ * The slider comes first in the source, as on screen, so that the keyboard
+ * order follows the visual order.
+ */
+function riad_atlas_room_search_after_build(array $form): array {
+  $ranges = [
+    'capacite' => ['max', '@value personnes ou plus', '999'],
+    'prix_max' => ['min', '@value MAD maximum', '0'],
+  ];
+  foreach ($ranges as $id => [$locked, $text, $open]) {
+    $bounds = $form[$id]['slider']['#attributes'] ?? NULL;
+    if (!isset($bounds['data-min'], $bounds['data-max'], $form[$id]['min'], $form[$id]['max'])) {
+      continue;
+    }
+    $free = $locked === 'max' ? 'min' : 'max';
+    $form[$id][$free]['#attributes']['placeholder'] = $bounds['data-' . $free];
+    $form[$id]['slider']['#attributes']['data-riad-lock'] = $locked;
+    $form[$id]['slider']['#attributes']['data-riad-open'] = $open;
+    $form[$id]['slider']['#attributes']['data-riad-valuetext'] = (string) t($text);
+    $form[$id]['slider']['#weight'] = -2;
+  }
+  return $form;
+}
+
+/**
+ * Implements hook_page_attachments_alter() for the intro animation.
+ *
+ * On the front page only, a tiny inline script in <head> (before the first
+ * paint, so there is no flash) adds "riad-intro-on" on <html> when the intro
+ * has not been played in this browser session and the visitor has no
+ * reduced-motion preference. The decision is made in the browser, so the page
+ * itself is identical for everyone and stays fully cacheable.
+ */
+function riad_atlas_intro_attachments(array &$attachments): void {
+  $attachments['#cache']['contexts'][] = 'url.path.is_front';
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [[
+    '#type' => 'html_tag',
+    '#tag' => 'script',
+    '#value' => Markup::create("try{if(!sessionStorage.getItem('riadIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('riad-intro-on');}}catch(e){}"),
+  ], 'riad_intro_flag'];
+}
+

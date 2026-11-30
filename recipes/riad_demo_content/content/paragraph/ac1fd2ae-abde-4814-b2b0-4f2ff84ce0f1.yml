@@ -1,0 +1,50 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: ac1fd2ae-abde-4814-b2b0-4f2ff84ce0f1
+  bundle: hero
+  default_langcode: fr
+  depends:
+    e515192c-2fa6-4da8-9e0d-6d1ccb836520: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: node
+  parent_field_name:
+    -
+      value: field_sections
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Image provisoire, non contractuelle'
+  field_eyebrow:
+    -
+      value: 'Riad à Marrakech'
+  field_image:
+    -
+      entity: e515192c-2fa6-4da8-9e0d-6d1ccb836520
+  field_link:
+    -
+      uri: 'internal:#notre-maison'
+      title: 'Découvrez le Riad'
+      options: {  }
+  field_summary:
+    -
+      value: |-
+        Découvrez le charme d’un riad authentique où l’hospitalité marocaine et la douceur de vivre vous invitent à profiter pleinement de votre séjour.
+
+        Que vous voyagiez en couple, en famille ou entre amis, le Riad Atlas vous accueille dans une atmosphère conviviale et chaleureuse.
+  field_title:
+    -
+      value: 'Bienvenue chez vous, au cœur de Marrakech'
+  field_variant:
+    -
+      value: full

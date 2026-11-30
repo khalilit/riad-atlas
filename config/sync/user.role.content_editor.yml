@@ -3,10 +3,16 @@ langcode: fr
 status: true
 dependencies:
   config:
+    - block_content.type.hero_block
+    - media.type.image
+    - node.type.landing_page
     - taxonomy.vocabulary.tags
   module:
+    - block_content
     - contextual
     - file
+    - layout_builder
+    - media
     - navigation
     - node
     - path
@@ -20,14 +26,24 @@ weight: 2
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access block library'
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
+  - 'access media overview'
   - 'access navigation'
   - 'administer url aliases'
+  - 'create and edit custom blocks'
+  - 'create hero_block block content'
+  - 'create image media'
+  - 'create landing_page content'
   - 'create terms in tags'
   - 'create url aliases'
+  - 'delete any landing_page content'
   - 'delete own files'
+  - 'edit any hero_block block content'
+  - 'edit any landing_page content'
+  - 'edit own image media'
   - 'edit terms in tags'
   - 'revert all revisions'
   - 'view all revisions'

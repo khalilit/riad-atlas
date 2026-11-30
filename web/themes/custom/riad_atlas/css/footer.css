@@ -3,6 +3,10 @@
  * Footer: deep green band with the brand and a secondary navigation.
  * The content is the "block_footer" display of the riad_home view, placed in
  * the footer_top region.
+ *
+ * It uses the same container as the page content (--riad-wide centred,
+ * --riad-gutter) so its left edge lines up with everything above it, and it
+ * is kept compact: Olivero adds 72px above and 234px below the content.
  */
 
 .site-footer {
@@ -10,9 +14,21 @@
   color: var(--riad-ivory);
 }
 
-/* Olivero's black left strip (same specificity as its own rule). */
+/* Olivero's black 90px strip on the left of the footer. */
 body:not(.is-always-mobile-nav) .site-footer {
-  border-inline-start-color: var(--riad-terracotta);
+  border-inline-start: 0;
+}
+
+.site-footer__inner {
+  max-width: calc(var(--riad-wide) + 2 * var(--riad-gutter));
+  margin-inline: auto;
+  padding-block: 3.5rem 2rem;
+}
+
+/* Both footer regions use Olivero's offset content columns: span the whole
+ * container instead, so the brand and the credit line (if any) share one edge. */
+.site-footer .layout--pass--content-medium > * {
+  grid-column: 1 / -1;
 }
 
 .site-footer a {
@@ -30,12 +46,11 @@ body:not(.is-always-mobile-nav) .site-footer {
 .riad-footer {
   display: grid;
   gap: 2rem;
-  padding-block: 1rem;
 }
 
 @media (min-width: 48rem) {
   .riad-footer {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -50,6 +65,7 @@ body:not(.is-always-mobile-nav) .site-footer {
 
 .riad-footer p {
   max-width: 34rem;
+  margin-block: 0 0.75rem;
   color: var(--riad-sand);
 }
 
@@ -67,6 +83,10 @@ body:not(.is-always-mobile-nav) .site-footer {
   text-transform: uppercase;
 }
 
+.riad-footer__contact p {
+  margin-block: 0;
+}
+
 .riad-footer__nav ul {
   margin: 0;
   padding: 0;
@@ -77,6 +97,20 @@ body:not(.is-always-mobile-nav) .site-footer {
   margin-block: 0.4rem;
 }
 
-.site-footer .block-system-powered-by-block {
+/* Credit line: a hairline above it, same left edge as the brand. */
+.site-footer .region--footer-bottom {
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid rgb(216 196 165 / 25%);
+}
+
+.site-footer .block {
+  margin-block-end: 0;
+}
+
+/* Copyright line (preprocess_page in riad_atlas.theme). */
+.riad-copyright {
+  margin: 0;
   color: var(--riad-sand);
+  font-size: var(--font-size-s);
 }

@@ -1,0 +1,24 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: b6118eef-e7f6-451b-b5d8-45c4fdc78179
+  default_langcode: fr
+default:
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: hero-services.webp
+  uri:
+    -
+      value: 'public://demo/hero-services.webp'
+  filemime:
+    -
+      value: image/webp
+  filesize:
+    -
+      value: 191590
+  status:
+    -
+      value: true

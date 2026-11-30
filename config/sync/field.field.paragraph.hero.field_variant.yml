@@ -1,0 +1,23 @@
+uuid: e5f63759-8fe4-47c4-a092-070cbda770b2
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_variant
+    - paragraphs.paragraphs_type.hero
+  module:
+    - options
+id: paragraph.hero.field_variant
+field_name: field_variant
+entity_type: paragraph
+bundle: hero
+label: Variante
+description: '« Compact » pour une page interne.'
+required: false
+translatable: true
+default_value:
+  -
+    value: full
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,45 @@
+_meta:
+  version: '1.0'
+  entity_type: paragraph
+  uuid: e8719ae1-b224-49a2-a5db-9b34901ad711
+  bundle: hero
+  default_langcode: fr
+  depends:
+    b3249c5b-c61c-4668-87c2-78e1c06f55dc: media
+default:
+  status:
+    -
+      value: true
+  parent_type:
+    -
+      value: block_content
+  parent_field_name:
+    -
+      value: field_hero
+  behavior_settings:
+    -
+      value: {  }
+  revision_translation_affected:
+    -
+      value: true
+  field_credit:
+    -
+      value: 'Image provisoire, non contractuelle'
+  field_eyebrow:
+    -
+      value: Contact
+  field_image:
+    -
+      entity: b3249c5b-c61c-4668-87c2-78e1c06f55dc
+  field_summary:
+    -
+      value: |-
+        Vous préparez un voyage à Marrakech ? Vous souhaitez obtenir des renseignements sur nos chambres ou nos services ?
+
+        Notre équipe sera heureuse de répondre à vos questions et de vous accompagner dans la préparation de votre séjour.
+  field_title:
+    -
+      value: 'Parlons de votre prochain séjour'
+  field_variant:
+    -
+      value: compact

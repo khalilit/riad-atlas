@@ -1,0 +1,23 @@
+uuid: 2a6d57eb-ba6c-4240-9136-56a29cd55116
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image_position
+    - paragraphs.paragraphs_type.editorial
+  module:
+    - options
+id: paragraph.editorial.field_image_position
+field_name: field_image_position
+entity_type: paragraph
+bundle: editorial
+label: 'Position de l’image'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: left
+default_value_callback: ''
+settings: {  }
+field_type: list_string

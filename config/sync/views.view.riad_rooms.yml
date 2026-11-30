@@ -1263,6 +1263,26 @@ display:
         header: false
       display_description: ''
       header:
+        intro:
+          id: intro
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: |-
+              <div class="riad-listing-intro">
+                <h2>Le plaisir de se retrouver au calme</h2>
+                <p>Chaque séjour mérite un espace où l’on se sent bien. Découvrez nos chambres et trouvez celle qui correspond à vos envies de voyage.</p>
+                <p>Le charme marocain et une atmosphère reposante vous accompagnent après vos découvertes de Marrakech.</p>
+                <p><a class="riad-btn" href="#liste-chambres">Découvrir les chambres</a></p>
+              </div>
+              <div id="liste-chambres" class="riad-anchor"></div>
+            format: full_html
+          tokenize: false
         sr_title:
           id: sr_title
           table: views

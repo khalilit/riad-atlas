@@ -1,0 +1,55 @@
+uuid: 22d7851f-25c9-44e0-93b1-52606696edc9
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.gallery.field_eyebrow
+    - field.field.paragraph.gallery.field_images
+    - field.field.paragraph.gallery.field_summary
+    - field.field.paragraph.gallery.field_title
+    - image.style.wide
+    - paragraphs.paragraphs_type.gallery
+  module:
+    - media
+id: paragraph.gallery.default
+targetEntityType: paragraph
+bundle: gallery
+mode: default
+content:
+  field_eyebrow:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_images:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: wide
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

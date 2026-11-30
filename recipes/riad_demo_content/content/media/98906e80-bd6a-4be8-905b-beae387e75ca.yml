@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 98906e80-bd6a-4be8-905b-beae387e75ca
+  bundle: image
+  default_langcode: fr
+  depends:
+    a95857ad-4a5a-4a91-b0d3-811c27e67fa9: file
+default:
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'Photo — Minaret de la Koutoubia (galerie)'
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: fr
+      alias: null
+  field_media_image:
+    -
+      alt: 'Minaret de la Koutoubia et palmiers au coucher du soleil, à Marrakech.'
+      title: ''
+      width: 1400
+      height: 1050
+      entity: a95857ad-4a5a-4a91-b0d3-811c27e67fa9

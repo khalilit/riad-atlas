@@ -7,4 +7,27 @@ global:
       css/cards.css: {}
       css/home.css: {}
       css/room.css: {}
+      css/service.css: {}
       css/footer.css: {}
+      css/landing.css: {}
+      css/search.css: {}
+      css/hero-search.css: {}
+
+intro:
+  css:
+    theme:
+      css/intro.css: {}
+  js:
+    js/intro.js:
+      attributes:
+        defer: true
+
+# Range facets (capacity, price): names for the handles and exact typed values
+# (see js/range-slider.js). Attached by the room search form.
+range-slider:
+  js:
+    js/range-slider.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - facets_exposed_filters/exposed_range_slider

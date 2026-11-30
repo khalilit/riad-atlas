@@ -1,0 +1,28 @@
+uuid: fc225bbc-8f70-485a-9c80-23e938279b67
+langcode: fr
+status: true
+dependencies:
+  content:
+    - 'block_content:hero_block:8b990a48-32f1-4433-ab2c-1dddbba36671'
+  module:
+    - block_content
+    - system
+  theme:
+    - riad_atlas
+id: riad_atlas_hero_contact
+theme: riad_atlas
+region: hero
+weight: 0
+provider: null
+plugin: 'block_content:8b990a48-32f1-4433-ab2c-1dddbba36671'
+settings:
+  id: 'block_content:8b990a48-32f1-4433-ab2c-1dddbba36671'
+  label: 'Hero — Contact'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contact

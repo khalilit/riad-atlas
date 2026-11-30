@@ -15,6 +15,10 @@ RUN apk add --no-cache --virtual .build-deps \
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
+# Local mail: sendmail replacement that delivers to the Mailpit container.
+# Keep the tag in sync with the mailpit service of docker-compose.yml; see php.ini (sendmail_path).
+COPY --from=axllent/mailpit:v1.21 /mailpit /usr/local/bin/mailpit
+
 # Align www-data with the host user so bind-mounted files stay editable on Linux
 ARG HOST_UID=1000
 ARG HOST_GID=1000

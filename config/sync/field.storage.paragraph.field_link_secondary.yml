@@ -1,0 +1,19 @@
+uuid: 0d472466-5b76-49d7-b522-417e42b1de5e
+langcode: fr
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_link_secondary
+field_name: field_link_secondary
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
