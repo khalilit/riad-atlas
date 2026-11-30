@@ -80,7 +80,7 @@ make env       # crée .env depuis .env.example (droits 600), avec des mots de p
 make build                              # image PHP
 make up                                 # démarre httpd, php, mariadb, mailpit
 make settings                           # crée web/sites/default/settings.php (non versionné)
-make composer c="install --no-interaction"   # ~93 paquets, ~200 Mo, quelques minutes
+make composer c="install --no-interaction"   # 103 paquets, ~200 Mo, quelques minutes
 make drush c="status"                   # Drupal 11.4.x, base connectée
 ```
 
@@ -96,6 +96,12 @@ Rôle des fichiers de réglages :
   faites d'abord `chmod u+w web/sites/default/settings.php`.
 
 Le site est servi sur `http://localhost:8081` (ou votre `WEB_PORT`), la boîte Mailpit sur `http://localhost:8025`.
+
+**Recherche de chambres.** `composer install` installe aussi `drupal/search_api`, `drupal/facets`,
+`drupal/better_exposed_filters` et `drupal/nouislider_js`. Ce dernier fournit la bibliothèque JavaScript des curseurs
+(capacité, prix) dans `web/libraries/nouislider`, dossier **non versionné** (`.gitignore`) : il n'existe qu'après
+`composer install`. Vérifier sa présence : `ls web/libraries/nouislider/nouislider.min.js`. S'il manque, relancer
+`make composer c="install --no-interaction"`.
 
 ## E. Base de données
 
@@ -189,6 +195,18 @@ make drush c="cr"                   # vider les caches
   `CONTACT_FORM_RECIPIENT`) n'est ni exportée ni visible dans `config:status`. Pour la voir :
   `make drush c="config:get contact.form.contact recipients --include-overridden"`.
 * Après `composer install`, vérifier les modules attendus : `make drush c="pm:list --status=enabled --filter=paragraphs"`.
+* **Index de recherche** : `config:import` crée le serveur Search API et l'index `rooms`, mais ne les remplit pas. Après
+  `config:import` (et après `make demo-install` s'il vient ensuite), contrôler `make drush c="search-api:status"` : si les
+  colonnes « Indexed » et « Total » ne sont pas égales, ou si la page `/recherche-chambres` est vide alors que des chambres
+  existent :
+
+  ```bash
+  make drush c="search-api:rebuild-tracker rooms"
+  make drush c="search-api:index rooms"
+  make drush c="cr"
+  ```
+
+  Un contenu « chambre » enregistré ensuite est réindexé automatiquement. Détails : [SEARCH-API.md](SEARCH-API.md).
 
 ## G. Contenus et médias
 
@@ -230,6 +248,8 @@ Remplacer `8081` par votre `WEB_PORT`.
 - [ ] Pages en HTTP 200 : `for u in / /accueil /chambres /services /contact /chambre/suite-atlas /service/hammam-traditionnel /user/login; do curl -s -o /dev/null -w "$u %{http_code}\n" http://localhost:8081$u; done`
 - [ ] Accueil : 7 sections (hero, présentation « Notre maison », sélection de chambres, éditorial, sélection de services, galerie, appel à l'action) ; le lien « Découvrez le Riad » mène à `#notre-maison`.
 - [ ] 5 chambres sur `/chambres` et 6 services sur `/services`.
+- [ ] `/recherche-chambres` : 5 chambres, curseurs capacité et prix visibles ; `make drush c="search-api:status"` : 100 % (sinon § F « Index de recherche »).
+- [ ] `ls web/libraries/nouislider/nouislider.min.js` : le fichier existe.
 - [ ] Les images s'affichent (aucune 404 dans l'onglet réseau du navigateur) ; sinon voir § E « fichiers ».
 - [ ] Compteurs attendus pour la démo : 13 nœuds, 11 paragraphes, 5 blocs, 20 médias, 20 fichiers, 17 termes, 13 alias.
 - [ ] `make drush c="config:status"` : `No differences between DB and sync directory`.

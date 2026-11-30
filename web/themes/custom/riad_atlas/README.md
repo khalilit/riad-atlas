@@ -2,7 +2,7 @@
 
 Thème de Riad Atlas Marrakech, basé sur Olivero (thème de base, non modifié).
 Palette ivoire / vert profond / terracotta / sable, titres Lora, logo « Arche ».
-Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
+Aucune dépendance front à compiler : CSS, Twig et deux petits scripts écrits à la main (`js/intro.js` pour l'introduction, `js/range-slider.js` pour les curseurs de la recherche, qui s'appuient sur Facets Exposed Filters et la bibliothèque noUiSlider).
 
 ## Comment est construit le site
 
@@ -19,7 +19,7 @@ Aucune dépendance front : CSS, Twig et 30 lignes de JavaScript (introduction).
 | Fichier | Rôle |
 |---|---|
 | `riad_atlas.info.yml` | Déclare le thème, la bibliothèque `riad_atlas/global` et les régions (non héritées d'Olivero, redéclarées à l'identique). |
-| `riad_atlas.libraries.yml` | `global` : les 9 CSS ci-dessous, dans l'ordre. `intro` : `css/intro.css` + `js/intro.js`, chargée par `page--front` seulement. |
+| `riad_atlas.libraries.yml` | `global` : les feuilles de style du thème, dans l'ordre déclaré (`tokens.css` en premier ; la liste fait foi dans `riad_atlas.libraries.yml`), dont `search.css` et `hero-search.css` pour la recherche de chambres. `range-slider` : `js/range-slider.js`, attachée par le formulaire de recherche (curseurs). `intro` : `css/intro.css` + `js/intro.js`, chargée par `page--front` seulement. |
 | `riad_atlas.theme` | Fil d'Ariane des fiches ; cache de la fiche service ; **favicon** (SVG + Apple touch icon) ; **hero** (`h1` sur l'accueil, `h2` ailleurs) ; **sélection** (vue intégrée) ; **drapeau de l'introduction** (script inline en `<head>`). |
 | `css/tokens.css` | Palette, gouttière (`--riad-gutter` = variable d'Olivero), largeur du contenu (`--riad-wide`, de 76 rem jusqu'à 100 rem selon l'écran), mesure de lecture (`--riad-measure`), et **`--max-bg-color: 100%`** : Olivero arrêtait toute la page à 1570 px sans la centrer (zone vide à droite sur grand écran). |
 | `css/base.css` | Fond, titres, boutons `.riad-btn`, mise en page des pages (zone principale pleine largeur), focus, mouvement réduit. |

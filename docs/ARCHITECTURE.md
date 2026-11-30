@@ -11,6 +11,7 @@ d'Olivero, contenu éditorial en sections Paragraphs.
 | `drupal/paragraphs` 1.23 + `entity_reference_revisions` 1.15 | sections de page composables |
 | `drupal/metatag` 2.2 (+ `token` 1.18) | titre et méta-description de l'accueil (`metatag.metatag_defaults.front`) |
 | `drupal/honeypot` 2.2 | anti-spam du formulaire de contact (champ piège + délai de 5 s) |
+| `drupal/search_api` 1.43 (+ `search_api_db`), `drupal/facets` 3.0 (+ `facets_exposed_filters`), `drupal/better_exposed_filters` 7.2, `drupal/nouislider_js` | recherche de chambres (voir « Recherche de chambres ») ; `nouislider_js` fournit `web/libraries/nouislider` (non versionné) |
 | Thème `riad_atlas` (base Olivero) | gabarits Twig, CSS/JS écrits à la main, aucune compilation ; voir son [README](../web/themes/custom/riad_atlas/README.md) |
 | Module `riad_contact` | corrige le double message du formulaire de contact (confirmation seulement si l'envoi a réussi) ; voir son [README](../web/modules/custom/riad_contact/README.md) |
 | Module `riad_service` | règles métier du type « Service » (tarification) ; voir son [README](../web/modules/custom/riad_service/README.md) |
@@ -27,6 +28,20 @@ d'Olivero, contenu éditorial en sections Paragraphs.
   `/services`, `/contact`) et `basic` (coordonnées et mention de confidentialité de `/contact`).
 * **Vues** : `riad_rooms` et `riad_services` (listes et sélections, avec introduction), `riad_home` (historique,
   conservée : elle fournit le pied de page, affichage `block_footer`).
+
+## Recherche de chambres
+
+Page `/recherche-chambres`, et même formulaire dans le Hero de l'accueil. Détail, paramètres et limites : [SEARCH-API.md](SEARCH-API.md).
+
+* **Search API** : serveur `database` (backend Database, dans la base du site) et index `rooms` (nœuds `room` publiés).
+* **Vue** `riad_rooms_search` (affichage page `/recherche-chambres`) : conditions fixes (publié, chambre active, devise MAD),
+  tri par pertinence puis prix, pagination de 12.
+* **Filtres** : recherche textuelle ; type de chambre en **sélection multiple** (cases à cocher, **OR** entre les types) ;
+  capacité minimale (adultes + enfants) ; prix maximum. Les types, la capacité, le prix sont des facettes Facets exposées
+  dans le formulaire de la vue (curseurs pour capacité et prix). Les critères se combinent en **AND** ; aucun type coché =
+  tous les types.
+* **Hero de l'accueil** : le formulaire de la vue y est réutilisé (types en pastilles) et envoie ses critères en GET vers
+  `/recherche-chambres` ; il est mis en cache avec le Hero et toujours construit vierge (aucune valeur de l'URL ne le préremplit).
 
 ## Configuration et contenu
 

@@ -89,8 +89,38 @@ DMARC. Contrôle : un message de test depuis `/contact` **avec votre accord**, b
 d'échec, `drush watchdog:show --type=mail`. Si le mode expérimental pose problème, le module contrib `smtp` est
 l'alternative (compatibilité Drupal 11 à vérifier avant installation).
 
+## Recherche de chambres (Search API)
+
+Le site embarque une recherche de chambres (`/recherche-chambres` et formulaire du Hero ; architecture dans
+[SEARCH-API.md](SEARCH-API.md)). Ce qui concerne la mise en ligne :
+
+* **Dépendances Composer** : `drupal/search_api` (avec `search_api_db`), `drupal/facets` (avec `facets_exposed_filters`),
+  `drupal/better_exposed_filters`, et `drupal/nouislider_js`.
+* **`nouislider_js` fournit la bibliothèque JavaScript des curseurs** (capacité, prix). `composer install` la dépose dans
+  `web/libraries/nouislider`. Ce dossier **n'est pas versionné dans Git** (`/web/libraries/` est ignoré) : il doit être
+  présent sur le serveur après `composer install`, sinon les curseurs ne s'affichent pas. Contrôle :
+  `ls web/libraries/nouislider/nouislider.min.js`.
+* **Configuration** : le serveur `database`, l'index `rooms`, la vue `riad_rooms_search` et l'activation des modules sont dans
+  `config/sync` ; ils arrivent avec l'import de configuration.
+
+```bash
+composer install
+drush deploy                          # mises à jour de base, import de configuration, reconstruction du cache
+drush search-api:rebuild-tracker rooms   # recalcule la liste des chambres à indexer
+drush search-api:index rooms             # indexe les chambres
+drush config:status                   # attendu : No differences between DB and sync directory
+```
+
+* `drush deploy` **n'indexe pas** les chambres : l'indexation est une étape séparée.
+* `search-api:rebuild-tracker` et `search-api:index` ne sont **pas à refaire à chaque déploiement** : un contenu « chambre »
+  enregistré, modifié ou supprimé est réindexé automatiquement. Ils servent quand l'index est **initialisé** dans un
+  environnement neuf (sans index ni chambres indexées) ou **restauré**. Contrôle : `drush search-api:status` (colonnes
+  « Indexed » et « Total » égales, 100 %).
+* Tant que l'index est vide, `/recherche-chambres` n'affiche aucune chambre et le formulaire n'a ni liste de types ni curseurs.
+  Vider ensuite le cache (`drush cr`) si le formulaire de l'accueil a été mis en cache vide.
+
 ## Contrôles après mise en ligne
 
 Checklist de [INSTALLATION.md](INSTALLATION.md) § H (pages en 200, images, formulaire, `config:status` propre, journal
-sans erreur), plus : titre et méta-description de l'accueil, `robots.txt`, certificat HTTPS, `make files-check` (en
+sans erreur), plus : `/recherche-chambres` (5 chambres, curseurs visibles, `drush search-api:status` à 100 %), titre et méta-description de l'accueil, `robots.txt`, certificat HTTPS, `make files-check` (en
 `drush php:script scripts/check-files.php` sur le serveur).
