@@ -49,10 +49,10 @@ requêtes HTTP.
   recherche par sélecteurs `:is(…)`, et `/chambres` (vue `riad_rooms`) ne doit pas bouger.
 * **Git** : commits en anglais, préfixes `feat:`, `fix:`, `docs:`, `build:`, `chore:`, un sujet par commit ; jamais de push,
   merge ni déploiement sans demande explicite. Remote `origin` (GitHub `khalilit/riad-atlas`). Branche de référence :
-  `release/riad-atlas-v1` (V1) ; `main` ne l'a pas reçue (14 commits derrière). Travail de recherche : `feature/search-rooms`
-  (8 commits au-dessus de `c7e2418`, la tête de `release` : 7 pour la recherche — dépendances, index et filtres Facets, Hero,
-  docs, choix multiple du type, ce fichier — puis 1 de finalisation des guides d'installation et de déploiement ;
-  **non poussée**, absente d'`origin`) ; `release` locale a 6 commits non poussés.
+  `release/riad-atlas-v1` (V1). Les branches `main`, `release/riad-atlas-v1` et `feature/search-rooms` suivent des cycles de
+  développement distincts : avant toute opération Git (fusion, publication, synchronisation), vérifier les branches, leurs
+  commits divergents et leur état réel par rapport à `origin`. Ne jamais supposer qu'une branche est à jour, ni qu'elle
+  contient ou non des changements non publiés, sans vérification.
 
 ## Recherche de chambres (Search API + Facets)
 
