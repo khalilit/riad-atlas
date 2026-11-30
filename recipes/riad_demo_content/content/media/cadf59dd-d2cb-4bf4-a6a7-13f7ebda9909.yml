@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Photo — Montagnes de l’Atlas'
+      value: 'Illustration — Excursion dans l’Atlas'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Montagnes enneigées de l’Atlas dominant un village à minaret.'
+      alt: 'Illustration de démonstration : paysage de montagnes de l’Atlas avec village en terre, chemin et dromadaire.'
       title: ''
-      width: 1400
-      height: 1050
+      width: 1600
+      height: 1200
       entity: 11e635a1-f29a-4610-b02f-62b23b55fd07

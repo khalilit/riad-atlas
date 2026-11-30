@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Photo — Petit-déjeuner marocain'
+      value: 'Illustration — Petit-déjeuner marocain'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Petit-déjeuner marocain sur une table en mosaïque bleue : pain, jus d’orange, thé et confitures.'
+      alt: 'Illustration de démonstration : table de petit-déjeuner marocain avec théière, pains, olives et jus d’orange.'
       title: ''
-      width: 1400
-      height: 1050
+      width: 1600
+      height: 1200
       entity: 8231597a-f015-48f2-b893-67b83485d9f5

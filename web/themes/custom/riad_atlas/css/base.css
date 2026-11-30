@@ -36,13 +36,8 @@ h3,
 }
 
 .page-title {
-  margin-block: 0.5rem 0;
+  margin-block: 1.5rem 2rem;
   font-size: clamp(2rem, 4.2vw, 3rem);
-}
-
-/* Olivero adds 54px under the title block on top of the title margins. */
-.block-page-title-block {
-  margin-block-end: 2.5rem;
 }
 
 /* Small uppercase label above a title. */
@@ -103,28 +98,14 @@ h3,
   color: var(--riad-green-deep);
 }
 
-/* Page layout. Olivero keeps a 90px column on the left of the main area (an
- * empty social bar) and centres the content in what is left. Here the main
- * area uses the full width and one centred container, the same as the home
- * page sections, the hero and the footer. */
-.main-content {
-  width: 100%;
-}
-
-.social-bar {
-  display: none;
-}
-
-.main-content__container {
-  max-width: calc(var(--riad-wide) + 2 * var(--riad-gutter));
-  margin-inline: auto;
-  padding-block-start: 3rem;
-}
-
-/* Lists and sheets use the full container; Olivero keeps text pages in its
- * narrow 8-column layout. */
+/* Wider content (3-column grids, room sheet) on the pages that need it. Olivero
+ * keeps text pages in its narrow 8-column layout. */
 :is(.path-chambres, .path-services, .page-node-type-room, .page-node-type-service) .layout--pass--content-medium > * {
   grid-column: 1 / -1;
+}
+
+:is(.path-chambres, .path-services, .page-node-type-room, .page-node-type-service) .main-content__container {
+  max-width: calc(var(--riad-wide) + 2 * var(--riad-gutter));
 }
 
 /* Breadcrumb: discreet. */

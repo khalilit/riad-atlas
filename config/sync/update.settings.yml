@@ -9,5 +9,5 @@ fetch:
   timeout: 30
 notification:
   emails:
-    - contact@riad-atlas-marrakech.com
+    - admin@example.com
   threshold: all

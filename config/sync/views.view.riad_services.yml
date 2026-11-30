@@ -1134,24 +1134,6 @@ display:
         header: false
       display_description: ''
       header:
-        intro:
-          id: intro
-          table: views
-          field: area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text
-          empty: false
-          content:
-            value: |-
-              <div class="riad-listing-intro">
-                <h2>Votre séjour, à votre façon</h2>
-                <p>Un voyage réussi se compose aussi de petits moments : prendre le temps de se détendre, découvrir de nouvelles traditions ou simplement profiter de l’instant présent.</p>
-                <p>Découvrez les services proposés au Riad Atlas et choisissez ceux qui rendront votre séjour encore plus agréable.</p>
-              </div>
-            format: full_html
-          tokenize: false
         sr_title:
           id: sr_title
           table: views

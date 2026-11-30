@@ -1,8 +1,0 @@
-uuid: 98399db1-3d32-4155-a314-392cf48a9872
-langcode: fr
-status: true
-dependencies: {  }
-id: hero_block
-label: Hero
-revision: false
-description: 'Bloc contenant un Hero (voir Mise en page des blocs), pour les pages internes.'

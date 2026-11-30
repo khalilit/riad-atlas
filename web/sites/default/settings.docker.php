@@ -22,14 +22,3 @@ $databases['default']['default'] = [
 $settings['hash_salt'] = getenv('DRUPAL_HASH_SALT');
 $settings['config_sync_directory'] = '../config/sync';
 $settings['trusted_host_patterns'] = ['^localhost$', '^127\.0\.0\.1$'];
-
-// Contact form recipient(s): comma-separated list in CONTACT_FORM_RECIPIENT.
-// Runtime override only (never written to config/sync); invalid addresses are
-// ignored and the exported recipient applies when nothing valid is left.
-$contact_recipients = array_values(array_filter(
-  array_map('trim', explode(',', (string) getenv('CONTACT_FORM_RECIPIENT'))),
-  static fn (string $mail): bool => (bool) filter_var($mail, FILTER_VALIDATE_EMAIL),
-));
-if ($contact_recipients) {
-  $config['contact.form.contact']['recipients'] = $contact_recipients;
-}

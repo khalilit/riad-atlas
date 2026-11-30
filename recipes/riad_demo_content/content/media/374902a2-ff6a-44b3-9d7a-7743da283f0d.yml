@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Photo — Flacon d’huile de soin (massage)'
+      value: 'Illustration — Massage à l’huile d’argan'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Flacon d’huile de soin en verre ambré posé sur un tissu de lin clair.'
+      alt: 'Illustration de démonstration : table de massage avec flacon d’huile d’argan, bougies et galets.'
       title: ''
-      width: 1400
-      height: 1050
+      width: 1600
+      height: 1200
       entity: 8a8d1ca9-0a50-4ea4-b464-298473343d67

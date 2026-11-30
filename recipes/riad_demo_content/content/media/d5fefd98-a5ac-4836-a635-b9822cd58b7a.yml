@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Photo — Suite Atlas'
+      value: 'Illustration — Suite Atlas'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Galerie aux murs terre cuite, arcades, plantes et lanternes d’une maison marocaine.'
+      alt: 'Illustration de démonstration : suite aux tons de terre cuite, lit double, fenêtre en arc donnant sur des montagnes.'
       title: ''
-      width: 1400
-      height: 1050
+      width: 1600
+      height: 1200
       entity: 14e88f55-baac-4b66-8196-2f9446fade70

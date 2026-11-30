@@ -15,7 +15,7 @@ default:
       value: image/webp
   filesize:
     -
-      value: 125666
+      value: 33944
   status:
     -
       value: true

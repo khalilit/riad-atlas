@@ -6,16 +6,16 @@ _meta:
 default:
   filename:
     -
-      value: service-hammam-photo.webp
+      value: service-hammam.webp
   uri:
     -
-      value: 'public://demo/service-hammam-photo.webp'
+      value: 'public://demo/service-hammam.webp'
   filemime:
     -
       value: image/webp
   filesize:
     -
-      value: 127082
+      value: 44506
   status:
     -
       value: true

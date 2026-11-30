@@ -15,7 +15,7 @@ default:
       target_id: 1
   name:
     -
-      value: 'Photo — Thé à la menthe'
+      value: 'Illustration — Thé de bienvenue'
   revision_translation_affected:
     -
       value: true
@@ -25,8 +25,8 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Service à thé à la menthe en métal argenté : théière, sucrier et verres sur un plateau.'
+      alt: 'Illustration de démonstration : plateau de thé à la menthe avec théière, verres et feuilles de menthe.'
       title: ''
-      width: 1400
-      height: 1050
+      width: 1600
+      height: 1200
       entity: 1da14fb4-ac0c-4da5-b153-f30f7fbb1025

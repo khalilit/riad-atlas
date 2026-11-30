@@ -9,19 +9,6 @@
  * only <h1>. Keep the header and footer markup in sync with Olivero.
  */
 #}
-{{ attach_library('riad_atlas/intro') }}
-{# Intro overlay: hidden unless <html> has .riad-intro-on (see riad_atlas.theme and js/intro.js). #}
-<div class="riad-intro" data-riad-intro role="group" aria-label="{{ 'Introduction'|t }}">
-  <div class="riad-intro__logo">
-    <svg class="riad-intro__mark" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-      <path d="M18 114V64A32 32 0 1 1 82 64V114" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M36 114V68A14 14 0 1 1 64 68V114Z" fill="var(--riad-logo-accent)"/>
-    </svg>
-    <span><span class="riad-intro__name">Riad Atlas</span><span class="riad-intro__place">Marrakech</span></span>
-  </div>
-  <button type="button" class="riad-intro__skip" data-riad-intro-skip>{{ 'Passer l’introduction'|t }}</button>
-</div>
-
 <div id="page-wrapper" class="page-wrapper">
   <div id="page">
 

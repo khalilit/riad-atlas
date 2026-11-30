@@ -6,16 +6,16 @@ _meta:
 default:
   filename:
     -
-      value: service-transfert-aeroport-photo.webp
+      value: service-transfert-aeroport.webp
   uri:
     -
-      value: 'public://demo/service-transfert-aeroport-photo.webp'
+      value: 'public://demo/service-transfert-aeroport.webp'
   filemime:
     -
       value: image/webp
   filesize:
     -
-      value: 119018
+      value: 35180
   status:
     -
       value: true

@@ -152,7 +152,7 @@
 }
 
 .riad-room__description {
-  max-width: var(--riad-measure);
+  max-width: 44rem;
   font-size: var(--font-size-l);
   line-height: 1.7;
 }

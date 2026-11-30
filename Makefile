@@ -6,7 +6,7 @@ DC  := docker compose
 PHP := $(DC) exec -u www-data php
 
 .DEFAULT_GOAL := help
-.PHONY: help env settings build up down restart ps logs sh composer drush db-cli db-dump db-import backup files-dump files-restore files-check drupal-init demo-install demo-reset
+.PHONY: help env settings build up down restart ps logs sh composer drush db-cli db-dump db-import drupal-init demo-install demo-reset
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -61,25 +61,6 @@ db-dump: ## Dump the database to backups/db-<date>.sql.gz
 db-import: ## Import a dump (f=backups/file.sql.gz)
 	@test -n "$(f)" || { echo "usage: make db-import f=backups/file.sql.gz"; exit 1; }
 	gunzip -c $(f) | $(DC) exec -T mariadb sh -c 'exec mariadb -u"$$MARIADB_USER" -p"$$MARIADB_PASSWORD" "$$MARIADB_DATABASE"'
-
-backup: ## Consistent backup: database + public files + checksums, same timestamp (in backups/)
-	@mkdir -p backups; ts=$$(date +%Y%m%d-%H%M%S); \
-	$(DC) exec -T mariadb sh -c 'exec mariadb-dump --single-transaction -u"$$MARIADB_USER" -p"$$MARIADB_PASSWORD" "$$MARIADB_DATABASE"' | gzip > backups/db-$$ts.sql.gz && \
-	tar czf backups/files-$$ts.tar.gz -C web/sites/default --exclude=files/css --exclude=files/js --exclude=files/php --exclude=files/styles files && \
-	(cd backups && sha256sum db-$$ts.sql.gz files-$$ts.tar.gz > backup-$$ts.sha256) && \
-	echo "backups/db-$$ts.sql.gz  backups/files-$$ts.tar.gz  backups/backup-$$ts.sha256"
-
-files-dump: ## Archive the public files only (css/js/php/styles are regenerated) to backups/files-<date>.tar.gz
-	@mkdir -p backups
-	tar czf backups/files-$$(date +%Y%m%d-%H%M%S).tar.gz -C web/sites/default --exclude=files/css --exclude=files/js --exclude=files/php --exclude=files/styles files
-
-files-restore: ## Restore the public files from an archive (f=backups/files-<date>.tar.gz)
-	@test -n "$(f)" || { echo "usage: make files-restore f=backups/files-<date>.tar.gz"; exit 1; }
-	tar xzf $(f) -C web/sites/default
-	$(PHP) vendor/bin/drush cr
-
-files-check: ## Check that every file entity exists on disk (fails if one is missing)
-	$(PHP) vendor/bin/drush php:script /var/www/html/scripts/check-files.php
 
 drupal-init: ## One-shot: scaffold Drupal 11 + Drush 13 in a non-empty directory (does NOT install the site)
 	@test ! -f composer.json || { echo "composer.json exists, aborting"; exit 1; }
